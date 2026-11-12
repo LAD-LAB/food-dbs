@@ -613,7 +613,7 @@
         <ul class="changes">
           <li>
             <div>
-              <strong>QC check 12:</strong> warns when a reference amplicon has no row in the common-names file (or its primer-trimmed core lies in no row), so a skipped run shows up. WARN rather than FAIL, because the files are not part of the release package. <strong>Automatic call:</strong> a new chunk before the QC gate in both notebooks runs <em>Common names.R</em> (switch: <em>UPDATE_COMMON_NAMES</em>; a failure only warns). The script has a <em>--marker</em> option for Extend, skips markers with no reference file, and accumulates its review lists across re-runs.
+              <strong>QC check 12:</strong> warns when a reference amplicon has no row in the common-names file (or its primer-trimmed core lies in no row), so a skipped run shows up. WARN rather than FAIL so a build can be checked on its own; the release package includes these files, so it should pass before packaging. <strong>Automatic call:</strong> a new chunk before the QC gate in both notebooks runs <em>Common names.R</em> (switch: <em>UPDATE_COMMON_NAMES</em>; a failure only warns). The script has a <em>--marker</em> option for Extend, skips markers with no reference file, and accumulates its review lists across re-runs.
             </div>
           </li>
         </ul>
@@ -631,6 +631,28 @@
           <li>
             <div>
               Rebuilt against v2026.12; see the README in that folder.
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header new">
+        <span class="badge badge-new">NEW</span>
+        <span class="card-filename">code/Build zenodo package.R + zenodo/README_v2026.12.md</span>
+        <span class="card-subtitle">release package</span>
+      </div>
+      <div class="card-body">
+        <ul class="changes">
+          <li>
+            <div>
+              <strong>Package contents (decided for 2026.12):</strong> the DADA2 and QIIME 2 files for the three markers, <em>human-foods.csv</em>, <em>controls.csv</em> and <em>omit-accessions.csv</em>, and, new in 2026.12, the two common-name files (<span class="tag">common-names/</span>) and the indistinguishable-groups tables (<span class="tag">indistinguishable-groups/</span>), with a README and SHA256 checksums. The review lists, coverage lists and code stay in the repository.
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>How:</strong> the builder copies the files for a version, fills the commit hash into the README with <em>--commit=</em>, and writes the checksums. The README source is <em>zenodo/README_v2026.12.md</em>, written from the 2026.11 README (new sections: Corrections to 2026.11, common names, species that share an amplicon). Nothing has been uploaded.
             </div>
           </li>
         </ul>
