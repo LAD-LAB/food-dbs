@@ -168,6 +168,13 @@ raw_acc  <- sub("^>", "", sub("\\s.*$", "", names(raw)))
 cat(sum(raw_acc %in% omit_acc), "record(s) dropped because they are listed in omit-accessions.csv\n")
 raw <- raw[!(raw_acc %in% omit_acc)]
 
+# PDB structure entries ("Chain A, 12S mitochondrial rRNA") come back from the 12S query.
+# They are not sequencing records, and their accession ("pdb|7PNW|A") does not resolve
+# reliably to a taxon: the mouse mitoribosome 7PNW|A was resolved to Homo sapiens.
+is_pdb <- grepl("^pdb\\|", raw_acc[!(raw_acc %in% omit_acc)])
+cat(sum(is_pdb), "PDB structure record(s) dropped\n")
+raw <- raw[!is_pdb]
+
 amp <- find_primer_pair(raw, fwd = cfg$fwd, rev = cfg$rev)
 cat(length(amp), "contain the", MARKER, "primer pair\n")
 

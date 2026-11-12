@@ -382,7 +382,7 @@
 <tr style="background:#fafafa;"><td style="padding:6px 10px; border:1px solid #e5e7eb;">trnL g/h taxa</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">1,271</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">1,271</td></tr>
 <tr><td style="padding:6px 10px; border:1px solid #e5e7eb;">trnL food plants covered — exact name / incl. synonyms</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">1,136 / 1,301</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">1,136 / 1,301</td></tr>
 <tr style="background:#fafafa;"><td style="padding:6px 10px; border:1px solid #e5e7eb;">trnL c/d sequences / taxa</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">4,515 / 1,172</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">4,515 / 1,172</td></tr>
-<tr><td style="padding:6px 10px; border:1px solid #e5e7eb;">12SV5 sequences / taxa</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">2,684 / 1,984</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">2,676 / 1,983</td></tr>
+<tr><td style="padding:6px 10px; border:1px solid #e5e7eb;">12SV5 sequences / taxa</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">2,684 / 1,984</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">2,696 / 1,984</td></tr>
 <tr style="background:#fafafa;"><td style="padding:6px 10px; border:1px solid #e5e7eb;">12SV5 food animals covered — exact name / incl. synonyms</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">1,238 / 1,307</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">1,237 / 1,306</td></tr>
 </tbody></table>
             </div>
@@ -403,7 +403,7 @@
         <ul class="changes">
           <li>
             <div>
-              <strong>What it is:</strong> the species in each marker whose amplicons cannot be told apart (identical, or one contained in another, after trimming the primer sites; and, as a cautious second grouping, within one edit). In v2026.12: trnL g/h 889 of 1,250 species in a group (71%), trnL c/d 421 of 1,172 (36%), 12SV5 460 of 1,982 (23%). <span class="reason">Specific to a release; regenerate with code/Indistinguishable groups.R after any change to the reference.</span>
+              <strong>What it is:</strong> the species in each marker whose amplicons cannot be told apart (identical, or one contained in another, after trimming the primer sites; and, as a cautious second grouping, within one edit). In v2026.12: trnL g/h 889 of 1,250 species in a group (71%), trnL c/d 421 of 1,172 (36%), 12SV5 460 of 1,983 (23%). <span class="reason">Specific to a release; regenerate with code/Indistinguishable groups.R after any change to the reference.</span>
             </div>
           </li>
           <li>
@@ -489,7 +489,7 @@
           </li>
           <li>
             <div>
-              <strong>Effect:</strong> 2,678 to 2,676 sequences and 1,983 taxa unchanged; food-animal coverage unchanged at 1,237 of 2,121 by exact name (1,306 with synonyms). Overall for 12SV5 against 2026.11: 2,684 to 2,676 sequences, 1,984 to 1,983 taxa (only <em>Chitala chitala</em> lost).
+              <strong>Effect:</strong> 2,678 to 2,676 sequences and 1,983 taxa unchanged; food-animal coverage unchanged at 1,237 of 2,121 by exact name (1,306 with synonyms). Overall for 12SV5 against 2026.11 (with the mouse card below): 2,684 to 2,696 sequences, 1,984 taxa unchanged (<em>Chitala chitala</em> lost, <em>Mus musculus</em> gained).
             </div>
           </li>
         </ul>
@@ -507,6 +507,50 @@
           <li>
             <div>
               The filter that drops accessions listed in <span class="tag">omit-accessions.csv</span> never matched: names returned by the NCBI query start with '&gt;', so the accession comparison always failed and omitted records could be added back. It was caught when MH248237.1 reappeared in a test run. The leading '&gt;' is now stripped before the comparison; the plastome path was not affected.
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header new">
+        <span class="badge badge-new">NEW</span>
+        <span class="card-filename">12SV5 — Mus musculus added (BINF-79)</span>
+        <span class="card-subtitle">2,676 → 2,696</span>
+      </div>
+      <div class="card-body">
+        <ul class="changes">
+          <li>
+            <div>
+              <strong>What:</strong> <em>Mus musculus</em> was in the 2022 reference but not the current ones, because the build only searches for food-list species. Added through the Extend notebook: 441 NCBI records with the V5 primer pair reduce to 20 sequences (11 distinct amplicons; one species-level name and subspecies such as <em>castaneus</em>, <em>domesticus</em>, <em>musculus</em>).
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Checked:</strong> no other species shares the mouse V5 amplicon (nearest is <em>Rattus rattus</em>, 7-9 edits). Four PDB mitoribosome entries (<span class="tag">pdb|7PNT</span> to <span class="tag">7PNW</span>) were excluded because their accession does not resolve to a taxon; 7PNW was resolved to <em>Homo sapiens</em>, which made QC check 11 fail. The NCBI query returns at most 500 records, so a rare haplotype could be missed.
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Effect:</strong> not a food species, so food coverage is unchanged; 12SV5 is 2,696 sequences and 1,984 taxa.
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header modified">
+        <span class="badge badge-modified">MODIFIED</span>
+        <span class="card-filename">code/Extend reference.Rmd</span>
+        <span class="card-subtitle">PDB filter</span>
+      </div>
+      <div class="card-body">
+        <ul class="changes">
+          <li>
+            <div>
+              Records whose accession starts with <span class="tag">pdb|</span> are dropped from the NCBI results before taxonomy is resolved.
             </div>
           </li>
         </ul>
