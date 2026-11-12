@@ -266,6 +266,16 @@
         <span class="badge badge-modified">MODIFIED</span>
       </div>
       <div class="tree-row">
+        <span class="connector">│   ├── </span>
+        <span class="filename new">Indistinguishable groups.R</span>
+        <span class="badge badge-new">NEW</span>
+      </div>
+      <div class="tree-row">
+        <span class="connector">│   └── </span>
+        <span class="filename new">functions/collapse_to_group_rank.R</span>
+        <span class="badge badge-new">NEW</span>
+      </div>
+      <div class="tree-row">
         <span class="connector">├── </span>
         <span class="filename modified">foodseq_reference_pipeline.Rmd (comment)</span>
         <span class="badge badge-modified">MODIFIED</span>
@@ -282,6 +292,11 @@
       <div class="tree-row" style="margin-top:6px">
         <span class="connector">└── </span>
         <span class="filename folder">data/outputs/</span>
+      </div>
+      <div class="tree-row">
+        <span class="connector">    ├── </span>
+        <span class="filename new">indistinguishable-groups/ (3 tables + README)</span>
+        <span class="badge badge-new">NEW</span>
       </div>
       <div class="tree-row">
         <span class="connector">    ├── </span>
@@ -354,6 +369,40 @@
 <tr style="background:#fafafa;"><td style="padding:6px 10px; border:1px solid #e5e7eb;">trnL c/d sequences / taxa</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">4,515 / 1,172</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">4,515 / 1,172</td></tr>
 <tr><td style="padding:6px 10px; border:1px solid #e5e7eb;">12SV5 sequences / taxa</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">2,684 / 1,984</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">2,684 / 1,984</td></tr>
 </tbody></table>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-header">Species resolution</div>
+
+    <div class="card">
+      <div class="card-header new">
+        <span class="badge badge-new">NEW</span>
+        <span class="card-filename">data/outputs/indistinguishable-groups/</span>
+        <span class="card-subtitle">3 tables + README</span>
+      </div>
+      <div class="card-body">
+        <ul class="changes">
+          <li>
+            <div>
+              <strong>What it is:</strong> the species in each marker whose amplicons cannot be told apart (identical, or one contained in another, after trimming the primer sites; and, as a cautious second grouping, within one edit). In v2026.12: trnL g/h 889 of 1,250 species in a group (71%), trnL c/d 421 of 1,172 (36%), 12SV5 465 of 1,983 (23%). <span class="reason">Specific to a release; regenerate with code/Indistinguishable groups.R after any change to the reference.</span>
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>For 12S agglomeration:</strong> <span class="tag">12SV5_rank_collapse_map_v2026.12.csv</span> says what each species collapses to (itself, or the lowest taxon its whole group shares), and <span class="tag">glom_to_group_rank()</span> in <span class="tag">code/functions/collapse_to_group_rank.R</span> applies it to a phyloseq object and runs tax_glom. <span class="reason">The collapsed column has to be the first taxonomy column, or tax_glom merges nothing; the function handles that and was tested for conserved read counts.</span>
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>For common names:</strong> a draft group common name for each species and group (the shared last word of the members' names, else a taxon label such as 'Rosaceae (family)'). <span class="reason">These are suggestions to curate; assign_common_names() itself has not been changed.</span>
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Review flags:</strong> six 12SV5 groups share a rank above family, which usually means a mislabelled reference record (BINF-321); collapsing them is provisional.
             </div>
           </li>
         </ul>
