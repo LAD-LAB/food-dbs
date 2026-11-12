@@ -30,7 +30,7 @@ Release v2026.12:
 |---|---|---|---|---|---|
 | trnL g/h | 1,250 | 889 (71%) | 176 | 713 | 1,014 (81%) |
 | trnL c/d | 1,172 | 421 (36%) | 125 | 101 | not computed |
-| 12SV5 | 1,983 | 465 (23%) | 158 | 397 | 919 (46%) |
+| 12SV5 | 1,982 | 459 (23%) | 157 | 394 | 913 (46%) |
 
 "Never distinguishable" means every sequence the species has is shared with another species. "Partly shared" means it has some sequence of its own and some shared ones.
 
@@ -49,7 +49,7 @@ ps12 <- glom_to_group_rank(ps12, map, scheme = "one_edit") # cautious: also 1-ed
 
 **Map columns:** `species`, `genus`, `family`, `collapse_rank`, `collapse_taxon`, `group_id`, `n_species_in_group`, the same four with `_1edit` for the cautious grouping, `group_common_name` and `review_flag`.
 
-**Read `review_flag`.** Six 12SV5 groups share a rank above family (class or order), which usually means a mislabelled record in the reference rather than real ambiguity. They are tracked in BINF-321, and collapsing them is provisional. The largest case is `12SV5_G001`: 46 species, mostly *Sebastes*, collapse to the order Perciformes only because one *Ophiodon elongatus* record shares the amplicon.
+**Read `review_flag`.** A group that shares a rank above family (class or order) usually means a mislabelled record in the reference rather than real ambiguity. In v2026.12 one 12SV5 group is flagged: *Coris aygula* with three *Lutjanus* species. It was reviewed in BINF-321 and is genuine (the whole 12S genes of *C. aygula* and *L. kasmira* differ by about 7%; only the short V5 window is shared), so the V5 amplicon really cannot separate them and the collapse rank is the class Actinopteri. That is correct but coarse; for these species you may prefer to leave them uncollapsed. The five mislabelled groups found in the same review were fixed by omitting the records (see `data/inputs/omit-accessions.csv`). Check the flag again after any new release, since a flagged group is usually a reference problem.
 
 ## Common names
 

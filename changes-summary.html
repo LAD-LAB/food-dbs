@@ -285,8 +285,13 @@
         <span class="filename folder">data/inputs/</span>
       </div>
       <div class="tree-row">
+        <span class="connector">│   ├── </span>
+        <span class="filename modified">omit-accessions.csv (+11 rows)</span>
+        <span class="badge badge-modified">MODIFIED</span>
+      </div>
+      <div class="tree-row">
         <span class="connector">│   └── </span>
-        <span class="filename modified">omit-accessions.csv (+2 rows)</span>
+        <span class="filename modified">known-absent-species.csv (+ Chitala chitala)</span>
         <span class="badge badge-modified">MODIFIED</span>
       </div>
       <div class="tree-row" style="margin-top:6px">
@@ -305,7 +310,17 @@
       </div>
       <div class="tree-row">
         <span class="connector">    ├── </span>
-        <span class="filename modified">{dada2,qiime2}-compatible/{trnLCD,12Sv5}/ (_v2026.12, unchanged content)</span>
+        <span class="filename modified">{dada2,qiime2}-compatible/12Sv5/ (_v2026.12, 6 records fewer)</span>
+        <span class="badge badge-modified">MODIFIED</span>
+      </div>
+      <div class="tree-row">
+        <span class="connector">    ├── </span>
+        <span class="filename modified">{dada2,qiime2}-compatible/trnLCD/ (_v2026.12, unchanged content)</span>
+        <span class="badge badge-modified">MODIFIED</span>
+      </div>
+      <div class="tree-row">
+        <span class="connector">    ├── </span>
+        <span class="filename modified">animals_missing_12SV5.csv (814 → 815)</span>
         <span class="badge badge-modified">MODIFIED</span>
       </div>
       <div class="tree-row">
@@ -367,7 +382,8 @@
 <tr style="background:#fafafa;"><td style="padding:6px 10px; border:1px solid #e5e7eb;">trnL g/h taxa</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">1,271</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">1,271</td></tr>
 <tr><td style="padding:6px 10px; border:1px solid #e5e7eb;">trnL food plants covered — exact name / incl. synonyms</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">1,136 / 1,301</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">1,136 / 1,301</td></tr>
 <tr style="background:#fafafa;"><td style="padding:6px 10px; border:1px solid #e5e7eb;">trnL c/d sequences / taxa</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">4,515 / 1,172</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">4,515 / 1,172</td></tr>
-<tr><td style="padding:6px 10px; border:1px solid #e5e7eb;">12SV5 sequences / taxa</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">2,684 / 1,984</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">2,684 / 1,984</td></tr>
+<tr><td style="padding:6px 10px; border:1px solid #e5e7eb;">12SV5 sequences / taxa</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">2,684 / 1,984</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">2,678 / 1,983</td></tr>
+<tr style="background:#fafafa;"><td style="padding:6px 10px; border:1px solid #e5e7eb;">12SV5 food animals covered — exact name / incl. synonyms</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">1,238 / 1,307</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">1,237 / 1,306</td></tr>
 </tbody></table>
             </div>
           </li>
@@ -387,7 +403,7 @@
         <ul class="changes">
           <li>
             <div>
-              <strong>What it is:</strong> the species in each marker whose amplicons cannot be told apart (identical, or one contained in another, after trimming the primer sites; and, as a cautious second grouping, within one edit). In v2026.12: trnL g/h 889 of 1,250 species in a group (71%), trnL c/d 421 of 1,172 (36%), 12SV5 465 of 1,983 (23%). <span class="reason">Specific to a release; regenerate with code/Indistinguishable groups.R after any change to the reference.</span>
+              <strong>What it is:</strong> the species in each marker whose amplicons cannot be told apart (identical, or one contained in another, after trimming the primer sites; and, as a cautious second grouping, within one edit). In v2026.12: trnL g/h 889 of 1,250 species in a group (71%), trnL c/d 421 of 1,172 (36%), 12SV5 459 of 1,982 (23%). <span class="reason">Specific to a release; regenerate with code/Indistinguishable groups.R after any change to the reference.</span>
             </div>
           </li>
           <li>
@@ -402,7 +418,7 @@
           </li>
           <li>
             <div>
-              <strong>Review flags:</strong> six 12SV5 groups share a rank above family, which usually means a mislabelled reference record (BINF-321); collapsing them is provisional.
+              <strong>Review flags:</strong> a group that shares a rank above family usually means a mislabelled reference record. After the BINF-321 review one 12SV5 group is still flagged (<em>Coris aygula</em> with three <em>Lutjanus</em>); it is genuine, so its collapse to the class Actinopteri is correct but coarse.
             </div>
           </li>
         </ul>
@@ -414,14 +430,51 @@
     <div class="card">
       <div class="card-header modified">
         <span class="badge badge-modified">MODIFIED</span>
-        <span class="card-filename">qc_reference_build.R . _v2026.12 _Nov2026</span>
-        <span class="card-subtitle">0 FAIL, 2 WARN</span>
+        <span class="card-filename">12SV5 — six mislabelled records omitted (BINF-321)</span>
+        <span class="card-subtitle">2,684 → 2,678</span>
       </div>
       <div class="card-body">
         <ul class="changes">
           <li>
             <div>
-              The WARNs are the known <em>Correlophus ciliatus</em> control and the six 12SV5 cross-family groups tracked in BINF-321. The g/h species-dropped warning from 2026.11 is gone because no species was lost.
+              <strong>How they were found:</strong> QC check 11 flagged six groups of 12SV5 records from different families with an identical V5 amplicon. Comparing the <em>whole</em> 12S gene (about 950 bp, far more informative than the 100 bp V5 window) with each record's own relatives showed that five groups contain a mislabelled record and one is genuine. <span class="reason">No record was checked against a physical voucher.</span>
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Omitted:</strong> <span class="tag">ON764424.1</span> (labelled <em>Chitala chitala</em>; 12S 100.0% identical to the <em>Osteoglossum bicirrhosum</em> mitogenome, 87% to a real <em>Chitala</em>); <span class="tag">AF417343.1</span> (<em>Osteoglossum</em>; notopterid-type, so the two labels from that study look swapped); <span class="tag">PX119167.1</span> (<em>Sebastes paucispinis</em>; 100.0% identical to the lingcod <em>Ophiodon elongatus</em> mitogenome); <span class="tag">NC_022490.1</span> (RefSeq <em>Nesiarchus nasutus</em>; 96-97% identical to flatfish); <span class="tag">AM931025.1</span> (<em>Epinephelus marginatus</em>; 98% to <em>Argyrosomus</em>, 95% to its own species); <span class="tag">AF447989.1</span> (<em>Carcharodon carcharias</em>; 100.0% identical to <em>Cetorhinus maximus</em>, 94.7% to the other great white).
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Genuine:</strong> <em>Coris aygula</em> and <em>Lutjanus kasmira</em> share the V5 window but their whole 12S genes differ by about 7% and each matches its own relatives, so it is a conserved region, not a mislabel. It remains the one flagged 12SV5 group.
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong><em>Chitala chitala</em> is lost:</strong> all four NCBI records with a V5 site (<span class="tag">ON764424.1</span>, <span class="tag">NC_070068.1</span>, <span class="tag">AF417344.1</span>, <span class="tag">KX894524.1</span>) carry the <em>Osteoglossum</em> 12S sequence. The species goes into known-absent-species.csv and the last three go on the omit list so a rebuild cannot add them. <span class="reason">The RefSeq record NC_070068.1 is among them, which is worth reporting to NCBI (BINF-323).</span>
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Effect:</strong> 2,684 to 2,678 sequences and 1,984 to 1,983 taxa; food-animal coverage 1,238 to 1,237 of 2,121 by exact name (1,307 to 1,306 with synonyms).
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header modified">
+        <span class="badge badge-modified">MODIFIED</span>
+        <span class="card-filename">qc_reference_build.R . _v2026.12 _Nov2026</span>
+        <span class="card-subtitle">0 FAIL, 3 WARN</span>
+      </div>
+      <div class="card-body">
+        <ul class="changes">
+          <li>
+            <div>
+              The WARNs are the known <em>Correlophus ciliatus</em> control, <em>Chitala chitala</em> dropping from 12SV5, and the one remaining 12SV5 cross-family group (reviewed, genuine). On 12SV5 the check went from six groups to one. The g/h species-dropped warning from 2026.11 is gone because no species was lost.
             </div>
           </li>
         </ul>
@@ -444,7 +497,7 @@
           </li>
           <li>
             <div>
-              <span class="reason">2026.12 is not deposited on Zenodo yet; the latest deposited version is 2026.11 (10.5281/zenodo.24144519).</span> The 12SV5 and trnL c/d files are unchanged in content.
+              <span class="reason">2026.12 is not deposited on Zenodo yet; the latest deposited version is 2026.11 (10.5281/zenodo.24144519).</span> The trnL c/d files are unchanged in content.
             </div>
           </li>
         </ul>
