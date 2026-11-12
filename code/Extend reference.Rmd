@@ -322,7 +322,7 @@ if (length(missed) > 0) {
 
 # Update the common names
 
-The common-name files (`data/outputs/common-names/`) have one row per distinct reference amplicon, so the species just added have no row yet and `assign_common_names()` cannot name them. This rebuilds the file for the extended marker with `code/Common names.R`, carrying the hand-curated `conventional_name` column forward from the current file, and writes the lists to review to `data/outputs/common-names/review/`. It runs before the QC gate, whose check 12 reports whether the file covers the reference. Set `UPDATE_COMMON_NAMES <- FALSE` to skip it.
+The common-name files (`data/outputs/common-names/`) have one row per distinct reference amplicon, so the species just added have no row yet and `assign_common_names()` cannot name them. This rebuilds the file for the extended marker with `code/Common names.R`, carrying the hand-curated `conventional_name` column forward from the current file, and writes the lists to review to `data/outputs/common-names/review/`. It runs before the QC gate, whose check 12 fails if the file does not cover the reference. Set `UPDATE_COMMON_NAMES <- FALSE` to skip it.
 
 The files change in place, so if the extension is abandoned afterwards, restore them with `git checkout -- data/outputs/common-names`.
 

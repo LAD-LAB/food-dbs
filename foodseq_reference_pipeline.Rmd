@@ -49,7 +49,8 @@ QC_PREVIOUS_SUFFIX <- "-"
 
 # Rebuild the common-name files (data/outputs/common-names/) from this run's date-less outputs, carrying
 # the hand-curated conventional_name column forward from the files already there. Runs before the QC
-# gate, whose check 12 reports whether the files cover the reference. A failure only warns.
+# gate, whose check 12 fails if the files do not cover the reference. A failure here only warns,
+# but check 12 then fails the gate.
 UPDATE_COMMON_NAMES <- TRUE
 
 # ── Output directories ────────────────────────────────────────────────────────

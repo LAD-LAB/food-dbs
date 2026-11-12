@@ -613,7 +613,7 @@
         <ul class="changes">
           <li>
             <div>
-              <strong>QC check 12:</strong> warns when a reference amplicon has no row in the common-names file (or its primer-trimmed core lies in no row), so a skipped run shows up. WARN rather than FAIL so a build can be checked on its own; the release package includes these files, so it should pass before packaging. <strong>Automatic call:</strong> a new chunk before the QC gate in both notebooks runs <em>Common names.R</em> (switch: <em>UPDATE_COMMON_NAMES</em>; a failure only warns). The script has a <em>--marker</em> option for Extend, skips markers with no reference file, and accumulates its review lists across re-runs.
+              <strong>QC check 12:</strong> fails when a reference amplicon has no row in the common-names file (or its primer-trimmed core lies in no row), or the file is missing, so a skipped run cannot reach a release; the release package includes these files. <strong>Automatic call:</strong> a new chunk before the QC gate in both notebooks runs <em>Common names.R</em> (switch: <em>UPDATE_COMMON_NAMES</em>; a failure only warns). The script has a <em>--marker</em> option for Extend, skips markers with no reference file, and accumulates its review lists across re-runs.
             </div>
           </li>
         </ul>

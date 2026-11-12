@@ -510,7 +510,7 @@ Relative to 2026.11:
     `indistinguishable-groups/` (described under "File formats").
 -   **QC gate**: check 11 now finds one cross-family 12SV5 group (the
     genuine *Coris aygula* / *Lutjanus* one) instead of six. A new check 12
-    warns when the common-name files do not cover every reference
+    fails when the common-name files do not cover every reference
     amplicon.
 -   **File names**: all files are named `_v2026.12`; the trnL c/d files
     are unchanged in content.

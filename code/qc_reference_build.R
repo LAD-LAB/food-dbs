@@ -410,11 +410,11 @@ check_marker <- function(marker, tax_fasta, seq_fasta, prev_fasta,
   # assign_common_names() looks an ASV up as a substring of the `asv` column of the common-names
   # file, so a reference amplicon with no row (or whose primer-trimmed core lies in no row) can never
   # get a name. Species added by an extension or a rebuild fall in here until
-  # code/Common names.R is run. WARN rather than FAIL so a build can be checked on its own, but the release
-  # package includes these files (code/Build zenodo package.R): make this PASS before packaging.
+  # code/Common names.R is run. A FAIL, because the release package includes these files
+  # (code/Build zenodo package.R), so a stale or missing file would be published.
   if (!is.null(cn_file) && file.exists(seq_fasta)) {
     if (!file.exists(cn_file)) {
-      say("WARN", sprintf("common names: %s not found - run Rscript \"code/Common names.R\" .", basename(cn_file)))
+      say("FAIL", sprintf("common names: %s not found - run Rscript \"code/Common names.R\" .", basename(cn_file)))
     } else {
       amp <- unique(as.character(Biostrings::readDNAStringSet(seq_fasta)))
       cn  <- utils::read.csv(cn_file, stringsAsFactors = FALSE, check.names = FALSE, fileEncoding = "UTF-8-BOM")
@@ -426,7 +426,7 @@ check_marker <- function(marker, tax_fasta, seq_fasta, prev_fasta,
       if (!length(miss)) {
         say("PASS", sprintf("common names: all %d distinct amplicons are covered by %s", length(amp), basename(cn_file)))
       } else {
-        say("WARN", sprintf("common names: %d of %d distinct amplicons have no row in %s - run Rscript \"code/Common names.R\" . %s",
+        say("FAIL", sprintf("common names: %d of %d distinct amplicons have no row in %s - run Rscript \"code/Common names.R\" . %s",
                             length(miss), length(amp), basename(cn_file), if (cur_sfx == "") "-" else cur_sfx))
       }
     }

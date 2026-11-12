@@ -16,7 +16,7 @@
 ##   SHA256SUMS.txt                          every file above except README.md and itself
 ## The common-name review lists, the coverage lists and the code are in the GitHub repository only.
 ##
-## It does not decide whether the common-name files are current: run the QC gate first (check 12 warns if not).
+## It does not decide whether the common-name files are current: run the QC gate first (check 12 fails if not).
 
 args <- commandArgs(trailingOnly = TRUE)
 REPO <- normalizePath(if (length(args) >= 1) args[1] else ".", mustWork = TRUE)
