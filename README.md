@@ -46,7 +46,7 @@ food-dbs/
 │       │   ├── 12Sv5/
 │       │   ├── trnLCD/
 │       │   └── archive/            # superseded releases, as above
-│       ├── common-names/           # trnL and 12S ASV common names CSVs, built against a pre-Aug 2026 reference
+│       ├── common-names/           # trnL and 12S ASV common names CSVs, rebuilt for v2026.12 by code/Common names.R (see its README)
 │       ├── indistinguishable-groups/ # Species that share an amplicon, and the lookup for agglomerating 12S results (see its README)
 │       ├── plants_missing_trnL.csv    # Food plants without trnL coverage (current run)
 │       └── animals_missing_12SV5.csv  # Food animals without 12SV5 coverage (current run)
@@ -269,6 +269,8 @@ SLURM job scripts for all three are generated and submitted automatically by the
 6.  Once jobs are complete, run **Part A** (trnL) and/or **Part B** (12SV5) sequentially
 
 7.  The notebook's final section, **Verify before shipping**, runs the QC gate automatically and prints the result — 0 FAIL means the build is safe to archive. If `QC_PREVIOUS_SUFFIX` was left at its default (`"-"`), this step fails loudly rather than comparing against the wrong build; set it and re-run just that chunk.
+
+8.  After a release, rebuild the common-name files with `Rscript "code/Common names.R" . _v2026.12` (see `data/outputs/common-names/README.md`). It carries the hand-curated `conventional_name` column forward from the previous files, so run it before committing new ones, and work through the lists it writes to `data/outputs/common-names/review/`.
 
 Output files are written to `data/outputs/dada2-compatible/` and `data/outputs/qiime2-compatible/` as date-less files (`trnLGH.fasta`, not `trnLGH_v2026.12.fasta`) — once the QC gate passes, archive them under a new suffix before the next rebuild overwrites them in place.
 

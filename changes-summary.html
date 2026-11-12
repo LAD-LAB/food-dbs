@@ -574,6 +574,52 @@
       </div>
     </div>
 
+    <div class="section-header">Common names</div>
+
+    <div class="card">
+      <div class="card-header new">
+        <span class="badge badge-new">NEW</span>
+        <span class="card-filename">code/Common names.R</span>
+        <span class="card-subtitle">BINF-232</span>
+      </div>
+      <div class="card-body">
+        <ul class="changes">
+          <li>
+            <div>
+              <strong>What it does:</strong> rebuilds the trnL and 12S common-name files from a reference release (one row per distinct amplicon: asv, name, taxon, common_name) and carries the hand-curated <em>conventional_name</em> column forward from the previous file instead of regenerating it. Runs with one command; no MButils dependency.
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Result:</strong> trnL 1,101 rows (was 1,037), 12S 2,421 (was 2,169, with 23 hand-added rows kept). Through <em>assign_common_names()</em> the share of reference ASVs that get a name goes from 50.0% to 50.6% (trnL) and 65.3% to 65.9% (12S). Earlier names are kept; the gap that was never curated is not closed: 522 trnL and 795 12S rows have no conventional_name.
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Review lists</strong> in <span class="tag">data/outputs/common-names/review/</span>: rows needing a name (with a draft from the species' own common name for 425 trnL and 190 12S rows), carried names whose species list has changed (120 trnL, 265 12S), and retired rows.
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header modified">
+        <span class="badge badge-modified">MODIFIED</span>
+        <span class="card-filename">data/outputs/common-names/{trnL,12S} common names.csv</span>
+        <span class="card-subtitle">regenerated</span>
+      </div>
+      <div class="card-body">
+        <ul class="changes">
+          <li>
+            <div>
+              Rebuilt against v2026.12; see the README in that folder.
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
     <div class="section-header">Release naming &amp; archive</div>
 
     <div class="card">
