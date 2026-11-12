@@ -272,6 +272,8 @@ SLURM job scripts for all three are generated and submitted automatically by the
 
 8.  The common-name files (`data/outputs/common-names/`) are rebuilt automatically: the notebook runs `code/Common names.R` just before the QC gate (set `UPDATE_COMMON_NAMES <- FALSE` in Configuration to skip it), and `Extend reference.Rmd` does the same for the marker it extended. The script carries the hand-curated `conventional_name` column forward from the files already there, so commit the new files only after reviewing the lists it writes to `data/outputs/common-names/review/`. QC check 12 warns if the files do not cover every amplicon in the reference. To run it by hand: `Rscript "code/Common names.R" . _v2026.12` (see `data/outputs/common-names/README.md`).
 
+9.  To package a release for Zenodo, run `Rscript "code/Build zenodo package.R" . 2026.12 "../zenodo-upload-v2026.12" --commit=<hash>` after the branch is merged (leave `--commit` off for a draft). The package holds the DADA2 and QIIME 2 files for the three markers, three input files, the two common-name files and the indistinguishable-groups tables, the README written in `zenodo/README_v2026.12.md`, and checksums. The review lists, coverage lists and code stay in the repository.
+
 Output files are written to `data/outputs/dada2-compatible/` and `data/outputs/qiime2-compatible/` as date-less files (`trnLGH.fasta`, not `trnLGH_v2026.12.fasta`) — once the QC gate passes, archive them under a new suffix before the next rebuild overwrites them in place.
 
 ------------------------------------------------------------------------

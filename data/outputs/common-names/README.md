@@ -10,7 +10,7 @@ Rscript "code/Common names.R" . _v2026.12 --dry    # print the numbers, write no
 ## When it runs
 
 * **Automatically**, in `foodseq_reference_pipeline.Rmd` (after the builds, before the QC gate; `UPDATE_COMMON_NAMES <- TRUE` in Configuration) and in `Extend reference.Rmd` (for the marker just extended). A failure only warns.
-* **QC check 12** in `code/qc_reference_build.R` warns when a reference amplicon has no row in the file (or its primer-trimmed core lies in no row), so a skipped or forgotten run shows up. It is a WARN, not a FAIL, because the files are not part of the release package.
+* **QC check 12** in `code/qc_reference_build.R` warns when a reference amplicon has no row in the file (or its primer-trimmed core lies in no row), so a skipped or forgotten run shows up. It is a WARN, not a FAIL, so that a build can be checked on its own, but these files are part of the Zenodo release package (`code/Build zenodo package.R`), so make it PASS before packaging.
 * **By hand** with the commands above, for example after editing the food list.
 
 The previous files are the source of the hand-curated names, so the script changes them in place: running it twice in a row is harmless (every row then matches itself), and if a build is abandoned afterwards, `git checkout -- data/outputs/common-names` restores them. Commit new files only after looking at the review lists.

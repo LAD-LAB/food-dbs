@@ -410,7 +410,8 @@ check_marker <- function(marker, tax_fasta, seq_fasta, prev_fasta,
   # assign_common_names() looks an ASV up as a substring of the `asv` column of the common-names
   # file, so a reference amplicon with no row (or whose primer-trimmed core lies in no row) can never
   # get a name. Species added by an extension or a rebuild fall in here until
-  # code/Common names.R is run; WARN, not FAIL, because the files are not part of the release package.
+  # code/Common names.R is run. WARN rather than FAIL so a build can be checked on its own, but the release
+  # package includes these files (code/Build zenodo package.R): make this PASS before packaging.
   if (!is.null(cn_file) && file.exists(seq_fasta)) {
     if (!file.exists(cn_file)) {
       say("WARN", sprintf("common names: %s not found - run Rscript \"code/Common names.R\" .", basename(cn_file)))
