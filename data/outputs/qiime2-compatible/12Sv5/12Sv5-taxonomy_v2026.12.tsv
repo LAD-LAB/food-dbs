@@ -387,7 +387,6 @@ NC_020611.1	Eukaryota;Chordata;Chondrichthyes;Carcharhiniformes;Carcharhinidae;C
 PZ282803.1	Eukaryota;Chordata;Chondrichthyes;Carcharhiniformes;Carcharhinidae;Carcharhinus;Carcharhinus obscurus;NA;NA;NA
 MW528216.1	Eukaryota;Chordata;Chondrichthyes;Carcharhiniformes;Carcharhinidae;Carcharhinus;Carcharhinus perezii;NA;NA;NA
 NC_024596.1	Eukaryota;Chordata;Chondrichthyes;Carcharhiniformes;Carcharhinidae;Carcharhinus;Carcharhinus plumbeus;NA;NA;NA
-AF447989.1	Eukaryota;Chordata;Chondrichthyes;Lamniformes;Lamnidae;Carcharodon;Carcharodon carcharias;NA;NA;NA
 NC_022415.1	Eukaryota;Chordata;Chondrichthyes;Lamniformes;Lamnidae;Carcharodon;Carcharodon carcharias;NA;NA;NA
 NC_015350.1	Eukaryota;Chordata;Actinopteri;Tetraodontiformes;Tetraodontidae;Carinotetraodon;Carinotetraodon lorteti;NA;NA;NA
 NC_015352.1	Eukaryota;Chordata;Actinopteri;Tetraodontiformes;Tetraodontidae;Carinotetraodon;Carinotetraodon salivator;NA;NA;NA
@@ -535,7 +534,6 @@ PV591957.1	Eukaryota;Chordata;Actinopteri;Siluriformes;Sisoridae;Chimarrichthys;
 AP018763.1	Eukaryota;Chordata;Actinopteri;Clupeiformes;Chirocentridae;Chirocentrus;Chirocentrus dorab;NA;NA;NA
 PX430014.1	Eukaryota;Chordata;Actinopteri;Clupeiformes;Chirocentridae;Chirocentrus;Chirocentrus dorab;NA;NA;NA
 PX904198.1	Eukaryota;Chordata;Actinopteri;Clupeiformes;Chirocentridae;Chirocentrus;Chirocentrus dorab;NA;NA;NA
-ON764424.1	Eukaryota;Chordata;Actinopteri;Osteoglossiformes;Notopteridae;Chitala;Chitala chitala;NA;NA;NA
 NC_012711.1	Eukaryota;Chordata;Actinopteri;Osteoglossiformes;Notopteridae;Chitala;Chitala lopis;NA;NA;NA
 LC661307.1	Eukaryota;Chordata;Actinopteri;Aulopiformes;Chlorophthalmidae;Chlorophthalmus;Chlorophthalmus albatrossis;NA;NA;NA
 LC669503.1	Eukaryota;Chordata;Actinopteri;Aulopiformes;Chlorophthalmidae;Chlorophthalmus;Chlorophthalmus albatrossis;NA;NA;NA
@@ -814,7 +812,6 @@ AY949338.1	Eukaryota;Chordata;Actinopteri;Perciformes;Serranidae;Epinephelus;Epi
 NC_067042.1	Eukaryota;Chordata;Actinopteri;Perciformes;Serranidae;Epinephelus;Epinephelus maculatus;NA;NA;NA
 AY949390.1	Eukaryota;Chordata;Actinopteri;Perciformes;Serranidae;Epinephelus;Epinephelus malabaricus;NA;NA;NA
 KU877247.1	Eukaryota;Chordata;Actinopteri;Perciformes;Serranidae;Epinephelus;Epinephelus malabaricus;NA;NA;NA
-AM931025.1	Eukaryota;Chordata;Actinopteri;Perciformes;Serranidae;Epinephelus;Epinephelus marginatus;NA;NA;NA
 AY949369.1	Eukaryota;Chordata;Actinopteri;Perciformes;Serranidae;Epinephelus;Epinephelus marginatus;NA;NA;NA
 NC_087998.1	Eukaryota;Chordata;Actinopteri;Perciformes;Serranidae;Epinephelus;Epinephelus marginatus;NA;NA;NA
 PZ507564.1	Eukaryota;Chordata;Actinopteri;Perciformes;Serranidae;Epinephelus;Epinephelus melanostigma;NA;NA;NA
@@ -1706,7 +1703,6 @@ OR353710.1	Eukaryota;Chordata;Mammalia;Artiodactyla;Phocoenidae;Neophocaena;Neop
 PX734658.1	Eukaryota;Chordata;Actinopteri;Siluriformes;Plotosidae;Neosilurus;Neosilurus hyrtlii;NA;NA;NA
 PX734672.1	Eukaryota;Chordata;Actinopteri;Siluriformes;Plotosidae;Neosilurus;Neosilurus hyrtlii;NA;NA;NA
 PX734694.1	Eukaryota;Chordata;Actinopteri;Siluriformes;Plotosidae;Neosilurus;Neosilurus hyrtlii;NA;NA;NA
-NC_022490.1	Eukaryota;Chordata;Actinopteri;Scombriformes;Gempylidae;Nesiarchus;Nesiarchus nasutus;NA;NA;NA
 PV720033.1	Eukaryota;Chordata;Actinopteri;Scombriformes;Gempylidae;Nesiarchus;Nesiarchus nasutus;NA;NA;NA
 PX683765.1	Eukaryota;Chordata;Actinopteri;Siluriformes;Ariidae;Netuma;Netuma bilineata;NA;NA;NA
 MW373533.1	Eukaryota;Chordata;Actinopteri;Siluriformes;Ariidae;Netuma;Netuma thalassina;NA;NA;NA
@@ -1798,7 +1794,6 @@ AF027985.2	Eukaryota;Chordata;Mammalia;Diprotodontia;Macropodidae;Osphranter;Osp
 NC_031363.1	Eukaryota;Chordata;Actinopteri;Anabantiformes;Osphronemidae;Osphronemus;Osphronemus goramy;NA;NA;NA
 PX415843.1	Eukaryota;Chordata;Actinopteri;Siluriformes;Callichthyidae;Osteogaster;Osteogaster aff. aeneus;NA;NA;NA
 PX415844.1	Eukaryota;Chordata;Actinopteri;Siluriformes;Callichthyidae;Osteogaster;Osteogaster aff. aeneus;NA;NA;NA
-AF417343.1	Eukaryota;Chordata;Actinopteri;Osteoglossiformes;Osteoglossidae;Osteoglossum;Osteoglossum bicirrhosum;NA;NA;NA
 NC_003095.1	Eukaryota;Chordata;Actinopteri;Osteoglossiformes;Osteoglossidae;Osteoglossum;Osteoglossum bicirrhosum;NA;NA;NA
 KF374991.1	Eukaryota;Chordata;Actinopteri;Mugiliformes;Mugilidae;Osteomugil;Osteomugil engeli;NA;NA;NA
 LC720142.1	Eukaryota;Chordata;Actinopteri;Mugiliformes;Mugilidae;Osteomugil;Osteomugil engeli;NA;NA;NA
@@ -2309,7 +2304,6 @@ NC_039778.1	Eukaryota;Chordata;Actinopteri;Perciformes;Sebastidae;Sebastes;Sebas
 PZ519343.1	Eukaryota;Chordata;Actinopteri;Perciformes;Sebastidae;Sebastes;Sebastes norvegicus;NA;NA;NA
 OP035099.2	Eukaryota;Chordata;Actinopteri;Perciformes;Sebastidae;Sebastes;Sebastes ovalis;NA;NA;NA
 OR482533.1	Eukaryota;Chordata;Actinopteri;Perciformes;Sebastidae;Sebastes;Sebastes paucispinis;NA;NA;NA
-PX119167.1	Eukaryota;Chordata;Actinopteri;Perciformes;Sebastidae;Sebastes;Sebastes paucispinis;NA;NA;NA
 PX119168.1	Eukaryota;Chordata;Actinopteri;Perciformes;Sebastidae;Sebastes;Sebastes paucispinis;NA;NA;NA
 OR482520.1	Eukaryota;Chordata;Actinopteri;Perciformes;Sebastidae;Sebastes;Sebastes pinniger;NA;NA;NA
 OR546208.1	Eukaryota;Chordata;Actinopteri;Perciformes;Sebastidae;Sebastes;Sebastes polyspinis;NA;NA;NA
