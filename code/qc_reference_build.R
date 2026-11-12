@@ -13,16 +13,16 @@
 # If REPO_DIR is omitted, uses the current working directory.
 #
 # CURRENT_SUFFIX / PREVIOUS_SUFFIX select which build to check and which to
-# compare against, as filename suffixes (e.g. "_v2026.11"). Pass "-" for the
+# compare against, as filename suffixes (e.g. "_v2026.12"). Pass "-" for the
 # date-less filenames the pipeline itself writes (trnLGH_taxonomy.fasta etc.).
 # Defaults: CURRENT "_May2026", PREVIOUS "-".
 #
 # NOTE the pipeline OVERWRITES the date-less files in place, so right after a
 # rebuild those hold the NEW build, not the old baseline:
 #   on the cluster, straight after a rebuild:   ... .  -  _May2026
-#   locally, after archiving outputs by date:   ... .  _v2026.11  _Oct2026
+#   locally, after archiving outputs by date:   ... .  _v2026.12  _Nov2026
 #   (a previous build that has been archived is found in archive/<suffix>/,
-#    e.g. archive/oct2026/)
+#    e.g. archive/nov2026/)
 #
 # Coverage ratchet (check 6b): pins trnL and 12S to a FIXED legacy baseline
 # (archive/dateless/*_taxonomy.fasta) rather than "the previous build". Any

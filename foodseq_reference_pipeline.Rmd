@@ -39,7 +39,7 @@ R_MODULE     <- "R/4.3.0"    # R module name; check with 'module avail R'
 
 # ── QC gate ──────────────────────────────────────────────────────────────────
 # Suffix of the last archived build to compare record counts and species lists
-# against (e.g. "_v2026.11") - this pipeline always writes date-less files (see
+# against (e.g. "_v2026.12") - this pipeline always writes date-less files (see
 # A10/CD10/B9), so it has no memory of its own of what "previous" means; this
 # is the only way the QC gate at the end of the run finds out. Leaving this as
 # "-" is safe, not silent: qc_reference_build.R refuses to compare a build
