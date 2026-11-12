@@ -219,23 +219,22 @@
   </style>
 </head>
 <body>
-<h1>food-dbs — Changes in release 2026.11</h1>
-<p class="subtitle">Only what changed since release 2026.10 — last updated Nov 2026</p>
+<h1>food-dbs — Changes in release 2026.12</h1>
+<p class="subtitle">Only what changed since release 2026.11 — last updated Nov 2026</p>
 <p class="scope-note">
-  This page covers the changes made <strong>since the previous release, 2026.10</strong> (pipeline commit <span class="tag">fb143e0</span>, Zenodo 10.5281/zenodo.23772049). It does not repeat earlier work: for what changed up to 2026.10, see the earlier versions of this page in the git history (for example at commit <span class="tag">fb143e0</span>) or the notes for the earlier release.
+  This page covers the changes made <strong>since the previous release, 2026.11</strong> (pipeline commit <span class="tag">e040875</span>, Zenodo 10.5281/zenodo.24144519). It does not repeat earlier work: for what changed up to 2026.11, see the earlier versions of this page in the git history.
 </p>
 
 <div class="legend">
-  <div class="legend-item"><span class="badge badge-new">NEW</span> Created since 2026.10</div>
+  <div class="legend-item"><span class="badge badge-new">NEW</span> Created since 2026.11</div>
   <div class="legend-item"><span class="badge badge-modified">MODIFIED</span> Existing file edited</div>
   <div class="legend-item"><span class="badge badge-archived">ARCHIVED</span> Moved to archive/</div>
 </div>
 
 <div class="grid">
 
-  <!-- ── File tree ──────────────────────────────── -->
 <div class="panel">
-    <div class="panel-title">Files changed since 2026.10</div>
+    <div class="panel-title">Files changed since 2026.11</div>
     <div class="tree">
 
       <div class="tree-row">
@@ -244,22 +243,12 @@
       </div>
       <div class="tree-row">
         <span class="connector">├── </span>
-        <span class="filename modified">README.md (release note, coverage, citation-ready)</span>
-        <span class="badge badge-modified">MODIFIED</span>
-      </div>
-      <div class="tree-row">
-        <span class="connector">├── </span>
-        <span class="filename modified">pipeline-flowchart.html</span>
+        <span class="filename modified">README.md (release note, tables, file tree)</span>
         <span class="badge badge-modified">MODIFIED</span>
       </div>
       <div class="tree-row">
         <span class="connector">├── </span>
         <span class="filename modified">changes-summary.html</span>
-        <span class="badge badge-modified">MODIFIED</span>
-      </div>
-      <div class="tree-row">
-        <span class="connector">├── </span>
-        <span class="filename modified">foodseq_reference_pipeline.Rmd (A7, CD7, B5 omissions)</span>
         <span class="badge badge-modified">MODIFIED</span>
       </div>
       <div class="tree-row" style="margin-top:6px">
@@ -268,17 +257,17 @@
       </div>
       <div class="tree-row">
         <span class="connector">│   ├── </span>
-        <span class="filename modified">qc_reference_build.R (check 11)</span>
+        <span class="filename modified">qc_reference_build.R (usage text)</span>
         <span class="badge badge-modified">MODIFIED</span>
       </div>
       <div class="tree-row">
         <span class="connector">│   ├── </span>
-        <span class="filename modified">Extend reference.Rmd</span>
+        <span class="filename modified">Extend reference.Rmd, Coverage recheck.Rmd (suffix defaults)</span>
         <span class="badge badge-modified">MODIFIED</span>
       </div>
       <div class="tree-row">
-        <span class="connector">│   └── </span>
-        <span class="filename modified">Coverage recheck.Rmd (suffix defaults)</span>
+        <span class="connector">├── </span>
+        <span class="filename modified">foodseq_reference_pipeline.Rmd (comment)</span>
         <span class="badge badge-modified">MODIFIED</span>
       </div>
       <div class="tree-row" style="margin-top:6px">
@@ -286,139 +275,85 @@
         <span class="filename folder">data/inputs/</span>
       </div>
       <div class="tree-row">
-        <span class="connector">│   ├── </span>
-        <span class="filename new">omit-accessions.csv</span>
-        <span class="badge badge-new">NEW</span>
-      </div>
-      <div class="tree-row">
         <span class="connector">│   └── </span>
-        <span class="filename modified">known-absent-species.csv (+ Peperomia pellucida)</span>
+        <span class="filename modified">omit-accessions.csv (+2 rows)</span>
         <span class="badge badge-modified">MODIFIED</span>
       </div>
       <div class="tree-row" style="margin-top:6px">
-        <span class="connector">├── </span>
+        <span class="connector">└── </span>
         <span class="filename folder">data/outputs/</span>
       </div>
       <div class="tree-row">
-        <span class="connector">│   ├── </span>
-        <span class="filename modified">plants_missing_trnL.csv (271 → 272)</span>
+        <span class="connector">    ├── </span>
+        <span class="filename modified">{dada2,qiime2}-compatible/trnL/ (_v2026.12, 2 records fewer)</span>
         <span class="badge badge-modified">MODIFIED</span>
       </div>
       <div class="tree-row">
-        <span class="connector">│   ├── </span>
-        <span class="filename modified">{dada2,qiime2}-compatible/{trnL,trnLCD}/ (_v2026.11)</span>
+        <span class="connector">    ├── </span>
+        <span class="filename modified">{dada2,qiime2}-compatible/{trnLCD,12Sv5}/ (_v2026.12, unchanged content)</span>
         <span class="badge badge-modified">MODIFIED</span>
       </div>
       <div class="tree-row">
-        <span class="connector">│   ├── </span>
-        <span class="filename modified">{dada2,qiime2}-compatible/12Sv5/ (_v2026.11, unchanged content)</span>
-        <span class="badge badge-modified">MODIFIED</span>
-      </div>
-      <div class="tree-row">
-        <span class="connector">│   └── </span>
-        <span class="filename archived">{dada2,qiime2}-compatible/archive/oct2026/</span>
+        <span class="connector">    └── </span>
+        <span class="filename archived">{dada2,qiime2}-compatible/archive/nov2026/</span>
         <span class="badge badge-archived">ARCHIVED</span>
       </div>
 
     </div>
   </div><!-- /tree panel -->
 
-  <!-- ── Change cards ───────────────────────────── -->
   <div class="cards">
-
-    <div class="section-header">Corrections to releases 2026.08 and 2026.10</div>
-
-    <div class="card">
-      <div class="card-header modified">
-        <span class="badge badge-modified">MODIFIED</span>
-        <span class="card-filename">trnL g/h and c/d — eight mislabelled records omitted</span>
-        <span class="card-subtitle">2,116 → 2,109 (g/h), 4,520 → 4,515 (c/d)</span>
-      </div>
-      <div class="card-body">
-        <ul class="changes">
-          <li>
-            <div>
-              <strong>How it was found:</strong> a downstream wastewater dataset re-assigned with v2026.10 lost its most abundant lettuce ASV (50 bp, over 160,000 reads) to class level. The g/h record <span class="tag">PP081760.1</span>, labelled <em>Lonicera japonica</em> (Caprifoliaceae), carries a lettuce-type sequence, so lettuce reads matched records from two families and the assignment collapsed. <span class="reason">It arrived with the Aug 2026 build and is in the deposited 2026.08 and 2026.10 releases.</span>
-            </div>
-          </li>
-          <li>
-            <div>
-              <strong>What was checked:</strong> the amplicon between the primer sites was compared across all g/h records. Seven groups of records from different families have identical sequence. Seven of the eight records below are in those groups; the eighth, <span class="tag">PP081791.1</span>, comes from the same submission. Each was compared with its own species, genus and family and BLASTed against NCBI. <span class="reason">None was checked against a physical voucher.</span>
-            </div>
-          </li>
-          <li>
-            <div>
-              <strong>New in the Aug 2026 release (3):</strong> <span class="tag">PP081760.1</span> <em>Lonicera japonica</em> (lettuce-type); <span class="tag">PP081769.1</span> <em>Coix lacryma-jobi</em> (identical to the ginger-family <em>Zingiber mioga</em>; 13+ edits from every other <em>Coix</em>); <span class="tag">PP081791.1</span> <em>Aloe vera</em> (100% identical to <em>Rorippa cantoniensis</em>, mustard family, including another record from the same submission).
-            </div>
-          </li>
-          <li>
-            <div>
-              <strong>Present since at least the 2025 reference (5):</strong> <span class="tag">GU134556.1</span> <em>Elaeis guineensis</em> (identical to 13 Asteraceae records); <span class="tag">KX667944.1</span> <em>Sambucus nigra</em> (identical to <em>Lathyrus sylvestris</em>); <span class="tag">MK797493.1</span> <em>Peperomia pellucida</em> (identical to dozens of Moraceae records); <span class="tag">DQ221163.1</span> <em>Sesamum indicum</em> (identical to Apocynaceae records); <span class="tag">NC_057307.1</span> <em>Eugenia brasiliensis</em> (next card). All five were also flagged by the September 2026 label audit, and are in trnL c/d as well.
-            </div>
-          </li>
-          <li>
-            <div>
-              <strong>Effect:</strong> g/h loses one species, <em>Peperomia pellucida</em>, which has no other usable g/h record (now in <span class="tag">known-absent-species.csv</span>). c/d loses <em>Eugenia brasiliensis</em>. 12SV5 is unchanged. <span class="reason">The evidence for each omission is in data/inputs/omit-accessions.csv.</span>
-            </div>
-          </li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-header modified">
-        <span class="badge badge-modified">MODIFIED</span>
-        <span class="card-filename">NC_057307.1 — the RefSeq <em>Eugenia brasiliensis</em> plastome is not a <em>Eugenia</em> genome</span>
-        <span class="card-subtitle">replaced by MN095407.1 in g/h</span>
-      </div>
-      <div class="card-body">
-        <ul class="changes">
-          <li>
-            <div>
-              <strong>The record:</strong> a RefSeq complete chloroplast genome (160,802 bp), marked PROVISIONAL and identical to GenBank <span class="tag">MT900596.1</span> (Yunnan Institute of Tropical Crops, submitted Aug 2020). Neither record carries a voucher, isolate or publication.
-            </div>
-          </li>
-          <li>
-            <div>
-              <strong>Evidence it is Malpighiaceae:</strong> its rbcL is 99–100% identical to Malpighiaceae (<em>Aspidopterys</em>, <em>Malpighia</em>, <em>Hiptage</em>) in BLAST with no Myrtaceae in the top 30 hits; its matK is 99% identical to <em>Aspidopterys concava</em>. <span class="reason">The genus within Malpighiaceae was not determined.</span>
-            </div>
-          </li>
-          <li>
-            <div>
-              <strong>Evidence from other <em>E. brasiliensis</em> records:</strong> the independent plastome <span class="tag">MN095407.1</span> (Rodrigues et al. 2020) is only 94% identical to it in rbcL and 84% in matK, while 11 other <em>E. brasiliensis</em> records from at least four submissions (vouchers ICN 167416 and Lucas 126, isolate VCS35082) match MN095407.1 at 99.2–100%.
-            </div>
-          </li>
-          <li>
-            <div>
-              <strong>The fix:</strong> <span class="tag">MN095407.1</span> is the <em>E. brasiliensis</em> g/h record (98 bp, forward-primer-first, identical to <em>E. stipitata</em> and <em>E. uniflora</em> in that region). <span class="reason">c/d is built by alignment, not primer matching, so E. brasiliensis leaves c/d until a rebuild. MN095407.1's own GenBank record has no voucher either; its support is the paper and the agreement above.</span>
-            </div>
-          </li>
-        </ul>
-      </div>
-    </div>
 
     <div class="section-header">Database content</div>
 
     <div class="card">
       <div class="card-header modified">
         <span class="badge badge-modified">MODIFIED</span>
-        <span class="card-filename">Reference databases — 2026.10 vs 2026.11</span>
+        <span class="card-filename">trnL g/h — two nuclear-chromosome Oryza records omitted</span>
+        <span class="card-subtitle">2,109 → 2,107</span>
       </div>
       <div class="card-body">
         <ul class="changes">
           <li>
             <div>
-              <table style="border-collapse:collapse; font-size:0.8rem; width:100%;"><thead><tr style="background:#f0f2f5;"><th style="text-align:left; padding:6px 10px; border:1px solid #e5e7eb;">Database</th><th style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">2026.10</th><th style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">2026.11</th></tr></thead><tbody>
-<tr><td style="padding:6px 10px; border:1px solid #e5e7eb;">trnL g/h sequences</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">2,116</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">2,109</td></tr>
-<tr style="background:#fafafa;"><td style="padding:6px 10px; border:1px solid #e5e7eb;">trnL g/h taxa</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">1,272</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">1,271</td></tr>
-<tr><td style="padding:6px 10px; border:1px solid #e5e7eb;">trnL food plants covered — exact name</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">1,137 / 1,573 (72%)</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">1,136 / 1,573 (72%)</td></tr>
-<tr style="background:#fafafa;"><td style="padding:6px 10px; border:1px solid #e5e7eb;">trnL food plants covered — incl. synonyms</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">1,302 / 1,573 (83%)</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">1,301 / 1,573 (83%)</td></tr>
-<tr><td style="padding:6px 10px; border:1px solid #e5e7eb;">trnL c/d sequences</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">4,520</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">4,515</td></tr>
-<tr style="background:#fafafa;"><td style="padding:6px 10px; border:1px solid #e5e7eb;">trnL c/d taxa</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">1,173</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">1,172</td></tr>
-<tr><td style="padding:6px 10px; border:1px solid #e5e7eb;">12SV5 sequences</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">2,684</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">2,684</td></tr>
-<tr style="background:#fafafa;"><td style="padding:6px 10px; border:1px solid #e5e7eb;">12SV5 taxa</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">1,984</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">1,984</td></tr>
+              <strong>The records:</strong> <span class="tag">AP014965.1</span> and <span class="tag">AP014968.1</span> are <em>Oryza sativa</em> Japonica Group nuclear-chromosome records (Nipponbare chromosomes 9 and 12), added by hand through <span class="tag">Manual renaming.csv</span>. Each carries a copy of the chloroplast trnL region that has diverged from the chloroplast sequence (6 SNPs, and a 1 bp deletion plus 1 SNP, against <span class="tag">NC_031333.1</span>): the pattern of a nuclear copy of plastid DNA, not a species difference.
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Why it mattered:</strong> <span class="tag">AP014965.1</span> was the only source of an <em>O. sativa</em>-only trnL variant, so two rice ASVs looked like different taxa (the handbook's harmonization example). <span class="reason">A labmate spotted it; an analysis of the databases confirmed the second record behaves the same way.</span>
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>What trnL can say about rice:</strong> the <em>O. sativa</em> and <em>O. glaberrima</em> chloroplast sequences are identical in g/h and c/d, and <em>O. rufipogon</em> differs by one base in g/h (from a single plastid assembly) and is not in c/d. A rice ASV should be reported at genus level.
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Effect:</strong> 1,271 taxa and food-plant coverage unchanged; <em>O. sativa</em> keeps its two chloroplast records. <span class="reason">The omit list overrides the add rows in Manual renaming.csv, so a rebuild or Extend run cannot bring them back. Six other nuclear-chromosome records remain in g/h (<em>Brassica napus</em>, four <em>B. oleracea</em>, tomato). They are also 1-3 edits from their species' chloroplast sequence, but in <em>B. oleracea</em> and tomato that chloroplast sequence is already species-specific, so unlike rice they do not change which species look distinguishable. <em>B. napus</em> is the exception (its chloroplast sequence is shared with nine other <em>Brassica</em> species and its nuclear record is shared with <em>B. oleracea</em>). They were left and have not been reviewed.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header modified">
+        <span class="badge badge-modified">MODIFIED</span>
+        <span class="card-filename">Reference databases — 2026.11 vs 2026.12</span>
+      </div>
+      <div class="card-body">
+        <ul class="changes">
+          <li>
+            <div>
+              <table style="border-collapse:collapse; font-size:0.8rem; width:100%;"><thead><tr style="background:#f0f2f5;"><th style="text-align:left; padding:6px 10px; border:1px solid #e5e7eb;">Database</th><th style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">2026.11</th><th style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">2026.12</th></tr></thead><tbody>
+<tr><td style="padding:6px 10px; border:1px solid #e5e7eb;">trnL g/h sequences</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">2,109</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">2,107</td></tr>
+<tr style="background:#fafafa;"><td style="padding:6px 10px; border:1px solid #e5e7eb;">trnL g/h taxa</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">1,271</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">1,271</td></tr>
+<tr><td style="padding:6px 10px; border:1px solid #e5e7eb;">trnL food plants covered — exact name / incl. synonyms</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">1,136 / 1,301</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">1,136 / 1,301</td></tr>
+<tr style="background:#fafafa;"><td style="padding:6px 10px; border:1px solid #e5e7eb;">trnL c/d sequences / taxa</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">4,515 / 1,172</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">4,515 / 1,172</td></tr>
+<tr><td style="padding:6px 10px; border:1px solid #e5e7eb;">12SV5 sequences / taxa</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">2,684 / 1,984</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">2,684 / 1,984</td></tr>
 </tbody></table>
-              <p style="font-size:0.74rem; color:#9ca3af; margin-top:6px;">Coverage uses the same method and denominators as the README tables, recomputed for 2026.10 first to confirm it reproduces the published figures.</p>
             </div>
           </li>
         </ul>
@@ -430,52 +365,14 @@
     <div class="card">
       <div class="card-header modified">
         <span class="badge badge-modified">MODIFIED</span>
-        <span class="card-filename">qc_reference_build.R — check 11: cross-family identical amplicons</span>
+        <span class="card-filename">qc_reference_build.R . _v2026.12 _Nov2026</span>
+        <span class="card-subtitle">0 FAIL, 2 WARN</span>
       </div>
       <div class="card-body">
         <ul class="changes">
           <li>
             <div>
-              <strong>The check:</strong> the gate now fails when a record that is new since the previous build has the same primer-trimmed amplicon as a record from a different family, and warns about groups that already existed. Applies to the markers with primer sites (g/h and 12SV5). <span class="reason">Such a record makes every read of that sequence unassignable below class, and one of the two is almost always mislabelled.</span>
-            </div>
-          </li>
-          <li>
-            <div>
-              <strong>Tested against the bad data:</strong> run on the v2026.10 g/h files against May 2026 it fails on <span class="tag">PP081760.1</span> and <span class="tag">PP081769.1</span> (and on the correct <em>Cichorium endivia</em> record that sits in the same group as the mislabelled <em>Elaeis</em>). On v2026.11 it passes: no two families share an amplicon.
-            </div>
-          </li>
-          <li>
-            <div>
-              <strong>Still open:</strong> on 12SV5 it warns about six pre-existing groups. Two contain records the September audit already flagged (<span class="tag">AM931025.1</span> <em>Epinephelus marginatus</em> with five Sciaenidae; <span class="tag">NC_022490.1</span> <em>Nesiarchus nasutus</em> with four flatfish). They have not been reviewed and are not changed in this release.
-            </div>
-          </li>
-          <li>
-            <div>
-              <strong>Result for v2026.11:</strong> 0 FAIL, 4 WARN (<em>Peperomia pellucida</em> and <em>Eugenia brasiliensis</em> dropped from g/h and c/d respectively, the known <em>Correlophus ciliatus</em> control, and the 12SV5 groups).
-            </div>
-          </li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="section-header">Workflows</div>
-
-    <div class="card">
-      <div class="card-header new">
-        <span class="badge badge-new">NEW</span>
-        <span class="card-filename">data/inputs/omit-accessions.csv</span>
-        <span class="card-subtitle">11 rows</span>
-      </div>
-      <div class="card-body">
-        <ul class="changes">
-          <li>
-            <div>
-              A single list of known-mislabelled accessions with, for each, the markers it applies to, what the sequence actually is, the evidence and the date. It replaces the hard-coded c/d vector (<span class="tag">trnLCD_omit</span>) in step CD7.
-            </div>
-          </li>
-          <li>
-            <div>
-              <strong>Read by:</strong> the pipeline (steps A7, CD7 and B5), <span class="tag">Extend reference.Rmd</span> (so a plastome or marker query cannot bring a listed record back; a plastome query for <em>E. brasiliensis</em> returns NC_057307.1) and the documentation. Includes <span class="tag">MT900596.1</span>, the GenBank twin of NC_057307.1.
+              The WARNs are the known <em>Correlophus ciliatus</em> control and the six 12SV5 cross-family groups tracked in BINF-321. The g/h species-dropped warning from 2026.11 is gone because no species was lost.
             </div>
           </li>
         </ul>
@@ -487,46 +384,18 @@
     <div class="card">
       <div class="card-header modified">
         <span class="badge badge-modified">MODIFIED</span>
-        <span class="card-filename">Files renamed _v2026.11; the 2026.10 release is archived</span>
+        <span class="card-filename">Files renamed _v2026.12; the 2026.11 release is archived</span>
       </div>
       <div class="card-body">
         <ul class="changes">
           <li>
             <div>
-              All databases are named <span class="tag">_v2026.11</span> (dada2- and qiime2-compatible; trnL, 12Sv5, trnLCD) to match the Zenodo version. The released 2026.10 files are in <span class="tag">archive/oct2026/</span> under <span class="tag">_Oct2026</span> names, which is where the QC gate looks for the previous build (<span class="tag">qc_reference_build.R . _v2026.11 _Oct2026</span>).
+              All databases are named <span class="tag">_v2026.12</span>. The released 2026.11 files are in <span class="tag">archive/nov2026/</span> under <span class="tag">_Nov2026</span> names, which is where the QC gate looks for the previous build. The QIIME 2 files were regenerated after confirming the generator reproduces the released 2026.11 pairs byte for byte. All files are LF.
             </div>
           </li>
           <li>
             <div>
-              The 12SV5 files are unchanged in content and renamed so the release is a consistent set. The QIIME 2 files were regenerated from the DADA2 files after first confirming the generator reproduces the released 2026.10 QIIME 2 pairs byte for byte. All files are LF.
-            </div>
-          </li>
-          <li>
-            <div>
-              A <span class="tag">zenodo-upload-v2026.11/</span> folder and zip were built with a README that opens with a 'Corrections to 2026.10 and 2026.08' section, plus SHA-256 checksums. <span class="reason">The release was merged as <span class="tag">e040875</span> and deposited on Zenodo as version 2026.11 (10.5281/zenodo.24144519); the README citation points to it.</span>
-            </div>
-          </li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="section-header">Documentation</div>
-
-    <div class="card">
-      <div class="card-header modified">
-        <span class="badge badge-modified">MODIFIED</span>
-        <span class="card-filename">README.md &amp; pipeline-flowchart.html</span>
-      </div>
-      <div class="card-body">
-        <ul class="changes">
-          <li>
-            <div>
-              README: v2026.11 release note, coverage tables, remaining-gaps counts (plants 271 → 272), file tree and the Extend and QC instructions now use _v2026.11 / _Oct2026.
-            </div>
-          </li>
-          <li>
-            <div>
-              Flowchart (and the README copy): the QC node lists check 11, and the curation node mentions the accession omit list.
+              <span class="reason">2026.12 is not deposited on Zenodo yet; the latest deposited version is 2026.11 (10.5281/zenodo.24144519).</span> The 12SV5 and trnL c/d files are unchanged in content.
             </div>
           </li>
         </ul>
@@ -538,12 +407,12 @@
     <div class="card">
       <div class="card-header archived">
         <span class="badge badge-archived">ARCHIVED</span>
-        <span class="card-filename">archive/ &nbsp;—&nbsp; superseded since 2026.10</span>
+        <span class="card-filename">archive/ &nbsp;—&nbsp; superseded since 2026.11</span>
       </div>
       <div class="card-body">
         <div class="archive-subhead">Releases</div>
         <div class="archive-grid">
-          <span class="archive-chip">data/outputs/{dada2,qiime2}-compatible/archive/oct2026/ (the released 2026.10 files, with eight mislabelled trnL records)</span>
+          <span class="archive-chip">data/outputs/{dada2,qiime2}-compatible/archive/nov2026/ (the released 2026.11 files, with the two nuclear Oryza records)</span>
         </div>
       </div>
     </div>

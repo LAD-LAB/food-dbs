@@ -36,13 +36,13 @@ food-dbs/
 │   │   └── known-absent-species.csv # Food-list species deliberately absent from a build, with the reason (read by the QC coverage ratchet)
 │   └── outputs/
 │       ├── dada2-compatible/       # Reference FASTAs for use with DADA2
-│       │   ├── trnL/               # trnL database, current release (_v2026.11)
-│       │   ├── 12Sv5/              # 12SV5 database, current release (_v2026.11)
-│       │   ├── trnLCD/             # trnL c/d database, current release (_v2026.11)
+│       │   ├── trnL/               # trnL database, current release (_v2026.12)
+│       │   ├── 12Sv5/              # 12SV5 database, current release (_v2026.12)
+│       │   ├── trnLCD/             # trnL c/d database, current release (_v2026.12)
 │       │   ├── miscellaneous/      # Other marker databases
-│       │   └── archive/            # Superseded releases (oct2026 = Zenodo v2026.10, aug2026 = Zenodo v2026.08, may2026, 2022) and recovery snapshots
+│       │   └── archive/            # Superseded releases (nov2026 = Zenodo v2026.11, oct2026 = Zenodo v2026.10, aug2026 = Zenodo v2026.08, may2026, 2022) and recovery snapshots
 │       ├── qiime2-compatible/      # Reference FASTAs and TSVs for use with QIIME2
-│       │   ├── trnL/               # _v2026.11
+│       │   ├── trnL/               # _v2026.12
 │       │   ├── 12Sv5/
 │       │   ├── trnLCD/
 │       │   └── archive/            # superseded releases, as above
@@ -191,10 +191,10 @@ Adds a handful of newly-available species to an **existing** reference without t
 -   trnLCD — its extraction is alignment-based against a panel of plastome introns, not a single per-species NCBI query, so extending it needs a rebuild
 -   A species whose only NCBI record is a complete genome — by default Extend applies the same 50 kb length cap as the full pipeline (`query_ncbi()`), so a complete plastid genome comes back empty even though sequence technically exists. For plants this is solved by setting `SOURCE <- "plastome"` (trnL only): it searches complete chloroplast genomes by organism and title, fetches them one at a time, and cuts the amplicon out by primer matching, with the same QC as the default path. Complete vertebrate mitogenomes (~16 kb) are already under the cap, so 12SV5 needs no equivalent
 
-Extend never overwrites the reference it's extending — it always writes a new, separately-suffixed pair of files (e.g. `_v2026.11` → `_v2026.11_ext`), so a bad run is easy to discard and re-run. Like the full pipeline, it stores every amplicon forward-primer-first and rejects amplicons far outside the reference's length range; the QC gate fails on any record that starts with the reverse primer. Before shipping the result, run the QC gate against it with the marker as a 4th argument, e.g.:
+Extend never overwrites the reference it's extending — it always writes a new, separately-suffixed pair of files (e.g. `_v2026.12` → `_v2026.12_ext`), so a bad run is easy to discard and re-run. Like the full pipeline, it stores every amplicon forward-primer-first and rejects amplicons far outside the reference's length range; the QC gate fails on any record that starts with the reverse primer. Before shipping the result, run the QC gate against it with the marker as a 4th argument, e.g.:
 
 ``` bash
-Rscript code/qc_reference_build.R . _v2026.11_ext _v2026.11 trnL
+Rscript code/qc_reference_build.R . _v2026.12_ext _v2026.12 trnL
 ```
 
 The 4th argument restricts the gate to the marker you actually extended — without it, the gate checks every marker under the new suffix and hard-fails on the ones you didn't touch, which reads as a failure even on a clean run.
@@ -258,7 +258,7 @@ SLURM job scripts for all three are generated and submitted automatically by the
     SCRATCH  <- "/scratch/your_username"
     REPO_DIR <- "/path/to/food-dbs"
     SQL_PATH <- "/path/to/accessionTaxa.sql"
-    QC_PREVIOUS_SUFFIX <- "_Oct2026"  # last archived build, for the QC gate
+    QC_PREVIOUS_SUFFIX <- "_Nov2026"  # last archived build, for the QC gate
     ```
 
 4.  Run the **Install packages** chunk (section 1) once on first use
@@ -269,7 +269,7 @@ SLURM job scripts for all three are generated and submitted automatically by the
 
 7.  The notebook's final section, **Verify before shipping**, runs the QC gate automatically and prints the result — 0 FAIL means the build is safe to archive. If `QC_PREVIOUS_SUFFIX` was left at its default (`"-"`), this step fails loudly rather than comparing against the wrong build; set it and re-run just that chunk.
 
-Output files are written to `data/outputs/dada2-compatible/` and `data/outputs/qiime2-compatible/` as date-less files (`trnLGH.fasta`, not `trnLGH_v2026.11.fasta`) — once the QC gate passes, archive them under a new suffix before the next rebuild overwrites them in place.
+Output files are written to `data/outputs/dada2-compatible/` and `data/outputs/qiime2-compatible/` as date-less files (`trnLGH.fasta`, not `trnLGH_v2026.12.fasta`) — once the QC gate passes, archive them under a new suffix before the next rebuild overwrites them in place.
 
 ------------------------------------------------------------------------
 
@@ -296,8 +296,8 @@ MARKER     <- "trnL"        # or "12SV5" - run once per marker
 ADDITIONS  <- here('data', 'outputs', 'coverage-recheck',
                     'CANDIDATES_plants_trnL_Aug2026.csv')
 SOURCE     <- "marker"      # or "plastome" (trnL only): complete chloroplast genomes
-IN_SUFFIX  <- "_v2026.11"   # the reference you're extending
-OUT_SUFFIX <- "_v2026.11_ext" # what to write - never overwrites IN_SUFFIX
+IN_SUFFIX  <- "_v2026.12"   # the reference you're extending
+OUT_SUFFIX <- "_v2026.12_ext" # what to write - never overwrites IN_SUFFIX
 ```
 
 Run top to bottom. Species already in the reference are skipped automatically; species with no primer-spanning record are reported at the end rather than silently dropped.
@@ -305,14 +305,14 @@ Run top to bottom. Species already in the reference are skipped automatically; s
 #### 3. Verify before shipping
 
 ``` bash
-Rscript code/qc_reference_build.R . _v2026.11_ext _v2026.11 trnL
+Rscript code/qc_reference_build.R . _v2026.12_ext _v2026.12 trnL
 ```
 
 The same gate the full pipeline uses. The 4th argument restricts it to the marker you extended — without it, the gate checks every marker under the new suffix and hard-fails on the ones you didn't touch. A clean run should show the record count rise by exactly what was added and every other check still pass.
 
 #### 4. Promote the result
 
-If the QC gate passes, rename the `OUT_SUFFIX` files to whatever the new canonical suffix is (e.g. `_v2026.11_ext` → `_v2026.12`) so they become what the rest of the repo — and the next `Extend` or `Coverage recheck` run — treats as current.
+If the QC gate passes, rename the `OUT_SUFFIX` files to whatever the new canonical suffix is (e.g. `_v2026.12_ext` → `_v2026.13`) so they become what the rest of the repo — and the next `Extend` or `Coverage recheck` run — treats as current.
 
 ------------------------------------------------------------------------
 
@@ -346,6 +346,7 @@ The pipeline targets all species in `human-foods.csv`, a curated list of 3,806 f
 | Aug 2026 (Zenodo v2026.08) | 2,027 | 1,196 | 1,078 / 1,573             | 69%      | 1,225 / 1,573   | 78%      |
 | v2026.10 | 2,116     | 1,272       | 1,137 / 1,573                    | 72%      | 1,302 / 1,573   | 83%      |
 | v2026.11 | 2,109     | 1,271       | 1,136 / 1,573                    | 72%      | 1,301 / 1,573   | 83%      |
+| v2026.12 | 2,107     | 1,271       | 1,136 / 1,573                    | 72%      | 1,301 / 1,573   | 83%      |
 
 > **Exact name vs. including synonyms.** The "exact name" columns count a food-list species only when the reference holds a species of that exact name — the method used for every earlier row, so those rows compare directly. The "incl. synonyms" columns also count species the reference holds under their `build_name` (see "Synonyms" above). Earlier builds were not recomputed that way.
 
@@ -361,6 +362,7 @@ The pipeline targets all species in `human-foods.csv`, a curated list of 3,806 f
 | Aug 2026 (Zenodo v2026.08) | 2,384 | 1,720 | 982 / 2,121             | 46%      | 1,042 / 2,121   | 49%      |
 | v2026.10 | 2,684     | 1,984       | 1,238 / 2,121                     | 58%      | 1,307 / 2,121   | 62%      |
 | v2026.11 | 2,684     | 1,984       | 1,238 / 2,121                     | 58%      | 1,307 / 2,121   | 62%      |
+| v2026.12 | 2,684     | 1,984       | 1,238 / 2,121                     | 58%      | 1,307 / 2,121   | 62%      |
 
 > The Oct 2022 12SV5 database was a small food-filtered subset of the Schneider et al. database. The 2025 and May 2026 databases were built from scratch using the full pipeline.
 
@@ -376,7 +378,9 @@ The pipeline targets all species in `human-foods.csv`, a curated list of 3,806 f
 
 > **v2026.11 release (4 November 2026).** Files are now named `_v2026.11`; the Zenodo v2026.10 release is kept in each `archive/oct2026/` folder. This release removes eight mislabelled records from trnL g/h (five of them also from trnL c/d, which never held the three PP0817xx records) and changes nothing in 12SV5. **How it was found.** A downstream wastewater dataset re-assigned with v2026.10 lost its most abundant lettuce ASV (a 50 bp sequence, over 160,000 reads) to class level. The g/h record `PP081760.1`, labelled *Lonicera japonica* (Caprifoliaceae), carries a lettuce-type sequence, so reads of lettuce matched records from two families and the taxonomy assignment collapsed. It arrived with the Aug 2026 build and is in the deposited 2026.08 and 2026.10 releases. **What was checked.** For every g/h record, the amplicon between the primer sites was compared across the whole database: seven groups of records from different families have identical sequence. Seven of the eight records below are in those groups and are the ones whose label is contradicted by the sequence; the eighth (`PP081791.1`) came from the same submission as `PP081760.1` and `PP081769.1`. Each was compared with its own species, genus and family and BLASTed against NCBI. None was checked against a physical voucher. The evidence for each is in `data/inputs/omit-accessions.csv`. **New in the Aug 2026 release:** `PP081760.1` (*Lonicera japonica*; lettuce-type), `PP081769.1` (*Coix lacryma-jobi*; identical to the ginger-family *Zingiber mioga*) and `PP081791.1` (*Aloe vera*; 100% identical to *Rorippa cantoniensis* in the mustard family, including a record from the same submission). **Present since at least the 2025 reference:** `GU134556.1` (*Elaeis guineensis*; identical to 13 Asteraceae records), `KX667944.1` (*Sambucus nigra*; identical to *Lathyrus sylvestris*), `MK797493.1` (*Peperomia pellucida*; identical to dozens of Moraceae records), `DQ221163.1` (*Sesamum indicum*; identical to Apocynaceae records) and `NC_057307.1` (*Eugenia brasiliensis*). All five were also flagged by the September 2026 label audit. **The RefSeq *Eugenia brasiliensis* record.** `NC_057307.1` is a RefSeq complete chloroplast genome, but it is not a *Eugenia* genome: its rbcL gene is 99-100% identical to Malpighiaceae in BLAST with no Myrtaceae among the top 30 hits, and its matK is 99% identical to *Aspidopterys concava* (Malpighiaceae). An independent *E. brasiliensis* plastome, `MN095407.1` (Rodrigues et al. 2020), is only 94% identical in rbcL and 84% in matK, and 11 other *E. brasiliensis* records from at least four separate submissions match it at 99.2-100%. The RefSeq record is marked provisional, is a copy of GenBank `MT900596.1`, and neither carries a voucher, isolate or publication. v2026.11 uses `MN095407.1` as the *E. brasiliensis* g/h record, so the species stays in the database; it is not in c/d, which is built by alignment rather than primer matching, so *E. brasiliensis* leaves c/d. **Effect.** trnL g/h goes from 2,116 to 2,109 sequences and from 1,272 to 1,271 taxa (*Peperomia pellucida* has no other g/h record and is listed in `known-absent-species.csv`); trnL c/d from 4,520 to 4,515 sequences and 1,173 to 1,172 taxa. The omissions are by accession in `data/inputs/omit-accessions.csv`, which the pipeline (steps A7, CD7 and B5), `Extend reference.Rmd` and the QC gate all read, so a rebuild or an Extend run cannot bring them back. **New QC check 11.** The gate now fails when a record that is new since the previous build has the same primer-trimmed amplicon as a record from a different family, and warns about groups that already existed. Run on the v2026.10 data against May 2026 it fails on `PP081760.1` and `PP081769.1`. On 12SV5 it warns about six pre-existing groups (for example *Epinephelus marginatus* `AM931025.1` with five Sciaenidae, and *Nesiarchus nasutus* `NC_022490.1` with four flatfish, both already flagged by the label audit) that have not been reviewed and are not changed in this release.
 
-### Remaining gaps (v2026.11)
+> **v2026.12 release (12 November 2026).** Files are now named `_v2026.12`; the Zenodo v2026.11 release is kept in each `archive/nov2026/` folder. This release omits two records from trnL g/h and changes nothing else: trnL c/d and 12SV5 are unchanged apart from the file names. **The two records.** `AP014965.1` and `AP014968.1` are *Oryza sativa* Japonica Group nuclear-chromosome records (Nipponbare chromosomes 9 and 12), added by hand through `Manual renaming.csv`. Each carries a copy of the chloroplast trnL region that has diverged from the chloroplast sequence (6 SNPs, and a 1 bp deletion plus 1 SNP, against the chloroplast record `NC_031333.1`), the pattern of a nuclear copy of plastid DNA rather than a difference between species. `AP014965.1` was the only source of an *O. sativa*-only trnL variant, which made two rice ASVs look like different taxa. **What trnL can and cannot say about rice.** The *O. sativa* and *O. glaberrima* chloroplast sequences are identical in both g/h and c/d, and *O. rufipogon* differs by one base in g/h (from one plastid assembly) and is absent from c/d, so a rice ASV should be reported at genus level (*Oryza*). **Effect.** trnL g/h goes from 2,109 to 2,107 sequences; its 1,271 taxa and the food-plant coverage (1,136 of 1,573 by exact name, 1,301 with synonyms) are unchanged, and *O. sativa* keeps its two chloroplast records. The accessions are listed in `data/inputs/omit-accessions.csv`, which overrides the `add` rows in `Manual renaming.csv`, so a rebuild or an Extend run cannot bring them back. The QC gate passes (0 FAIL, 2 WARN: the known *Correlophus ciliatus* control and the six unreviewed 12SV5 cross-family groups). **Not yet deposited on Zenodo.** The latest deposited version is 2026.11.
+
+### Remaining gaps (v2026.12)
 
 Most of the gap reflects species with little or no public sequence for the marker, but not all of it. In October 2026 each of the 1,248 species not in the reference was checked against NCBI (`data/outputs/coverage-recheck/GAP_check_Oct2026.csv`, one row per species), applying the same rules the build uses: sequences up to 50 kb, both primer sites (allowing the build's mismatch tolerance), no UNVERIFIED records, no ambiguity codes, and an on-target phylum. The 58 animals that passed were then added to the reference, the unrecognised names were reviewed, and the plastome path was run for plants (see the v2026.10 note above), so the table shows what remains. Counts for species whose name was resolved are reported against the corrected name.
 
@@ -431,4 +435,4 @@ Full lists of species without sequence coverage are in `data/outputs/plants_miss
 
 The latest version of this database (2026.11) can be cited using the following: Brown, S., Petrone, B., Subramanian, A., Aqeel, A., Jiang, S., Superdock, D., & David, L. (2026). FoodSeq Reference Database (Version 2026.11) [Dataset]. Zenodo. <https://doi.org/10.5281/zenodo.24144519>
 
-The files in this repository are release 2026.11, deposited on Zenodo at <https://zenodo.org/records/24144519>. To cite the database without specifying a version, use the concept DOI <https://doi.org/10.5281/zenodo.22756736>, which always resolves to the latest version. The previous releases are 2026.10 (<https://doi.org/10.5281/zenodo.23772049>, kept here in `archive/oct2026/`) and 2026.08 (<https://doi.org/10.5281/zenodo.22756737>, in `archive/aug2026/`). Both contain mislabelled trnL records (2026.08 also has reverse-oriented 12SV5 records), corrected in 2026.11, so please cite and use 2026.11 instead.
+The files in this repository are release 2026.12, which has not yet been deposited on Zenodo. The latest deposited version is 2026.11 (<https://zenodo.org/records/24144519>), kept here in `archive/nov2026/`; the only difference is two omitted trnL g/h records (see the release note). To cite the database without specifying a version, use the concept DOI <https://doi.org/10.5281/zenodo.22756736>, which always resolves to the latest version. The previous releases are 2026.10 (<https://doi.org/10.5281/zenodo.23772049>, kept here in `archive/oct2026/`) and 2026.08 (<https://doi.org/10.5281/zenodo.22756737>, in `archive/aug2026/`). Both contain mislabelled trnL records (2026.08 also has reverse-oriented 12SV5 records), corrected in 2026.11, so please cite and use 2026.11 instead.
