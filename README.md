@@ -270,7 +270,7 @@ SLURM job scripts for all three are generated and submitted automatically by the
 
 7.  The notebook's final section, **Verify before shipping**, runs the QC gate automatically and prints the result — 0 FAIL means the build is safe to archive. If `QC_PREVIOUS_SUFFIX` was left at its default (`"-"`), this step fails loudly rather than comparing against the wrong build; set it and re-run just that chunk.
 
-8.  After a release, rebuild the common-name files with `Rscript "code/Common names.R" . _v2026.12` (see `data/outputs/common-names/README.md`). It carries the hand-curated `conventional_name` column forward from the previous files, so run it before committing new ones, and work through the lists it writes to `data/outputs/common-names/review/`.
+8.  The common-name files (`data/outputs/common-names/`) are rebuilt automatically: the notebook runs `code/Common names.R` just before the QC gate (set `UPDATE_COMMON_NAMES <- FALSE` in Configuration to skip it), and `Extend reference.Rmd` does the same for the marker it extended. The script carries the hand-curated `conventional_name` column forward from the files already there, so commit the new files only after reviewing the lists it writes to `data/outputs/common-names/review/`. QC check 12 warns if the files do not cover every amplicon in the reference. To run it by hand: `Rscript "code/Common names.R" . _v2026.12` (see `data/outputs/common-names/README.md`).
 
 Output files are written to `data/outputs/dada2-compatible/` and `data/outputs/qiime2-compatible/` as date-less files (`trnLGH.fasta`, not `trnLGH_v2026.12.fasta`) — once the QC gate passes, archive them under a new suffix before the next rebuild overwrites them in place.
 

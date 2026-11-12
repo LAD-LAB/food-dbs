@@ -7,7 +7,13 @@ Rscript "code/Common names.R" . _v2026.12          # write the files and the rev
 Rscript "code/Common names.R" . _v2026.12 --dry    # print the numbers, write nothing
 ```
 
-Run it after each reference release, **before** committing new common-name files: the previous files are the source of the hand-curated names, so running it twice in a row is harmless (every row then matches itself) but running it after the old files are gone loses the curation.
+## When it runs
+
+* **Automatically**, in `foodseq_reference_pipeline.Rmd` (after the builds, before the QC gate; `UPDATE_COMMON_NAMES <- TRUE` in Configuration) and in `Extend reference.Rmd` (for the marker just extended). A failure only warns.
+* **QC check 12** in `code/qc_reference_build.R` warns when a reference amplicon has no row in the file (or its primer-trimmed core lies in no row), so a skipped or forgotten run shows up. It is a WARN, not a FAIL, because the files are not part of the release package.
+* **By hand** with the commands above, for example after editing the food list.
+
+The previous files are the source of the hand-curated names, so the script changes them in place: running it twice in a row is harmless (every row then matches itself), and if a build is abandoned afterwards, `git checkout -- data/outputs/common-names` restores them. Commit new files only after looking at the review lists.
 
 ## What is in the files
 
@@ -38,7 +44,9 @@ Hand-added rows (no `taxon`: human haplotypes, spike-ins, sequences from field d
 | `<marker>_rows_needing_names.csv` | Rows with no `conventional_name`, with a draft from the species' own common name when it has exactly one |
 | `<marker>_carried_names_species_changed.csv` | Rows that kept a curated name although their species list is no longer the one it was written for (species added or removed). **Check these first**: a name such as "yarrow, Indian chrysanthemum, and feverfew" may no longer cover a newly added chamomile |
 | `<marker>_retired_rows.csv` | Old curated rows nothing was carried from, with whether their species are still in the reference and still named |
-| `summary.csv` | The numbers below |
+| `summary.csv` | The numbers for each run (appended, with a `run` column) |
+
+The two lists that compare with the previous file (`carried_names_species_changed`, `retired_rows`) and the two flags on `rows_needing_names` (`species_new_since_previous_file`, `carried_empty`) would be wiped by a second run, because by then the previous file is the one just written. So they accumulate: a re-run adds new entries and keeps the earlier ones. Delete an entry once it has been reviewed, or delete the file to start afresh.
 
 ## Result for v2026.12
 

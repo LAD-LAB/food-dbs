@@ -320,6 +320,26 @@ if (length(missed) > 0) {
 }
 ```
 
+# Update the common names
+
+The common-name files (`data/outputs/common-names/`) have one row per distinct reference amplicon, so the species just added have no row yet and `assign_common_names()` cannot name them. This rebuilds the file for the extended marker with `code/Common names.R`, carrying the hand-curated `conventional_name` column forward from the current file, and writes the lists to review to `data/outputs/common-names/review/`. It runs before the QC gate, whose check 12 reports whether the file covers the reference. Set `UPDATE_COMMON_NAMES <- FALSE` to skip it.
+
+The files change in place, so if the extension is abandoned afterwards, restore them with `git checkout -- data/outputs/common-names`.
+
+```{r common-names}
+UPDATE_COMMON_NAMES <- TRUE
+
+if (UPDATE_COMMON_NAMES) {
+  cn <- system2("Rscript",
+                c(shQuote(here("code", "Common names.R")), shQuote(here()), OUT_SUFFIX,
+                  paste0("--marker=", if (MARKER == "12SV5") "12S" else "trnL")),
+                stdout = TRUE, stderr = TRUE)
+  cat(tail(cn, 25), sep = "\n")
+  if (!is.null(attr(cn, "status")) && attr(cn, "status") != 0)
+    warning("Common names.R failed - the common-name files were not updated. Run it by hand before shipping.")
+}
+```
+
 # Verify before shipping
 
 Run the QC gate against the extended pair. It compares them to the reference you extended, so the record count should rise by exactly what was added and every other check should pass.

@@ -47,6 +47,11 @@ R_MODULE     <- "R/4.3.0"    # R module name; check with 'module avail R'
 # than comparing against the wrong build.
 QC_PREVIOUS_SUFFIX <- "-"
 
+# Rebuild the common-name files (data/outputs/common-names/) from this run's date-less outputs, carrying
+# the hand-curated conventional_name column forward from the files already there. Runs before the QC
+# gate, whose check 12 reports whether the files cover the reference. A failure only warns.
+UPDATE_COMMON_NAMES <- TRUE
+
 # ── Output directories ────────────────────────────────────────────────────────
 TRNL_DADA2    <- file.path(REPO_DIR, "data", "outputs", "dada2-compatible", "trnL")
 TRNL_QIIME2   <- file.path(REPO_DIR, "data", "outputs", "qiime2-compatible", "trnL")
@@ -1639,6 +1644,23 @@ cat("   ", file.path(S12V5_DADA2,  "12Sv5.fasta"), "\n")
 cat("   ", file.path(S12V5_DADA2,  "12Sv5_taxonomy.fasta"), "\n")
 cat("   ", file.path(S12V5_QIIME2, "12Sv5-sequences.fasta"), "\n")
 cat("   ", file.path(S12V5_QIIME2, "12Sv5-taxonomy.tsv"), "\n")
+```
+
+------------------------------------------------------------------------
+
+# Update the common names
+
+The common-name files have one row per distinct reference amplicon, so any species that is new in this build has no row until they are rebuilt. This runs `code/Common names.R` on the date-less outputs just written (markers that were not built this run are skipped). It reads the existing files to carry the hand-curated `conventional_name` column forward, so run this notebook before committing new common-name files, and review the lists it writes to `data/outputs/common-names/review/`. If a rebuild is abandoned, `git checkout -- data/outputs/common-names` restores the files.
+
+```{r common-names}
+if (UPDATE_COMMON_NAMES) {
+  cn <- system2("Rscript",
+                c(shQuote(file.path(REPO_DIR, "code", "Common names.R")), shQuote(REPO_DIR), "-"),
+                stdout = TRUE, stderr = TRUE)
+  cat(tail(cn, 25), sep = "\n")
+  if (!is.null(attr(cn, "status")) && attr(cn, "status") != 0)
+    warning("Common names.R failed - the common-name files were not updated. Run it by hand before shipping.")
+}
 ```
 
 ------------------------------------------------------------------------

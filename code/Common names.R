@@ -2,6 +2,11 @@
 ##
 ##   Rscript "code/Common names.R" . _v2026.12            # write the files
 ##   Rscript "code/Common names.R" . _v2026.12 --dry      # measure only, write nothing
+##   Rscript "code/Common names.R" . _v2026.12_ext --marker=12S   # one marker only (what Extend uses)
+##   Rscript "code/Common names.R" . -                    # the date-less files the pipeline writes
+##
+## Called automatically at the end of foodseq_reference_pipeline.Rmd and Extend reference.Rmd, before the
+## QC gate, whose check 12 reports whether the files cover every amplicon in the reference.
 ##
 ## What it writes to data/outputs/common-names/:
 ##   "trnL common names.csv", "12S common names.csv"
@@ -13,6 +18,7 @@
 ##   review/<marker>_rows_needing_names.csv   rows with no conventional_name, with a draft
 ##   review/<marker>_retired_rows.csv         previously curated rows that no new row was carried from
 ##   review/<marker>_carried_names_species_changed.csv   carried names whose species list is no longer the one they were written for
+##       (these two accumulate across runs, because each run's 'previous file' is the last run's output)
 ##   review/summary.csv                       the numbers
 ##
 ## Carrying curation, in order, per new row:
@@ -31,6 +37,10 @@ suppressMessages({ library(Biostrings); library(readr); library(dplyr) })
 args <- commandArgs(trailingOnly = TRUE)
 REPO <- if (length(args) >= 1) args[1] else "."
 SFX  <- if (length(args) >= 2 && !startsWith(args[2], "--")) args[2] else "_v2026.12"
+if (SFX %in% c("-", "")) SFX <- ""                    # "-" = the date-less files, as in the QC gate
+ONLY <- sub("^--marker=", "", args[grepl("^--marker=", args)])
+ONLY <- if (length(ONLY)) trimws(strsplit(ONLY, ",")[[1]]) else c("trnL", "12S")
+stopifnot(all(ONLY %in% c("trnL", "12S")))
 DRY  <- "--dry" %in% args
 setwd(REPO)
 
@@ -65,7 +75,9 @@ read_old <- function(path) {
 
 summary_rows <- list()
 for (m in names(cfg)) {
+  if (!(m %in% ONLY)) next
   k <- cfg[[m]]; d <- file.path("data", "outputs", "dada2-compatible", k$dir)
+  if (!file.exists(file.path(d, sprintf(k$seq, SFX)))) { cat(sprintf("%s: no reference file for suffix '%s' - skipped\n", m, SFX)); next }
   a <- readDNAStringSet(file.path(d, sprintf(k$seq, SFX))); t <- readDNAStringSet(file.path(d, sprintf(k$tax, SFX)))
   stopifnot(length(a) == length(t), identical(unname(as.character(a)), unname(as.character(t))))
   recs <- tibble(acc = sub("\\s.*$", "", names(a)), label = sub("^\\S+\\s+", "", names(a)),
@@ -180,10 +192,27 @@ for (m in names(cfg)) {
     tmp <- tempfile(); write_csv(res, tmp, na = "NA"); b <- readLines(tmp, warn = FALSE, encoding = "UTF-8"); b[1] <- sub("^row,", ",", b[1])
     con <- file(file.path(OUT, k$file), "wb"); writeLines(enc2utf8(b), con, sep = "\n", useBytes = TRUE); close(con)
     write_lf <- function(x, p) { tmp <- tempfile(); write_csv(x, tmp, na = ""); bb <- readBin(tmp, "raw", file.size(tmp)); writeBin(bb[bb != as.raw(13)], p) }
-    write_lf(review, file.path(REV, sprintf("%s_rows_needing_names.csv", k$tag)))
-    write_lf(retired, file.path(REV, sprintf("%s_retired_rows.csv", k$tag)))
-    write_lf(changed, file.path(REV, sprintf("%s_carried_names_species_changed.csv", k$tag)))
+    # species_new_since_previous_file and carried_empty compare with the previous file, which a re-run
+    # has overwritten; keep the earlier answer for rows already on the list.
+    rp <- file.path(REV, sprintf("%s_rows_needing_names.csv", k$tag))
+    if (file.exists(rp)) { prev <- read_csv(rp, show_col_types = FALSE, na = character(), col_types = cols(.default = col_character()))
+      mm <- match(review$asv, prev$asv); hit <- !is.na(mm)
+      review$species_new_since_previous_file[hit] <- prev$species_new_since_previous_file[mm[hit]] == "TRUE"
+      review$carried_empty[hit] <- prev$carried_empty[mm[hit]] == "TRUE" }
+    write_lf(review, rp)
+    # These two lists describe what changed relative to the previous file, and the previous file is the
+    # one a re-run has just overwritten. So they accumulate: new entries are added to what is already
+    # there (a re-run adds nothing and loses nothing). Delete an entry once it has been reviewed, or
+    # delete the file to start the list afresh.
+    write_lf_accumulate <- function(x, p, key) {
+      if (file.exists(p)) { prev <- read_csv(p, show_col_types = FALSE, na = character(), col_types = cols(.default = col_character()))
+        x <- bind_rows(prev, mutate(x, across(everything(), as.character))) |> distinct(across(all_of(key)), .keep_all = TRUE) }
+      write_lf(x, p) }
+    write_lf_accumulate(retired, file.path(REV, sprintf("%s_retired_rows.csv", k$tag)), c("asv", "taxon"))
+    write_lf_accumulate(changed, file.path(REV, sprintf("%s_carried_names_species_changed.csv", k$tag)), c("taxon_now", "taxon_when_named", "conventional_name"))
   }
 }
-if (!DRY) { x <- bind_rows(summary_rows); tmp <- tempfile(); write_csv(x, tmp); bb <- readBin(tmp, "raw", file.size(tmp)); writeBin(bb[bb != as.raw(13)], file.path(REV, "summary.csv")) }
+if (!DRY && length(summary_rows)) { x <- bind_rows(summary_rows) |> mutate(run = format(Sys.time(), "%Y-%m-%d %H:%M"), .before = 1)   # appended: one block of rows per run
+  sp <- file.path(REV, "summary.csv"); if (file.exists(sp)) x <- bind_rows(mutate(read_csv(sp, show_col_types = FALSE, col_types = cols(.default = col_character())), across(everything(), as.character)), mutate(x, across(everything(), as.character)))
+  tmp <- tempfile(); write_csv(x, tmp); bb <- readBin(tmp, "raw", file.size(tmp)); writeBin(bb[bb != as.raw(13)], file.path(REV, "summary.csv")) }
 cat(if (DRY) "DRY RUN: nothing written\n" else "written to data/outputs/common-names/\n")

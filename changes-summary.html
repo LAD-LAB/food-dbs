@@ -586,7 +586,7 @@
         <ul class="changes">
           <li>
             <div>
-              <strong>What it does:</strong> rebuilds the trnL and 12S common-name files from a reference release (one row per distinct amplicon: asv, name, taxon, common_name) and carries the hand-curated <em>conventional_name</em> column forward from the previous file instead of regenerating it. Runs with one command; no MButils dependency.
+              <strong>What it does:</strong> rebuilds the trnL and 12S common-name files from a reference release (one row per distinct amplicon: asv, name, taxon, common_name) and carries the hand-curated <em>conventional_name</em> column forward from the previous file instead of regenerating it. No MButils dependency. It now runs automatically at the end of the pipeline notebook and of the Extend notebook, before the QC gate.
             </div>
           </li>
           <li>
@@ -597,6 +597,23 @@
           <li>
             <div>
               <strong>Review lists</strong> in <span class="tag">data/outputs/common-names/review/</span>: rows needing a name (with a draft from the species' own common name for 425 trnL and 190 12S rows), carried names whose species list has changed (120 trnL, 265 12S), and retired rows.
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header modified">
+        <span class="badge badge-modified">MODIFIED</span>
+        <span class="card-filename">code/qc_reference_build.R, foodseq_reference_pipeline.Rmd, code/Extend reference.Rmd</span>
+        <span class="card-subtitle">common names wired in</span>
+      </div>
+      <div class="card-body">
+        <ul class="changes">
+          <li>
+            <div>
+              <strong>QC check 12:</strong> warns when a reference amplicon has no row in the common-names file (or its primer-trimmed core lies in no row), so a skipped run shows up. WARN rather than FAIL, because the files are not part of the release package. <strong>Automatic call:</strong> a new chunk before the QC gate in both notebooks runs <em>Common names.R</em> (switch: <em>UPDATE_COMMON_NAMES</em>; a failure only warns). The script has a <em>--marker</em> option for Extend, skips markers with no reference file, and accumulates its review lists across re-runs.
             </div>
           </li>
         </ul>

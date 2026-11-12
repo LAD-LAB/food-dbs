@@ -126,7 +126,7 @@ read_headers <- function(path) {
 check_marker <- function(marker, tax_fasta, seq_fasta, prev_fasta,
                          fail_controls, warn_controls, staples, n_fields,
                          optional = FALSE, legacy_fasta = NULL, ratchet_fail = TRUE,
-                         primers = NULL) {
+                         primers = NULL, cn_file = NULL) {
   cat(sprintf("\n===== %s : %s =====\n", marker, basename(tax_fasta)))
   hdr <- read_headers(tax_fasta)
   if (is.null(hdr)) {
@@ -405,6 +405,31 @@ check_marker <- function(marker, tax_fasta, seq_fasta, prev_fasta,
       }
     }
   }
+
+  # 12. common-name file covers the reference
+  # assign_common_names() looks an ASV up as a substring of the `asv` column of the common-names
+  # file, so a reference amplicon with no row (or whose primer-trimmed core lies in no row) can never
+  # get a name. Species added by an extension or a rebuild fall in here until
+  # code/Common names.R is run; WARN, not FAIL, because the files are not part of the release package.
+  if (!is.null(cn_file) && file.exists(seq_fasta)) {
+    if (!file.exists(cn_file)) {
+      say("WARN", sprintf("common names: %s not found - run Rscript \"code/Common names.R\" .", basename(cn_file)))
+    } else {
+      amp <- unique(as.character(Biostrings::readDNAStringSet(seq_fasta)))
+      cn  <- utils::read.csv(cn_file, stringsAsFactors = FALSE, check.names = FALSE, fileEncoding = "UTF-8-BOM")
+      miss <- amp[!(amp %in% cn$asv)]
+      if (length(miss) && !is.null(primers)) {
+        core <- substr(miss, nchar(primers$fwd) + 1, nchar(miss) - nchar(primers$rev))
+        miss <- miss[!vapply(core, function(cr) any(grepl(cr, cn$asv, fixed = TRUE)), TRUE)]
+      }
+      if (!length(miss)) {
+        say("PASS", sprintf("common names: all %d distinct amplicons are covered by %s", length(amp), basename(cn_file)))
+      } else {
+        say("WARN", sprintf("common names: %d of %d distinct amplicons have no row in %s - run Rscript \"code/Common names.R\" . %s",
+                            length(miss), length(amp), basename(cn_file), if (cur_sfx == "") "-" else cur_sfx))
+      }
+    }
+  }
 }
 
 # ---- controls.csv sanity ----------------------------------------------------
@@ -449,6 +474,7 @@ if ("trnL" %in% markers) check_marker(
   warn_controls = c("Ilex paraguariensis", "Trifolium pratense"),
   staples       = STAPLES$trnL, n_fields = 10L,
   primers       = list(fwd = "GGGCAATCCTGAGCCAA", rev = "CCATTGAGTCTCTGCACCTATC"),
+  cn_file       = file.path(repo_dir, "data", "outputs", "common-names", "trnL common names.csv"),
   legacy_fasta  = file.path(d2, "archive", "dateless", "trnLGH_taxonomy.fasta")
 )
 
@@ -488,6 +514,7 @@ if ("12S" %in% markers) check_marker(
   warn_controls = c("Dromaius novaehollandiae", "Correlophus ciliatus"),
   staples       = STAPLES$`12S`, n_fields = 10L,
   primers       = list(fwd = "TAGAACAGGCTCCTCTAG", rev = "TTAGATACCCCACTATGC"),
+  cn_file       = file.path(repo_dir, "data", "outputs", "common-names", "12S common names.csv"),
   legacy_fasta  = file.path(d2, "archive", "dateless", "12Sv5_taxonomy.fasta")
 )
 
