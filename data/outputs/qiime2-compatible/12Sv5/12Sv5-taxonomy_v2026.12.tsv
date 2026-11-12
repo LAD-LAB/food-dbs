@@ -354,7 +354,6 @@ QB069592.1	Eukaryota;Chordata;Actinopteri;Carangiformes;Carangidae;Carangoides;C
 OP057043.2	Eukaryota;Chordata;Actinopteri;Carangiformes;Carangidae;Caranx;Caranx caballus;NA;NA;NA
 PV814458.1	Eukaryota;Chordata;Actinopteri;Carangiformes;Carangidae;Caranx;Caranx caninus;NA;NA;NA
 NC_057648.1	Eukaryota;Chordata;Actinopteri;Carangiformes;Carangidae;Caranx;Caranx crysos;NA;NA;NA
-PX022895.1	Eukaryota;Chordata;Actinopteri;Carangiformes;Carangidae;Caranx;Caranx crysos;NA;NA;NA
 OR482497.1	Eukaryota;Chordata;Actinopteri;Carangiformes;Carangidae;Caranx;Caranx hippos;NA;NA;NA
 PX022896.1	Eukaryota;Chordata;Actinopteri;Carangiformes;Carangidae;Caranx;Caranx hippos;NA;NA;NA
 LC630797.1	Eukaryota;Chordata;Actinopteri;Carangiformes;Carangidae;Caranx;Caranx ignobilis;NA;NA;NA
@@ -423,7 +422,6 @@ PV710306.1	Eukaryota;Chordata;Actinopteri;Perciformes;Serranidae;Centropristis;C
 NC_083055.1	Eukaryota;Chordata;Actinopteri;Perciformes;Serranidae;Centropristis;Centropristis striata;NA;NA;NA
 OR102585.1	Eukaryota;Chordata;Aves;Cuculiformes;Centropidae;Centropus;Centropus sinensis;NA;NA;NA
 KX929890.1	Eukaryota;Chordata;Chondrichthyes;Squaliformes;Etmopteridae;Centroscyllium;Centroscyllium fabricii;NA;NA;NA
-AY949357.1	Eukaryota;Chordata;Actinopteri;Perciformes;Serranidae;Cephalopholis;Cephalopholis argus;NA;NA;NA
 NC_022142.1	Eukaryota;Chordata;Actinopteri;Perciformes;Serranidae;Cephalopholis;Cephalopholis argus;NA;NA;NA
 PZ507583.1	Eukaryota;Chordata;Actinopteri;Perciformes;Serranidae;Cephalopholis;Cephalopholis aurantia;NA;NA;NA
 AY949325.1	Eukaryota;Chordata;Actinopteri;Perciformes;Serranidae;Cephalopholis;Cephalopholis boenak;NA;NA;NA
@@ -1636,7 +1634,7 @@ JQ996484.1	Eukaryota;Chordata;Actinopteri;Mugiliformes;Mugilidae;Mugil;Mugil sp.
 KF374983.1	Eukaryota;Chordata;Actinopteri;Mugiliformes;Mugilidae;Mugil;Mugil thoburni;NA;NA;NA
 JQ996455.1	Eukaryota;Chordata;Actinopteri;Mugiliformes;Mugilidae;Mugil;Mugil trichodon;NA;NA;NA
 KF374982.1	Eukaryota;Chordata;Actinopteri;Mugiliformes;Mugilidae;Mugil;Mugil trichodon;NA;NA;NA
-MH248237.1	Eukaryota;Chordata;Actinopteri;Syngnathiformes;Mullidae;Mulloidichthys;Mulloidichthys flavolineatus;NA;NA;NA
+OP035107.2	Eukaryota;Chordata;Actinopteri;Syngnathiformes;Mullidae;Mulloidichthys;Mulloidichthys flavolineatus;NA;NA;NA
 OP056954.1	Eukaryota;Chordata;Actinopteri;Syngnathiformes;Mullidae;Mulloidichthys;Mulloidichthys martinicus;NA;NA;NA
 NC_024188.1	Eukaryota;Chordata;Actinopteri;Syngnathiformes;Mullidae;Mulloidichthys;Mulloidichthys vanicolensis;NA;NA;NA
 MH377816.1	Eukaryota;Chordata;Actinopteri;Syngnathiformes;Mullidae;Mullus;Mullus auratus;NA;NA;NA

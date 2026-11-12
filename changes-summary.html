@@ -382,7 +382,7 @@
 <tr style="background:#fafafa;"><td style="padding:6px 10px; border:1px solid #e5e7eb;">trnL g/h taxa</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">1,271</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">1,271</td></tr>
 <tr><td style="padding:6px 10px; border:1px solid #e5e7eb;">trnL food plants covered — exact name / incl. synonyms</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">1,136 / 1,301</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">1,136 / 1,301</td></tr>
 <tr style="background:#fafafa;"><td style="padding:6px 10px; border:1px solid #e5e7eb;">trnL c/d sequences / taxa</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">4,515 / 1,172</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">4,515 / 1,172</td></tr>
-<tr><td style="padding:6px 10px; border:1px solid #e5e7eb;">12SV5 sequences / taxa</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">2,684 / 1,984</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">2,678 / 1,983</td></tr>
+<tr><td style="padding:6px 10px; border:1px solid #e5e7eb;">12SV5 sequences / taxa</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">2,684 / 1,984</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">2,676 / 1,983</td></tr>
 <tr style="background:#fafafa;"><td style="padding:6px 10px; border:1px solid #e5e7eb;">12SV5 food animals covered — exact name / incl. synonyms</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">1,238 / 1,307</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">1,237 / 1,306</td></tr>
 </tbody></table>
             </div>
@@ -403,7 +403,7 @@
         <ul class="changes">
           <li>
             <div>
-              <strong>What it is:</strong> the species in each marker whose amplicons cannot be told apart (identical, or one contained in another, after trimming the primer sites; and, as a cautious second grouping, within one edit). In v2026.12: trnL g/h 889 of 1,250 species in a group (71%), trnL c/d 421 of 1,172 (36%), 12SV5 459 of 1,982 (23%). <span class="reason">Specific to a release; regenerate with code/Indistinguishable groups.R after any change to the reference.</span>
+              <strong>What it is:</strong> the species in each marker whose amplicons cannot be told apart (identical, or one contained in another, after trimming the primer sites; and, as a cautious second grouping, within one edit). In v2026.12: trnL g/h 889 of 1,250 species in a group (71%), trnL c/d 421 of 1,172 (36%), 12SV5 460 of 1,982 (23%). <span class="reason">Specific to a release; regenerate with code/Indistinguishable groups.R after any change to the reference.</span>
             </div>
           </li>
           <li>
@@ -431,7 +431,7 @@
       <div class="card-header modified">
         <span class="badge badge-modified">MODIFIED</span>
         <span class="card-filename">12SV5 — six mislabelled records omitted (BINF-321)</span>
-        <span class="card-subtitle">2,684 → 2,678</span>
+        <span class="card-subtitle">2,684 → 2,678 (see next card for the final total)</span>
       </div>
       <div class="card-body">
         <ul class="changes">
@@ -458,6 +458,55 @@
           <li>
             <div>
               <strong>Effect:</strong> 2,684 to 2,678 sequences and 1,984 to 1,983 taxa; food-animal coverage 1,238 to 1,237 of 2,121 by exact name (1,307 to 1,306 with synonyms).
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header modified">
+        <span class="badge badge-modified">MODIFIED</span>
+        <span class="card-filename">12SV5 — three more mislabelled records omitted, one species re-added (BINF-310)</span>
+        <span class="card-subtitle">2,678 → 2,676</span>
+      </div>
+      <div class="card-body">
+        <ul class="changes">
+          <li>
+            <div>
+              <strong>How they were found:</strong> the remaining label-audit candidates from BINF-310, checked with the same whole-12S comparison. Omitted: <span class="tag">AY949357.1</span> (labelled <em>Cephalopholis argus</em>; 98.6% identical to <em>Chlorurus bowersi</em> and 96-97% to other parrotfish, only 88.7% to the <em>C. argus</em> mitogenome); <span class="tag">PX022895.1</span> (<em>Caranx crysos</em>; 98.0-98.7% identical to squirrelfish <em>Holocentrus</em>/<em>Sargocentron</em>, 88.8% to the <em>C. crysos</em> mitogenome); <span class="tag">MH248237.1</span> (<em>Mulloidichthys flavolineatus</em>; 99.8% identical to the <em>Aprion virescens</em> record OP035220.2 and only 83-85% to real goatfish).
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Kept:</strong> <span class="tag">OP035220.2</span> (<em>Aprion virescens</em>) is 89-91.5% identical to other Lutjanidae, so it looks genuine; it has no conspecific to confirm it. The other <em>C. argus</em> and <em>C. crysos</em> records stay, so those species keep coverage.
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong><em>Mulloidichthys flavolineatus</em> re-added:</strong> MH248237.1 was its only record. The mitogenomes <span class="tag">OP035107.2</span> and PZ226842.1 (identical V5 amplicon, one kept) are 98.4-98.7% identical to other <em>Mulloidichthys</em> over the whole 12S gene, so they were added via the Extend notebook (<span class="tag">reference-additions.csv</span>). The species shares its V5 amplicon with <em>M. martinicus</em> and <em>M. vanicolensis</em>, which is genuine.
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Effect:</strong> 2,678 to 2,676 sequences and 1,983 taxa unchanged; food-animal coverage unchanged at 1,237 of 2,121 by exact name (1,306 with synonyms). Overall for 12SV5 against 2026.11: 2,684 to 2,676 sequences, 1,984 to 1,983 taxa (only <em>Chitala chitala</em> lost).
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header modified">
+        <span class="badge badge-modified">MODIFIED</span>
+        <span class="card-filename">code/Extend reference.Rmd</span>
+        <span class="card-subtitle">bug fix</span>
+      </div>
+      <div class="card-body">
+        <ul class="changes">
+          <li>
+            <div>
+              The filter that drops accessions listed in <span class="tag">omit-accessions.csv</span> never matched: names returned by the NCBI query start with '&gt;', so the accession comparison always failed and omitted records could be added back. It was caught when MH248237.1 reappeared in a test run. The leading '&gt;' is now stripped before the comparison; the plastome path was not affected.
             </div>
           </li>
         </ul>

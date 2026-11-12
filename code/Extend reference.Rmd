@@ -163,7 +163,8 @@ cat(length(raw), "records returned\n")
 # plastome query for that species returns it.
 omit_acc <- read_csv(here('data', 'inputs', 'omit-accessions.csv'), show_col_types = FALSE) |>
   filter(grepl(if (MARKER == "12SV5") "12SV5" else "trnLGH", markers)) |> pull(accession)
-raw_acc  <- sub("\\s.*$", "", names(raw))
+# query_ncbi() names start with ">", which must be stripped or no accession ever matches.
+raw_acc  <- sub("^>", "", sub("\\s.*$", "", names(raw)))
 cat(sum(raw_acc %in% omit_acc), "record(s) dropped because they are listed in omit-accessions.csv\n")
 raw <- raw[!(raw_acc %in% omit_acc)]
 

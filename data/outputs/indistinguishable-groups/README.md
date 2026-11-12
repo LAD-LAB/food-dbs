@@ -30,7 +30,7 @@ Release v2026.12:
 |---|---|---|---|---|---|
 | trnL g/h | 1,250 | 889 (71%) | 176 | 713 | 1,014 (81%) |
 | trnL c/d | 1,172 | 421 (36%) | 125 | 101 | not computed |
-| 12SV5 | 1,982 | 459 (23%) | 157 | 394 | 913 (46%) |
+| 12SV5 | 1,982 | 460 (23%) | 157 | 396 | 911 (46%) |
 
 "Never distinguishable" means every sequence the species has is shared with another species. "Partly shared" means it has some sequence of its own and some shared ones.
 
