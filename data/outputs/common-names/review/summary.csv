@@ -1,5 +1,7 @@
-marker,reference,rows,species,rows_from_identical_amplicon,rows_from_identical_species_list,rows_from_overlapping_amplicon,rows_from_species_level_name,manual_rows_absorbed,manual_rows_kept,rows_carried_with_changed_species_list,rows_with_conventional_name,rows_without,species_only_in_unnamed_rows,species_new_since_previous_file,old_rows,old_rows_without_name,old_rows_retired_with_a_name,retired_and_species_no_longer_named,retired_and_species_gone_from_reference,run
-trnL,_v2026.12,1101,1533,1025,18,5,5,0,0,120,579,522,386,276,1037,472,5,3,3,NA
-12S,_v2026.12,2421,2024,1751,93,7,116,3,23,265,1603,795,685,416,2169,468,259,147,147,NA
-trnL,_v2026.12,1101,1533,1101,0,0,0,0,0,0,579,522,386,0,1101,522,0,0,0,2026-11-12 15:21
-12S,_v2026.12,2421,2024,2398,0,0,0,0,23,0,1603,795,685,0,2421,795,0,0,0,2026-11-12 15:21
+marker,reference,rows,species,rows_from_identical_amplicon,rows_from_identical_species_list,rows_from_overlapping_amplicon,rows_from_species_level_name,manual_rows_absorbed,manual_rows_kept,rows_carried_with_changed_species_list,rows_with_conventional_name,rows_without,species_only_in_unnamed_rows,species_new_since_previous_file,old_rows,old_rows_without_name,old_rows_retired_with_a_name,retired_and_species_no_longer_named,retired_and_species_gone_from_reference,run,rows_generated_from_members
+trnL,_v2026.12,1101,1533,1025,18,5,5,0,0,120,579,522,386,276,1037,472,5,3,3,NA,NA
+12S,_v2026.12,2421,2024,1751,93,7,116,3,23,265,1603,795,685,416,2169,468,259,147,147,NA,NA
+trnL,_v2026.12,1101,1533,1101,0,0,0,0,0,0,579,522,386,0,1101,522,0,0,0,2026-11-12 15:21,NA
+12S,_v2026.12,2421,2024,2398,0,0,0,0,23,0,1603,795,685,0,2421,795,0,0,0,2026-11-12 15:21,NA
+trnL,_v2026.12,1101,1533,1101,0,0,0,0,0,0,666,435,216,0,1101,522,0,0,0,2026-11-13 09:30,87
+12S,_v2026.12,2421,2024,2398,0,0,0,0,23,0,1616,782,638,0,2421,795,0,0,0,2026-11-13 09:30,13

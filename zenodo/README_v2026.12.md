@@ -325,11 +325,13 @@ distinct reference amplicon: `asv` (the amplicon, primer sites included),
 `name` (the lowest taxon shared by every record with that amplicon),
 `taxon` (their species labels, separated by `; `), `common_name` (from
 `human-foods.csv`) and the hand-curated `conventional_name`, the name an
-analysis displays, with `family`, `Notes` and genus-level columns. An empty
-`conventional_name` means no name has been curated; about half of the trnL
-and a third of the 12S amplicons are in that state. The folder's README
-describes the columns and how the files are rebuilt from a release,
-carrying the curated names forward.
+analysis displays, with `family`, `Notes` and genus-level columns. A row of
+several species with no curated name gets one built from the members'
+common names, marked `generated from members` in `name_source`. An empty
+`conventional_name` means no name; 41% of the trnL and 34% of the 12S
+reference amplicons are in that state, almost all of them single-species
+rows. The folder's README describes the columns and how the files are
+rebuilt from a release, carrying the curated names forward.
 
 ### Species that share an amplicon (`indistinguishable-groups/`)
 
@@ -629,10 +631,11 @@ Relative to the 2025 databases (as described for 2026.08):
     (for 12SV5, comparison of the whole 12S gene). Other mislabelled records
     may remain wherever they do not share an amplicon with a record from
     another family.
--   **Common names are incomplete.** Roughly half of the trnL and a third of
-    the 12S reference amplicons have no `conventional_name` in
-    `common-names/`, and some carried names may no longer cover every
-    species that now shares the amplicon.
+-   **Common names are incomplete.** 41% of the trnL and 34% of the 12S
+    reference amplicons have no `conventional_name` in `common-names/`,
+    almost all of them single-species rows; some carried names may no
+    longer cover every species that now shares the amplicon, and generated
+    names (`name_source`) list only the members that have a common name.
 -   **12SV5 assignment is stochastic.** `dada2::assignTaxonomy()` uses
     bootstrap resampling whose random state is not controlled by R's
     `set.seed()`; repeated runs on identical input differ for roughly

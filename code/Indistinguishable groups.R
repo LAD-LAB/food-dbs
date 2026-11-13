@@ -74,16 +74,11 @@ near1_pairs <- function(u) {
   if (is.null(pr)) return(matrix(0L, 0, 2))
   d <- mapply(function(a, b) adist(u[a], u[b])[1, 1], pr[, 1], pr[, 2]); pr[d <= 1, , drop = FALSE]
 }
-# group -> a suggested common name
-head_noun <- function(x) { w <- tolower(sub("^.*[ -]", "", trimws(x))); sub("([^s])s$", "\\1", w) }
+# group -> a suggested common name (the rule is in code/functions/compose_group_name.R, shared with code/Common names.R)
+source(file.path(REPO, "code", "functions", "compose_group_name.R"))
 suggest_name <- function(sp, tax_rank, taxon) {
-  nm <- names_of(sp); named <- lengths(nm) > 0
-  label <- paste0(taxon, " (", tax_rank, ")")
-  if (sum(named) < 2) return(c(name = if (sum(named) == 1) nm[named][[1]][1] else label, basis = if (sum(named) == 1) "only one species has a common name" else "taxon label (no common names)"))
-  heads <- lapply(nm[named], function(v) unique(head_noun(v))); tb <- sort(table(unlist(heads)), decreasing = TRUE)
-  share <- as.integer(tb[1]) / sum(named)
-  if (share >= 0.9) c(name = names(tb)[1], basis = sprintf("shared last word of the common names (%d%% of named species)", round(100 * share)))
-  else c(name = label, basis = "taxon label (common names disagree)")
+  nm <- vapply(names_of(sp), function(v) if (length(v)) v[1] else NA_character_, "")
+  compose_group_name(nm, taxon, tax_rank)
 }
 
 all_sp <- list(); all_grp <- list()

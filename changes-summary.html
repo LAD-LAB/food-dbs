@@ -413,7 +413,7 @@
           </li>
           <li>
             <div>
-              <strong>For common names:</strong> a draft group common name for each species and group (the shared last word of the members' names, else a taxon label such as 'Rosaceae (family)'). <span class="reason">These are suggestions to curate; assign_common_names() itself has not been changed.</span>
+              <strong>For common names:</strong> a group common name for each species and group, from the members' common names (a shared name or last word where they agree, otherwise the names listed, cut to six; a taxon label such as 'Rosaceae (family)' only when no member has a name). <span class="reason">Generated, not curated; assign_common_names() itself has not been changed.</span>
             </div>
           </li>
           <li>
@@ -591,12 +591,29 @@
           </li>
           <li>
             <div>
-              <strong>Result:</strong> trnL 1,101 rows (was 1,037), 12S 2,421 (was 2,169, with 23 hand-added rows kept). Through <em>assign_common_names()</em> the share of reference ASVs that get a name goes from 50.0% to 50.6% (trnL) and 65.3% to 65.9% (12S). Earlier names are kept; the gap that was never curated is not closed: 522 trnL and 795 12S rows have no conventional_name.
+              <strong>Result:</strong> trnL 1,101 rows (was 1,037), 12S 2,421 (was 2,169, with 23 hand-added rows kept). Through <em>assign_common_names()</em> the share of reference ASVs that get a name goes from 50.0% to 58.9% (trnL) and 65.3% to 66.4% (12S). Earlier names are kept. Rows of several species with no curated name get one built from the members' common names (87 trnL and 13 12S rows, marked in a new <em>name_source</em> column). Still without a name: 435 trnL and 782 12S rows, nearly all single-species.
             </div>
           </li>
           <li>
             <div>
-              <strong>Review lists</strong> in <span class="tag">data/outputs/common-names/review/</span>: rows needing a name (with a draft from the species' own common name for 425 trnL and 190 12S rows), carried names whose species list has changed (120 trnL, 265 12S), and retired rows.
+              <strong>Review lists</strong> in <span class="tag">data/outputs/common-names/review/</span>: rows needing a name (with a draft from the species' own common name for 404 trnL and 182 12S rows), generated names, carried names whose species list has changed (120 trnL, 265 12S), and retired rows.
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header new">
+        <span class="badge badge-new">NEW</span>
+        <span class="card-filename">code/functions/compose_group_name.R</span>
+        <span class="card-subtitle">shared naming rule</span>
+      </div>
+      <div class="card-body">
+        <ul class="changes">
+          <li>
+            <div>
+              <strong>Rule:</strong> names a set of species that cannot be told apart from their common names: the shared name or last word when the members agree, otherwise the names listed ("shad, menhaden, herring, alewife, and american shad"), cut to six with "and other <em>taxon</em>". Used by <em>Common names.R</em> (conventional_name of multi-species rows without a curated name; re-derived every run, never carried forward) and by <em>Indistinguishable groups.R</em> (group_common_name, replacing the last-word-or-taxon-label rule: 261 of 458 groups are now composed from the members' names, 11 fall back to a taxon label).
             </div>
           </li>
         </ul>

@@ -53,12 +53,14 @@ ps12 <- glom_to_group_rank(ps12, map, scheme = "one_edit") # cautious: also 1-ed
 
 ## Common names
 
-`group_common_name` in `species_groups_<release>.csv` is a **draft** for an ASV that cannot be assigned to one species. It is the species' own common name when nothing shares its amplicon. For a group it is
+`group_common_name` in `species_groups_<release>.csv` (`suggested_common_name` in `groups_<release>.csv`) names the set of species an ASV could be. The rule is in `code/functions/compose_group_name.R`, which `code/Common names.R` also uses for the common-name files, so the same species get the same name in both. A species that shares its amplicon with none keeps its own common name. For a group:
 
-* the last word of the members' common names when all named members agree (for example "tuna", "sturgeon", "mackerel"), otherwise
-* a taxon label such as "Rosaceae (family)".
+* no member has a common name: a taxon label such as "Rosaceae (family)";
+* all named members give one name: that name ("sardine");
+* at least 90% of the named members end in the same word: that word ("tuna");
+* otherwise the members' common names, listed with the most species first (ties: the shorter, more general name, then alphabetical), for example "shad, menhaden, herring, alewife, and american shad" for the Clupeidae group of *Alosa* and *Brevoortia*. More than six names are cut to six and end "and other <taxon>" ("plum, sloe, peach, almond, apricot, peach plum, and other *Prunus*").
 
-`common_name_basis` (in `groups_<release>.csv`) says which rule applied: in g/h, 136 of 176 groups fall back to a taxon label because the members' common names disagree (one group has strawberries and roses). Every suggestion needs a curator's eye before it goes into a common-names file. This table is a lookup keyed by species; it does not change `assign_common_names()` itself, which still needs a step that uses it.
+`common_name_basis` (in `groups_<release>.csv`) says which rule applied. Of the 458 identical-or-substring groups across the three markers, 261 are composed from the members' names, 87 share a last word, 83 share one name, 16 have a single named member and 11 fall back to a taxon label. The names come from the food list, so species without a common name are not mentioned and a list can under-describe the group; they are generated, not curated.
 
 ```r
 sp  <- read.csv("data/outputs/indistinguishable-groups/species_groups_v2026.12.csv")

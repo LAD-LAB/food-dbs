@@ -26,10 +26,11 @@ One row per **distinct reference amplicon** (the full amplicon, primer sites inc
 | `taxon` | script | The species (and subspecies) labels with this amplicon, joined by `; ` |
 | `common_name` | script | Their common names from `data/inputs/human-foods.csv` (`NA` where there is none) |
 | `taxa_number` (trnL) | script | Number of labels in `taxon` |
-| `conventional_name` | **hand, carried** | The name the pipeline displays. Empty means no name |
+| `conventional_name` | **hand, carried**, or generated | The name the pipeline displays. Empty means no name |
 | `family`, `Notes`, `genus`, `genus_conventional_name` | **hand, carried** | Curation columns; `genus` / `genus_conventional_name` give genus-level names for ambiguous ASVs |
+| `name_source` | script | `curated` (carried from the previous file), `generated from members` (see below) or empty (no name) |
 
-`conventional_name` has no generating code and is never overwritten. The script carries it from the previous file, in order:
+A curated `conventional_name` has no generating code and is never overwritten. The script carries it from the previous file, in order:
 
 1. the old row with the identical amplicon (or, because the old file was cut a few bases differently at the primer ends, an old amplicon that contains this row's primer-trimmed core or lies inside it, if all such rows agree);
 2. the old row with the identical species list;
@@ -37,11 +38,16 @@ One row per **distinct reference amplicon** (the full amplicon, primer sites inc
 
 Hand-added rows (no `taxon`: human haplotypes, spike-ins, sequences from field data) are kept as they were; a hand-added row that lies inside a generated row also names that row's species.
 
+### Names generated from the members
+
+A row of several species (species that cannot be told apart with this amplicon) with no curated name gets one built from the members' common names, by the rule in `code/functions/compose_group_name.R`, the same rule that names the groups in `data/outputs/indistinguishable-groups/`: a shared name or last word where the members agree, otherwise their names listed ("shad, menhaden, herring, alewife, and american shad"), cut to six with "and other <taxon>" when there are more. `name_source` is `generated from members` for these rows, they are listed in `review/<marker>_generated_names.csv` with the rule that applied, and they are **re-derived on every run and never carried forward**, so they follow the species list and are not mistaken for curation. To replace one, write the name in `conventional_name` and set `name_source` to `curated`.
+
 ## Review lists (`review/`)
 
 | File | Contents |
 |---|---|
-| `<marker>_rows_needing_names.csv` | Rows with no `conventional_name`, with a draft from the species' own common name when it has exactly one |
+| `<marker>_rows_needing_names.csv` | Rows still with no `conventional_name` (nearly all single-species rows), with a draft from the species' own common name when it has exactly one |
+| `<marker>_generated_names.csv` | Rows whose name was generated from the members, with the rule that applied. Rewritten on every run |
 | `<marker>_carried_names_species_changed.csv` | Rows that kept a curated name although their species list is no longer the one it was written for (species added or removed). **Check these first**: a name such as "yarrow, Indian chrysanthemum, and feverfew" may no longer cover a newly added chamomile |
 | `<marker>_retired_rows.csv` | Old curated rows nothing was carried from, with whether their species are still in the reference and still named |
 | `summary.csv` | The numbers for each run (appended, with a `run` column) |
@@ -54,17 +60,17 @@ The two lists that compare with the previous file (`carried_names_species_change
 |---|---|---|
 | Rows | 1,101 (was 1,037) | 2,421 (was 2,169; includes 23 hand-added rows) |
 | Species / labels | 1,533 (276 not in the old file) | 2,024 (416 not in the old file) |
-| Rows with a `conventional_name` | 579 (was 565) | 1,603 (was 1,701) |
-| Rows without | 522 (was 472) | 795 (was 468) |
+| Rows with a `conventional_name` | 666: 579 curated, 87 generated (was 565) | 1,616: 1,603 curated, 13 generated (was 1,701) |
+| Rows without | 435 (was 472) | 782 (was 468) |
 | Old curated rows retired | 5 (3 whose species left the reference) | 259 (147 whose species left the reference; the rest merged into one row) |
 
 The test that matters is what `assign_common_names()` does. Giving it one ASV per distinct primer-trimmed reference sequence (with its species in the `Species` column so sibling propagation works), the share of ASVs that get a name is:
 
 | | old file | new file |
 |---|---|---|
-| trnL | 50.0% (503 of 1,005) | 50.6% (509) |
-| 12S | 65.3% (1,498 of 2,293) | 65.9% (1,510) |
+| trnL | 50.0% (503 of 1,005) | 58.9% (592) |
+| 12S | 65.3% (1,498 of 2,293) | 66.4% (1,522) |
 
-So the rebuild keeps every earlier name, adds the 276 + 416 new species to the files, and gives a small gain; **it does not give the missing names**, because they were never curated. About half of the trnL ASVs and a third of the 12S ASVs still have no `conventional_name`; that gap was there in the old files (472 and 468 rows). Most of the rows in `review/*_rows_needing_names.csv` have a usable draft: 425 of 522 trnL rows and 190 of 795 12S rows have exactly one species common name. Turning those drafts into `conventional_name` values is a curation decision (the drafts are the food-list names, which are not always the display name), so it is not done automatically.
+The rebuild keeps every earlier name and adds the 276 + 416 new species to the files. Naming the multi-species rows from their members is what lifts trnL by eight points (87 rows). What is still empty is almost entirely single-species rows: 433 of the 435 trnL rows and 778 of the 782 12S rows. 404 trnL and 182 12S rows have exactly one food-list common name, which `review/*_rows_needing_names.csv` offers as a draft; 31 trnL and 600 12S rows have no common name for any of their species in the food list. Turning single-name drafts into `conventional_name` values is a curation decision (the food-list name is not always the display name), so it is not done automatically.
 
-For species that cannot be told apart by an amplicon, `data/outputs/indistinguishable-groups/species_groups_v2026.12.csv` has a draft `group_common_name`.
+For the species that share an amplicon, `data/outputs/indistinguishable-groups/species_groups_v2026.12.csv` has `group_common_name`, made by the same rule.

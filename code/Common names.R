@@ -43,6 +43,7 @@ ONLY <- if (length(ONLY)) trimws(strsplit(ONLY, ",")[[1]]) else c("trnL", "12S")
 stopifnot(all(ONLY %in% c("trnL", "12S")))
 DRY  <- "--dry" %in% args
 setwd(REPO)
+source(file.path("code", "functions", "compose_group_name.R"))
 
 OUT  <- file.path("data", "outputs", "common-names")
 REV  <- file.path(OUT, "review")
@@ -70,7 +71,10 @@ split_list <- function(x) strsplit(x, "; ", fixed = TRUE)
 read_old <- function(path) {
   x <- read_csv(path, show_col_types = FALSE, na = character(), col_types = cols(.default = col_character()),
                 locale = locale(encoding = "UTF-8"))
-  names(x)[1] <- "row"; x
+  names(x)[1] <- "row"
+  if (!("name_source" %in% names(x))) x$name_source <- ifelse(x$conventional_name != "", "curated", "")
+  x$conventional_name[x$name_source == "generated from members"] <- ""   # re-derived below, never carried
+  x
 }
 
 summary_rows <- list()
@@ -148,9 +152,18 @@ for (m in names(cfg)) {
       } else basis[r] <- "species name from a manual row"
     }
   }
-  res <- bind_cols(rows[c("asv", "name", "taxon", "common_name")], as_tibble(carry))
+  ## Rows with several species and no curated name: build one from the members' common names (the same
+  ## rule as group_common_name in code/Indistinguishable groups.R). Re-derived on every run, so it follows
+  ## the species list; marked in name_source so it is never mistaken for curation.
+  name_src <- ifelse(carry[, "conventional_name"] != "", "curated", ""); gen_basis <- rep(NA_character_, nrow(rows))
+  for (r in which(carry[, "conventional_name"] == "" & rows$n_taxa > 1)) {
+    labs <- split_list(rows$taxon[r])[[1]]; nmv <- lookup_cn(labs); nmv[nmv == "NA"] <- NA
+    if (all(is.na(nmv))) next
+    g <- compose_group_name(nmv, rows$name[r]); carry[r, "conventional_name"] <- g[["name"]]; name_src[r] <- "generated from members"; gen_basis[r] <- g[["basis"]]
+  }
+  res <- bind_cols(rows[c("asv", "name", "taxon", "common_name")], as_tibble(carry)); res$name_source <- name_src
   if (m == "trnL") res$taxa_number <- as.character(rows$n_taxa)
-  col_order <- c("asv", "name", "taxon", "common_name", "conventional_name", "family", if (m == "trnL") c("taxa_number", "Notes", "genus", "genus_conventional_name"))
+  col_order <- c("asv", "name", "taxon", "common_name", "conventional_name", "family", if (m == "trnL") c("taxa_number", "Notes", "genus", "genus_conventional_name"), "name_source")
   res <- res[, col_order]
   man_keep <- manual_i[!man_covered]                       # manual rows no generated row contains: keep as they were
   if (length(man_keep)) res <- bind_rows(res, mutate(old[man_keep, col_order], across(everything(), as.character)))
@@ -164,6 +177,8 @@ for (m in names(cfg)) {
   review <- res[unnamed, c("row", "name", "taxon", "common_name")] |>
     mutate(draft_conventional_name = draft[unnamed], species_new_since_previous_file = vapply(split_list(taxon), function(l) all(l %in% new_sp), TRUE),
            carried_empty = basis[unnamed] != "none", asv = res$asv[unnamed])
+  idx_gen <- which(!is.na(gen_basis))
+  generated <- tibble(row = res$row[idx_gen], name = res$name[idx_gen], taxon = res$taxon[idx_gen], conventional_name = res$conventional_name[idx_gen], basis = gen_basis[idx_gen])
   # Rows whose curated name was carried but whose species list is not the one it was written for.
   chg <- which(!is.na(src_row) & rows$taxon != old$taxon[src_row] & carry[, "conventional_name"] != "")
   changed <- tibble(row = res$row[chg], name = res$name[chg], conventional_name = carry[chg, "conventional_name"], basis = basis[chg],
@@ -181,7 +196,7 @@ for (m in names(cfg)) {
   s <- tibble(marker = m, reference = SFX, rows = nrow(res), species = length(sp_all),
               rows_from_identical_amplicon = sum(basis == "identical amplicon"), rows_from_identical_species_list = sum(basis == "identical species list"),
               rows_from_overlapping_amplicon = sum(basis == "overlapping old amplicon"), rows_from_species_level_name = sum(basis %in% c("species name from an old row", "species name from a manual row")), manual_rows_absorbed = sum(man_covered), manual_rows_kept = length(man_keep), rows_carried_with_changed_species_list = nrow(changed),
-              rows_with_conventional_name = sum(!unnamed[gen]) , rows_without = sum(unnamed),
+              rows_generated_from_members = sum(name_src == "generated from members"), rows_with_conventional_name = sum(!unnamed[gen]) , rows_without = sum(unnamed),
               species_only_in_unnamed_rows = length(setdiff(sp_unnamed, sp_named)), species_new_since_previous_file = length(new_sp),
               old_rows = nrow(old), old_rows_without_name = sum(old_unn), old_rows_retired_with_a_name = nrow(retired),
               retired_and_species_no_longer_named = sum(!retired$species_named_now), retired_and_species_gone_from_reference = sum(!retired$species_in_reference))
@@ -191,7 +206,9 @@ for (m in names(cfg)) {
     dir.create(REV, showWarnings = FALSE, recursive = TRUE)
     tmp <- tempfile(); write_csv(res, tmp, na = "NA"); b <- readLines(tmp, warn = FALSE, encoding = "UTF-8"); b[1] <- sub("^row,", ",", b[1])
     con <- file(file.path(OUT, k$file), "wb"); writeLines(enc2utf8(b), con, sep = "\n", useBytes = TRUE); close(con)
-    write_lf <- function(x, p) { tmp <- tempfile(); write_csv(x, tmp, na = ""); bb <- readBin(tmp, "raw", file.size(tmp)); writeBin(bb[bb != as.raw(13)], p) }
+    write_lf <- function(x, p) { tmp <- tempfile(); write_csv(x, tmp, na = ""); bb <- readBin(tmp, "raw", file.size(tmp))
+      # a review list that is open in Excel cannot be overwritten; warn and carry on (the main files are what matter)
+      tryCatch(writeBin(bb[bb != as.raw(13)], p), error = function(e) warning("could not write ", p, " (open in another program?) - close it and run again", call. = FALSE)) }
     # species_new_since_previous_file and carried_empty compare with the previous file, which a re-run
     # has overwritten; keep the earlier answer for rows already on the list.
     rp <- file.path(REV, sprintf("%s_rows_needing_names.csv", k$tag))
@@ -200,6 +217,7 @@ for (m in names(cfg)) {
       review$species_new_since_previous_file[hit] <- prev$species_new_since_previous_file[mm[hit]] == "TRUE"
       review$carried_empty[hit] <- prev$carried_empty[mm[hit]] == "TRUE" }
     write_lf(review, rp)
+    write_lf(generated, file.path(REV, sprintf("%s_generated_names.csv", k$tag)))
     # These two lists describe what changed relative to the previous file, and the previous file is the
     # one a re-run has just overwritten. So they accumulate: new entries are added to what is already
     # there (a re-run adds nothing and loses nothing). Delete an entry once it has been reviewed, or
