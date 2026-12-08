@@ -48,10 +48,15 @@ R_MODULE     <- "R/4.3.0"    # R module name; check with 'module avail R'
 QC_PREVIOUS_SUFFIX <- "-"
 
 # Rebuild the common-name files (data/outputs/common-names/) from this run's date-less outputs, carrying
-# the hand-curated conventional_name column forward from the files already there. Runs before the QC
+# the hand-curated common_name column forward from the files already there. Runs before the QC
 # gate, whose check 12 fails if the files do not cover the reference. A failure here only warns,
 # but check 12 then fails the gate.
 UPDATE_COMMON_NAMES <- TRUE
+
+# Give single-species 12S rows their own name where the curated one covers several species ("grouper"),
+# from GBIF (code/Fine common names.R; runs after the rebuild above, only if that is on). Answers are saved
+# in data/inputs/gbif-vernacular-names.csv, so only new species need the network.
+LOOKUP_FINE_NAMES <- TRUE
 
 # ── Output directories ────────────────────────────────────────────────────────
 TRNL_DADA2    <- file.path(REPO_DIR, "data", "outputs", "dada2-compatible", "trnL")
@@ -1651,16 +1656,31 @@ cat("   ", file.path(S12V5_QIIME2, "12Sv5-taxonomy.tsv"), "\n")
 
 # Update the common names
 
-The common-name files have one row per distinct reference amplicon, so any species that is new in this build has no row until they are rebuilt. This runs `code/Common names.R` on the date-less outputs just written (markers that were not built this run are skipped). It reads the existing files to carry the hand-curated `conventional_name` column forward, so run this notebook before committing new common-name files, and review the lists it writes to `data/outputs/common-names/review/`. If a rebuild is abandoned, `git checkout -- data/outputs/common-names` restores the files.
+The common-name files have one row per distinct reference amplicon, so any species that is new in this build has no row until they are rebuilt. This first runs `code/Indistinguishable groups.R` (which species the amplicon cannot tell apart), then `code/Common names.R`, which reads that groups table to flag names that cover fewer species than their group. Both run on the date-less outputs just written (markers that were not built this run are skipped). It reads the existing files to carry the hand-curated `common_name` column forward, so run this notebook before committing new common-name files, and review the lists it writes to `data/outputs/common-names/review/`. If a rebuild is abandoned, `git checkout -- data/outputs/common-names` restores the files. Last, `code/Fine common names.R` gives single-species 12S rows their own GBIF name where the curated one covers several species (`LOOKUP_FINE_NAMES`); check `review/12S_fine_names_gbif.csv`.
 
 ```{r common-names}
 if (UPDATE_COMMON_NAMES) {
+  # Groups first: Common names.R reads the groups table to flag names that claim more than the amplicon can tell apart.
+  ig <- system2("Rscript",
+                c(shQuote(file.path(REPO_DIR, "code", "Indistinguishable groups.R")), shQuote(REPO_DIR), "-"),
+                stdout = TRUE, stderr = TRUE)
+  cat(tail(ig, 8), sep = "\n")
+  if (!is.null(attr(ig, "status")) && attr(ig, "status") != 0)
+    warning("Indistinguishable groups.R failed - the groups tables are stale and the name-vs-group flags will be too. Run it by hand before shipping.")
   cn <- system2("Rscript",
                 c(shQuote(file.path(REPO_DIR, "code", "Common names.R")), shQuote(REPO_DIR), "-"),
                 stdout = TRUE, stderr = TRUE)
   cat(tail(cn, 25), sep = "\n")
   if (!is.null(attr(cn, "status")) && attr(cn, "status") != 0)
     warning("Common names.R failed - the common-name files were not updated. Run it by hand before shipping.")
+  if (LOOKUP_FINE_NAMES) {
+    fn <- system2("Rscript",
+                  c(shQuote(file.path(REPO_DIR, "code", "Fine common names.R")), shQuote(REPO_DIR)),
+                  stdout = TRUE, stderr = TRUE)
+    cat(tail(fn, 12), sep = "\n")
+    if (!is.null(attr(fn, "status")) && attr(fn, "status") != 0)
+      warning("Fine common names.R failed - new rows keep their broad names. Run it by hand before shipping.")
+  }
 }
 ```
 

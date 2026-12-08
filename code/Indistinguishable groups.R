@@ -9,6 +9,10 @@
 #
 # Usage (from the repo root):
 #   Rscript "code/Indistinguishable groups.R" . _v2026.12
+#   Rscript "code/Indistinguishable groups.R" . -          # the date-less files the pipeline writes
+# Markers with no reference file for the suffix are skipped. Run this BEFORE code/Common names.R, which reads
+# species_groups<suffix>.csv to flag common names that cover fewer species than their group (the pipeline and
+# Extend notebooks do this in order, and QC check 13 fails if the table does not cover the reference).
 #
 # What "cannot be told apart" means here
 #   Amplicons are compared AFTER trimming the primer sites (g/h and 12SV5), because
@@ -32,7 +36,8 @@ suppressMessages(library(Biostrings))
 args  <- commandArgs(trailingOnly = TRUE)
 REPO  <- if (length(args) >= 1) args[1] else "."
 SFX   <- if (length(args) >= 2) args[2] else "_v2026.12"
-OUT   <- file.path(REPO, "data", "outputs", "indistinguishable-groups")
+if (SFX %in% c("-", "")) SFX <- ""                    # "-" = the date-less files the pipeline writes (as in Common names.R and the QC gate)
+OUT   <-file.path(REPO, "data", "outputs", "indistinguishable-groups")
 D     <- file.path(REPO, "data", "outputs", "dada2-compatible")
 MINCORE <- 25
 dir.create(OUT, showWarnings = FALSE, recursive = TRUE)
@@ -84,6 +89,8 @@ suggest_name <- function(sp, tax_rank, taxon) {
 all_sp <- list(); all_grp <- list()
 for (m in names(MARKERS)) {
   cfg <- MARKERS[[m]]; message("== ", m)
+  # a run that built or extended only some markers has no files for the others: skip them
+  if (!file.exists(file.path(D, cfg$dir, sprintf(cfg$seq, SFX)))) { message("   no reference file for suffix '", SFX, "' - skipped"); next }
   a <- readDNAStringSet(file.path(D, cfg$dir, sprintf(cfg$seq, SFX))); t <- readDNAStringSet(file.path(D, cfg$dir, sprintf(cfg$tax, SFX)))
   stopifnot(length(a) == length(t))
   f <- strsplit(names(t), ";", fixed = TRUE); g <- function(i) vapply(f, function(x) if (length(x) >= i) x[i] else NA_character_, "")
@@ -141,6 +148,7 @@ for (m in names(MARKERS)) {
   if (!"type" %in% names(all_grp[[m]])) all_grp[[m]]$type <- "identical or substring"
   message(sprintf("   species %d | in a group (identical/substring) %d | groups %d", nrow(st), sum(st$n_species_in_group > 1), nrow(gt)))
 }
+if (!length(all_sp)) stop("no reference files found for suffix '", SFX, "' under ", D)
 sp <- do.call(rbind, all_sp); gr <- do.call(rbind, all_grp)
 gr <- gr[, c("marker", "type", "group_id", "n_species", "species", "n_genera", "genera", "families", "lowest_shared_rank", "collapse_taxon", "suggested_common_name", "common_name_basis", "all_common_names", "review_flag")]
 

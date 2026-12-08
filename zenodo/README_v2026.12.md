@@ -323,12 +323,16 @@ One file per marker (`trnL common names.csv`, `12S common names.csv`), as
 read by `assign_common_names()` in the lab's analysis code. Each row is one
 distinct reference amplicon: `asv` (the amplicon, primer sites included),
 `name` (the lowest taxon shared by every record with that amplicon),
-`taxon` (their species labels, separated by `; `), `common_name` (from
-`human-foods.csv`) and the hand-curated `conventional_name`, the name an
-analysis displays, with `family`, `Notes` and genus-level columns. A row of
-several species with no curated name gets one built from the members'
-common names, marked `generated from members` in `name_source`. An empty
-`conventional_name` means no name; 41% of the trnL and 34% of the 12S
+`taxon` (their species labels, separated by `; `), `all_common_names`
+(their common names from `human-foods.csv`, for reference only), the
+hand-curated `common_name`, the fine-grained name an analysis displays
+(one species, or the species the amplicon cannot tell apart), and
+`common_name_broad`, a broader name for plotting (several fine names may
+share one, such as "catfish"), with `family`, `Notes` and genus-level
+columns (`genus_common_name` in the trnL file). A row of several species
+with no curated name gets one built from the members' common names,
+marked `generated from members` in `name_source`. An empty `common_name`
+means no name; 41% of the trnL and 34% of the 12S
 reference amplicons are in that state, almost all of them single-species
 rows. The folder's README describes the columns and how the files are
 rebuilt from a release, carrying the curated names forward.
@@ -632,7 +636,7 @@ Relative to the 2025 databases (as described for 2026.08):
     may remain wherever they do not share an amplicon with a record from
     another family.
 -   **Common names are incomplete.** 41% of the trnL and 34% of the 12S
-    reference amplicons have no `conventional_name` in `common-names/`,
+    reference amplicons have no `common_name` in `common-names/`,
     almost all of them single-species rows; some carried names may no
     longer cover every species that now shares the amplicon, and generated
     names (`name_source`) list only the members that have a common name.

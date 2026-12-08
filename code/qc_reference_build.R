@@ -126,7 +126,7 @@ read_headers <- function(path) {
 check_marker <- function(marker, tax_fasta, seq_fasta, prev_fasta,
                          fail_controls, warn_controls, staples, n_fields,
                          optional = FALSE, legacy_fasta = NULL, ratchet_fail = TRUE,
-                         primers = NULL, cn_file = NULL) {
+                         primers = NULL, cn_file = NULL, groups_file = NULL, groups_marker = NULL) {
   cat(sprintf("\n===== %s : %s =====\n", marker, basename(tax_fasta)))
   hdr <- read_headers(tax_fasta)
   if (is.null(hdr)) {
@@ -431,6 +431,56 @@ check_marker <- function(marker, tax_fasta, seq_fasta, prev_fasta,
       }
     }
   }
+
+  # 13. indistinguishable-groups table covers the reference
+  # code/Indistinguishable groups.R runs before Common names.R, and Common names.R flags names against its
+  # species_groups table. A species added by a rebuild or extension is missing from a stale table, so its
+  # names would go unchecked and the table in the release package would be wrong. A FAIL, like check 12.
+  # The groups script does not analyse species with no binomial or with a primer-trimmed core under 25 bp
+  # (MINCORE in that script, keep the two equal), so those are not expected in the table.
+  if (!is.null(groups_file) && !is.null(primers) && file.exists(seq_fasta)) {
+    GROUPS_MINCORE <- 25
+    if (!file.exists(groups_file)) {
+      say("FAIL", sprintf("groups: %s not found - run Rscript \"code/Indistinguishable groups.R\" . %s", basename(groups_file), if (cur_sfx == "") "-" else cur_sfx))
+    } else {
+      sq  <- as.character(Biostrings::readDNAStringSet(seq_fasta))
+      spp <- vapply(strsplit(hdr, ";", fixed = TRUE), function(x) if (length(x) >= 7) x[7] else NA_character_, "")
+      if (length(sq) != length(spp)) {
+        say("WARN", sprintf("groups: %d sequences but %d taxonomy headers - coverage not checked", length(sq), length(spp)))
+      } else {
+        core_len <- nchar(sq) - nchar(primers$fwd) - nchar(primers$rev)
+        expected <- unique(spp[!is.na(spp) & spp != "NA" & grepl(" ", spp) & !grepl("synthetic", spp) & core_len >= GROUPS_MINCORE])
+        gt   <- utils::read.csv(groups_file, stringsAsFactors = FALSE, check.names = FALSE, fileEncoding = "UTF-8-BOM")
+        miss <- setdiff(expected, gt$species[gt$marker == groups_marker])
+        if (!length(miss)) {
+          say("PASS", sprintf("groups: all %d analysable species are in %s", length(expected), basename(groups_file)))
+        } else {
+          say("FAIL", sprintf("groups: %d of %d analysable species are not in %s (e.g. %s) - run Rscript \"code/Indistinguishable groups.R\" . %s",
+                              length(miss), length(expected), basename(groups_file), paste(head(miss, 3), collapse = ", "), if (cur_sfx == "") "-" else cur_sfx))
+        }
+      }
+    }
+  }
+
+  # 14. every named row also has a broad name
+  # common_name is the fine-grained name and common_name_broad the broad one used for plotting. A file with no
+  # common_name_broad column is an old-format file (FAIL: assign_common_names() would have nothing broad to add).
+  # A row with a common_name and no common_name_broad is still waiting for a broad name, listed in
+  # review/<marker>_rows_needing_common_name_broad.csv (WARN: the release can go out, but those rows plot unbroadened).
+  if (!is.null(cn_file) && file.exists(cn_file)) {
+    cn <- utils::read.csv(cn_file, stringsAsFactors = FALSE, check.names = FALSE, fileEncoding = "UTF-8-BOM", na.strings = character())
+    if (!("common_name_broad" %in% names(cn))) {
+      say("FAIL", sprintf("common names: %s has no common_name_broad column - run Rscript \"code/Common names.R\" . %s", basename(cn_file), if (cur_sfx == "") "-" else cur_sfx))
+    } else {
+      nogen <- sum(cn$common_name != "" & cn$common_name_broad == "")
+      if (!nogen) {
+        say("PASS", sprintf("common names: every named row in %s has a common_name_broad", basename(cn_file)))
+      } else {
+        say("WARN", sprintf("common names: %d of %d named rows in %s have no common_name_broad (see review/%s_rows_needing_common_name_broad.csv)",
+                            nogen, sum(cn$common_name != ""), basename(cn_file), sub(" common names.csv$", "", basename(cn_file))))
+      }
+    }
+  }
 }
 
 # ---- controls.csv sanity ----------------------------------------------------
@@ -476,6 +526,7 @@ if ("trnL" %in% markers) check_marker(
   staples       = STAPLES$trnL, n_fields = 10L,
   primers       = list(fwd = "GGGCAATCCTGAGCCAA", rev = "CCATTGAGTCTCTGCACCTATC"),
   cn_file       = file.path(repo_dir, "data", "outputs", "common-names", "trnL common names.csv"),
+  groups_file   = file.path(repo_dir, "data", "outputs", "indistinguishable-groups", paste0("species_groups", cur_sfx, ".csv")), groups_marker = "trnL g/h",
   legacy_fasta  = file.path(d2, "archive", "dateless", "trnLGH_taxonomy.fasta")
 )
 
@@ -516,6 +567,7 @@ if ("12S" %in% markers) check_marker(
   staples       = STAPLES$`12S`, n_fields = 10L,
   primers       = list(fwd = "TAGAACAGGCTCCTCTAG", rev = "TTAGATACCCCACTATGC"),
   cn_file       = file.path(repo_dir, "data", "outputs", "common-names", "12S common names.csv"),
+  groups_file   = file.path(repo_dir, "data", "outputs", "indistinguishable-groups", paste0("species_groups", cur_sfx, ".csv")), groups_marker = "12SV5",
   legacy_fasta  = file.path(d2, "archive", "dateless", "12Sv5_taxonomy.fasta")
 )
 

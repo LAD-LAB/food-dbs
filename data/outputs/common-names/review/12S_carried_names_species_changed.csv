@@ -1,4 +1,4 @@
-row,name,conventional_name,basis,taxon_now,taxon_when_named,species_added,species_removed
+row,name,common_name,basis,taxon_now,taxon_when_named,species_added,species_removed
 5,Osteomugil engeli,mullet,identical amplicon,Osteomugil engeli,Crenimugil seheli; Moolgarda perusii; Osteomugil engeli,,Crenimugil seheli; Moolgarda perusii
 10,Plectropomus leopardus,coral trout,identical amplicon,Plectropomus leopardus,Plectropomus areolatus; Plectropomus leopardus; Plectropomus maculatus,,Plectropomus areolatus; Plectropomus maculatus
 12,Hypomesus nipponensis,smelt,identical amplicon,Hypomesus nipponensis,Hypomesus nipponensis; Hypomesus olidus,,Hypomesus olidus

@@ -1,0 +1,413 @@
+﻿flag,row,taxon,family,gbif_name,first_suggestion,recommended,reason,cite_level,cite_source,cite_name,cite_url,cite_note,your_decision
+fix,1780,Corydoras geoffroy,Callichthyidae,cory,hassar,catfish,borrowed a narrower name for a different catfish,genus or family name,ITIS (family Callichthyidae),callichthyid armored catfishes,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=164279,,catfish
+fix,1758,Corydoras solox,Callichthyidae,cory,hassar,catfish,borrowed a narrower name for a different catfish,genus or family name,ITIS (family Callichthyidae),callichthyid armored catfishes,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=164279,,catfish
+fix,1759,Corydoras spilurus,Callichthyidae,cory,hassar,catfish,borrowed a narrower name for a different catfish,genus or family name,ITIS (family Callichthyidae),callichthyid armored catfishes,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=164279,,catfish
+fix,1262,Megalechis thoracata,Callichthyidae,spotted hoplo,hassar,catfish,borrowed a narrower name for a different catfish,genus or family name,ITIS (family Callichthyidae),callichthyid armored catfishes,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=164279,,catfish
+fix,1851,Pimelodus ornatus,Pimelodidae,katvis,gilded fish,catfish,borrowed a narrower name for a different catfish,genus or family name,ITIS (family Pimelodidae),flat-hosed catfishes,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=164237,,catfish
+fix,1852,Pimelodus ornatus,Pimelodidae,katvis,gilded fish,catfish,borrowed a narrower name for a different catfish,genus or family name,ITIS (family Pimelodidae),flat-hosed catfishes,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=164237,,catfish
+fix,1164,Caesio lunaris,Lutjanidae,lunar fusilier,snapper,fusilier,fusiliers were named snapper from the family,species name,FishBase,Lunar fusilier,https://www.fishbase.se/summary/Caesio-lunaris.html,,fusilier
+fix,1144,Pterocaesio tile,Lutjanidae,dark-banded fusilier,snapper,fusilier,fusiliers were named snapper from the family,species name,FishBase,Dark-banded fusilier,https://www.fishbase.se/summary/Pterocaesio-tile.html,,fusilier
+fix,245,Hypoplectrus gemma,Serranidae,blue hamlet,grouper,hamlet,not a grouper,species name,FishBase,Blue hamlet,https://www.fishbase.se/summary/Hypoplectrus-gemma.html,,hamlet
+fix,246,Hypoplectrus unicolor,Serranidae,butter hamlet,grouper,hamlet,not a grouper,species name,FishBase,Butter hamlet,https://www.fishbase.se/summary/Hypoplectrus-unicolor.html,,hamlet
+fix,1740,Sundasalanx praecox,Clupeidae,dwarf noodlefish,sardine,noodlefish,not a sardine,species name,FishBase,Dwarf noodlefish,https://www.fishbase.se/summary/Sundasalanx-praecox.html,,noodlefish
+fix,417,Ephippion guttifer,Tetraodontidae,swamp,pufferfish,pufferfish,"GBIF name ""swamp"" is not a usable name; common_name needs fixing too",species name,FishBase,Prickly puffer,https://www.fishbase.se/summary/Ephippion-guttifer.html,,pufferfish
+fix,1072,Gonioplectrus hispanus,Serranidae,Spanish flag,grouper,sea bass,not a grouper,genus or family name,ITIS (family Serranidae),sea basses,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=167674,,sea bass
+fix,2198,Serranus annularis,Serranidae,orangeback bass,leathered perch,sea bass,borrowed one species' name for other Serranus basses,genus or family name,ITIS (family Serranidae),sea basses,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=167674,,sea bass
+fix,241,Serranus atrobranchus,Serranidae,blackear bass,leathered perch,sea bass,borrowed one species' name for other Serranus basses,genus or family name,ITIS (family Serranidae),sea basses,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=167674,,sea bass
+fix,2151,Serranus baldwini,Serranidae,lantern bass,leathered perch,sea bass,borrowed one species' name for other Serranus basses,genus or family name,ITIS (family Serranidae),sea basses,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=167674,,sea bass
+fix,2223,Serranus chionaraia,Serranidae,snow bass,leathered perch,sea bass,borrowed one species' name for other Serranus basses,genus or family name,ITIS (family Serranidae),sea basses,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=167674,,sea bass
+fix,2224,Serranus chionaraia,Serranidae,snow bass,leathered perch,sea bass,borrowed one species' name for other Serranus basses,genus or family name,ITIS (family Serranidae),sea basses,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=167674,,sea bass
+fix,242,Serranus notospilus,Serranidae,saddle bass,leathered perch,sea bass,borrowed one species' name for other Serranus basses,genus or family name,ITIS (family Serranidae),sea basses,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=167674,,sea bass
+fix,248,Serranus tabacarius,Serranidae,tobaccofish,leathered perch,sea bass,borrowed one species' name for other Serranus basses,genus or family name,ITIS (family Serranidae),sea basses,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=167674,,sea bass
+fix,2200,Serranus tigrinus,Serranidae,harlequin bass,leathered perch,sea bass,borrowed one species' name for other Serranus basses,genus or family name,ITIS (family Serranidae),sea basses,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=167674,,sea bass
+fix,250,Serranus tortugarum,Serranidae,chalk bass,leathered perch,sea bass,borrowed one species' name for other Serranus basses,genus or family name,ITIS (family Serranidae),sea basses,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=167674,,sea bass
+fix,871,Eumetopias jubatus,Otariidae,Steller sea lion,lion,sea lion,last word alone is wrong,species name,ITIS,Steller Sea Lion,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=180625,,sea lion
+fix,869,Phocarctos hookeri,Otariidae,New Zealand sea lion,lion,sea lion,last word alone is wrong,species name,ITIS,New Zealand Sealion,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=180617,,sea lion
+fix,555,Zalophus californianus,Otariidae,California sealion,sealion,sea lion,last word alone is wrong,species name,ITIS,California Sealion,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=180621,,sea lion
+fix,536,Tenualosa thibaudeaui,Clupeidae,Laotian shad,ilish,shad,ilish is one particular species,species name,FishBase,Laotian shad,https://www.fishbase.se/summary/Tenualosa-thibaudeaui.html,,shad
+fix,705,Tenualosa toli,Clupeidae,toli shad,ilish,shad,ilish is one particular species,species name,FishBase,Toli shad,https://www.fishbase.se/summary/Tenualosa-toli.html,,shad
+fix,1368,Channa asiatica,Channidae,small snakehead,channa,snakehead,genus name used as a common name,species name,FishBase,Small snakehead,https://www.fishbase.se/summary/Channa-asiatica.html,,snakehead
+fix,1379,Channa aurantimaculata,Channidae,golden cobra snakehead,channa,snakehead,genus name used as a common name,species name,FishBase,Goldspotted snakehead,https://www.fishbase.se/summary/Channa-aurantimaculata.html,,snakehead
+fix,1371,Channa bleheri,Channidae,rainbow snakehead,channa,snakehead,genus name used as a common name,species name,FishBase,Bluefinned snakehead,https://www.fishbase.se/summary/Channa-bleheri.html,,snakehead
+fix,1377,Channa burmanica,Channidae,Burmese snakehead,channa,snakehead,genus name used as a common name,species name,FishBase,Putao snakehead,https://www.fishbase.se/summary/Channa-burmanica.html,,snakehead
+fix,1378,Channa gachua,Channidae,dwarf snakehead,channa,snakehead,genus name used as a common name,species name,FishBase,Red seam snakehead,https://www.fishbase.se/summary/Channa-gachua.html,,snakehead
+fix,1349,Channa lucius,Channidae,forest snakehead,channa,snakehead,genus name used as a common name,species name,FishBase,Javanese snakehead,https://www.fishbase.se/summary/Channa-lucius.html,,snakehead
+fix,1370,Channa lucius,Channidae,forest snakehead,channa,snakehead,genus name used as a common name,species name,FishBase,Javanese snakehead,https://www.fishbase.se/summary/Channa-lucius.html,,snakehead
+fix,1366,Channa marulius,Channidae,murrel,channa,snakehead,genus name used as a common name,species name,FishBase,Great snakehead,https://www.fishbase.se/summary/Channa-marulius.html,,snakehead
+fix,1362,Parachanna insignis,Channidae,Congo snakehead,channa,snakehead,genus name used as a common name,species name,FishBase,Largespotted snakehead,https://www.fishbase.se/summary/Parachanna-insignis.html,,snakehead
+fix,1566,Pristipomoides amoenus,Lutjanidae,pale ornate jobfish,brigham's snapper,snapper,borrowed one species' name,genus or family name,ITIS (genus Pristipomoides),King Snappers,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=168912,,snapper
+fix,1183,Aporops bilinearis,Serranidae,blotched podge,grouper,soapfish,not a grouper,not found,,,,"no source calls it a soapfish (FishBase: Blotched podge); ""sea bass"" is supported by the family name (ITIS, Serranidae)",sea bass
+fix,1184,Aporops bilinearis,Serranidae,blotched podge,grouper,soapfish,not a grouper,not found,,,,"no source calls it a soapfish (FishBase: Blotched podge); ""sea bass"" is supported by the family name (ITIS, Serranidae)",sea bass
+fix,1185,Aporops bilinearis,Serranidae,blotched podge,grouper,soapfish,not a grouper,not found,,,,"no source calls it a soapfish (FishBase: Blotched podge); ""sea bass"" is supported by the family name (ITIS, Serranidae)",sea bass
+fix,1073,Aulacocephalus temminckii,Serranidae,goldribbon soapfish,grouper,soapfish,not a grouper,species name,FishBase,Goldribbon soapfish,https://www.fishbase.se/summary/Aulacocephalus-temminckii.html,,soapfish
+fix,439,Belonoperca chabanaudi,Serranidae,arrowhead soapfish,grouper,soapfish,not a grouper,species name,FishBase,Arrowhead soapfish,https://www.fishbase.se/summary/Belonoperca-chabanaudi.html,,soapfish
+fix,1063,Grammistops ocellatus,Serranidae,ocellate soapfish,grouper,soapfish,not a grouper,species name,FishBase,Ocellate soapfish,https://www.fishbase.se/summary/Grammistops-ocellatus.html,,soapfish
+fix,1222,Pogonoperca punctata,Serranidae,soapfish,grouper,soapfish,not a grouper,species name,FishBase,Bearded soapfish,https://www.fishbase.se/summary/Pogonoperca-punctata.html,,soapfish
+fix,1178,Rypticus bicolor,Serranidae,mottled soapfish,grouper,soapfish,not a grouper,species name,FishBase,Mottled soapfish,https://www.fishbase.se/summary/Rypticus-bicolor.html,,soapfish
+fix,1179,Rypticus carpenteri,Serranidae,slope soapfish,grouper,soapfish,not a grouper,species name,FishBase,Slope soapfish,https://www.fishbase.se/summary/Rypticus-carpenteri.html,,soapfish
+fix,1182,Rypticus nigripinnis,Serranidae,twice-spotted soapfish,grouper,soapfish,not a grouper,species name,FishBase,Blackfin soapfish,https://www.fishbase.se/summary/Rypticus-nigripinnis.html,,soapfish
+fix,1180,Rypticus randalli,Serranidae,plain soapfish,grouper,soapfish,not a grouper,species name,FishBase,Randall's soapfish,https://www.fishbase.se/summary/Rypticus-randalli.html,,soapfish
+fix,1181,Rypticus subbifrenatus,Serranidae,spotted soapfish,grouper,soapfish,not a grouper,species name,FishBase,Spotted soapfish,https://www.fishbase.se/summary/Rypticus-subbifrenatus.html,,soapfish
+fix,1887,Coregonus oxyrinchus,Salmonidae,houting,Atlantic salmon,whitefish,"houting is a Coregonus, not Atlantic salmon",genus or family name,ITIS (genus Coregonus),whitefishes,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=161932,,whitefish
+check,2045,Chaca chaca,Chacidae,Indian chaca,chaca,catfish,placeholder; no existing shorthand,species name,FishBase,Squarehead catfish,https://www.fishbase.se/summary/Chaca-chaca.html,,catfish
+check,1773,Helogenes marmoratus,Cetopsidae,leaf-catfish,leaf-catfish,catfish,placeholder; no existing shorthand,genus or family name,ITIS (family Cetopsidae),whalelike catfishes,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=164264,,catfish
+check,1962,Helogenes marmoratus,Cetopsidae,leaf-catfish,leaf-catfish,catfish,placeholder; no existing shorthand,genus or family name,ITIS (family Cetopsidae),whalelike catfishes,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=164264,,catfish
+check,1963,Helogenes marmoratus,Cetopsidae,leaf-catfish,leaf-catfish,catfish,placeholder; no existing shorthand,genus or family name,ITIS (family Cetopsidae),whalelike catfishes,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=164264,,catfish
+check,907,Hypostomus gymnorhynchus,Loricariidae,pleco,pleco,catfish,placeholder; no existing shorthand,genus or family name,ITIS (genus Hypostomus),suckermouth catfishes,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=164341,,catfish
+check,1296,Hypostomus gymnorhynchus,Loricariidae,pleco,pleco,catfish,placeholder; no existing shorthand,genus or family name,ITIS (genus Hypostomus),suckermouth catfishes,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=164341,,catfish
+check,1298,Hypostomus gymnorhynchus,Loricariidae,pleco,pleco,catfish,placeholder; no existing shorthand,genus or family name,ITIS (genus Hypostomus),suckermouth catfishes,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=164341,,catfish
+check,1299,Hypostomus gymnorhynchus,Loricariidae,pleco,pleco,catfish,placeholder; no existing shorthand,genus or family name,ITIS (genus Hypostomus),suckermouth catfishes,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=164341,,catfish
+check,1300,Hypostomus gymnorhynchus,Loricariidae,pleco,pleco,catfish,placeholder; no existing shorthand,genus or family name,ITIS (genus Hypostomus),suckermouth catfishes,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=164341,,catfish
+check,1814,Neosilurus hyrtlii,Plotosidae,Glencoe tandan,tandan,catfish,placeholder; no existing shorthand,species name,FishBase,Hyrtl's catfish,https://www.fishbase.se/summary/Neosilurus-hyrtlii.html,,catfish
+check,1815,Neosilurus hyrtlii,Plotosidae,Glencoe tandan,tandan,catfish,placeholder; no existing shorthand,species name,FishBase,Hyrtl's catfish,https://www.fishbase.se/summary/Neosilurus-hyrtlii.html,,catfish
+check,1816,Neosilurus hyrtlii,Plotosidae,Glencoe tandan,tandan,catfish,placeholder; no existing shorthand,species name,FishBase,Hyrtl's catfish,https://www.fishbase.se/summary/Neosilurus-hyrtlii.html,,catfish
+check,1855,Peckoltia otali,Loricariidae,peckoltia,peckoltia,catfish,placeholder; no existing shorthand,genus or family name,FishBase (family Loricariidae),Armored catfishes,https://www.fishbase.se/summary/FamilySummary.php?Family=Loricariidae,,catfish
+check,1750,Pimelodella megalops,Heptapteridae,big eye pimelodella,pimelodella,catfish,placeholder; no existing shorthand,genus or family name,FishBase (family Heptapteridae),Three-barbeled catfishes,https://www.fishbase.se/summary/FamilySummary.php?Family=Heptapteridae,,catfish
+check,1785,Platydoras costatus,Doradidae,striped dora,dora,catfish,placeholder; no existing shorthand,species name,FishBase,Raphael catfish,https://www.fishbase.se/summary/Platydoras-costatus.html,,catfish
+check,1839,Platystacus cotylephorus,Aspredinidae,banded banjo,banjo,catfish,placeholder; no existing shorthand,genus or family name,ITIS (family Aspredinidae),banjo catfishes,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=164211,,catfish
+check,1392,Citharichthys arctifrons,Cyclopsettidae,Gulf Stream flounder,sanddab,flounder,whiffs and a flounder named sanddab from one genus row,species name,FishBase,Gulf Stream flounder,https://www.fishbase.se/summary/Citharichthys-arctifrons.html,,flounder
+check,1975,Citharichthys cornutus,Cyclopsettidae,horned whiff,sanddab,flounder,whiffs and a flounder named sanddab from one genus row,genus or family name,ITIS (family Paralichthyidae),sand flounders,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=553179,,flounder
+check,553,Citharichthys dinoceros,Cyclopsettidae,spined whiff,sanddab,flounder,whiffs and a flounder named sanddab from one genus row,genus or family name,ITIS (family Paralichthyidae),sand flounders,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=553179,,flounder
+check,554,Citharichthys macrops,Cyclopsettidae,spotted whiff,sanddab,flounder,whiffs and a flounder named sanddab from one genus row,genus or family name,ITIS (family Paralichthyidae),sand flounders,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=553179,,flounder
+check,366,Citharichthys spilopterus,Cyclopsettidae,bay whiff,sanddab,flounder,whiffs and a flounder named sanddab from one genus row,genus or family name,ITIS (family Paralichthyidae),sand flounders,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=553179,,flounder
+check,724,Odaxothrissa losera,Clupeidae,losera fangtooth pellonuline,sardine,herring,pellonuline herrings named sardine from the family,genus or family name,ITIS (subfamily Pellonulinae),double-armoured herrings,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=551154,,herring
+check,726,Pellonula leonensis,Clupeidae,smalltoothed pellonula,sardine,herring,pellonuline herrings named sardine from the family,genus or family name,ITIS (subfamily Pellonulinae),double-armoured herrings,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=551154,,herring
+check,725,Pellonula vorax,Clupeidae,bigtoothed pellonula,sardine,herring,pellonuline herrings named sardine from the family,genus or family name,ITIS (subfamily Pellonulinae),double-armoured herrings,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=551154,,herring
+check,538,Potamothrissa obtusirostris,Clupeidae,bluntnosed sawtooth pellonuline,sardine,herring,pellonuline herrings named sardine from the family,genus or family name,ITIS (subfamily Pellonulinae),double-armoured herrings,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=551154,,herring
+check,1685,Diodon eydouxii,Diodontidae,pelagic porcupinefish,porcupinefish,porcupinefish,placeholder: last word of the GBIF name,species name,FishBase,Pelagic porcupinefish,https://www.fishbase.se/summary/Diodon-eydouxii.html,,porcupinefish
+check,1683,Diodon holocanthus,Diodontidae,balloonfish,balloonfish,porcupinefish,same genus group as porcupinefish,species name,FishBase,Longspined porcupinefish,https://www.fishbase.se/summary/Diodon-holocanthus.html,,porcupinefish
+check,1684,Diodon holocanthus,Diodontidae,balloonfish,balloonfish,porcupinefish,same genus group as porcupinefish,species name,FishBase,Longspined porcupinefish,https://www.fishbase.se/summary/Diodon-holocanthus.html,,porcupinefish
+check,1687,Diodon holocanthus,Diodontidae,balloonfish,balloonfish,porcupinefish,same genus group as porcupinefish,species name,FishBase,Longspined porcupinefish,https://www.fishbase.se/summary/Diodon-holocanthus.html,,porcupinefish
+check,1675,Diodon liturosus,Diodontidae,black-blotched porcupinefish,porcupinefish,porcupinefish,placeholder: last word of the GBIF name,species name,FishBase,Black-blotched porcupinefish,https://www.fishbase.se/summary/Diodon-liturosus.html,,porcupinefish
+check,66,Neophocaena asiaeorientalis asiaeorientalis,Phocoenidae,Yangtze finless porpoise,porpoise,porpoise,placeholder: last word of the GBIF name,species name,ITIS,Yangtze finless porpoise,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=1116969,,porpoise
+check,67,Neophocaena phocaenoides,Phocoenidae,finless porpoise,porpoise,porpoise,placeholder: last word of the GBIF name,species name,ITIS,Finless Porpoise,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=180478,,porpoise
+check,425,Arothron diadematus,Tetraodontidae,masked puffer,puffer,pufferfish,file uses pufferfish (22 rows) more than puffer (7),species name,FishBase,Masked puffer,https://www.fishbase.se/summary/Arothron-diadematus.html,,pufferfish
+check,410,Arothron hispidus,Tetraodontidae,stripebelly puffer,puffer,pufferfish,file uses pufferfish (22 rows) more than puffer (7),species name,FishBase,White-spotted puffer,https://www.fishbase.se/summary/Arothron-hispidus.html,,pufferfish
+check,411,Arothron hispidus,Tetraodontidae,stripebelly puffer,puffer,pufferfish,file uses pufferfish (22 rows) more than puffer (7),species name,FishBase,White-spotted puffer,https://www.fishbase.se/summary/Arothron-hispidus.html,,pufferfish
+check,412,Arothron hispidus,Tetraodontidae,stripebelly puffer,puffer,pufferfish,file uses pufferfish (22 rows) more than puffer (7),species name,FishBase,White-spotted puffer,https://www.fishbase.se/summary/Arothron-hispidus.html,,pufferfish
+check,413,Arothron hispidus,Tetraodontidae,stripebelly puffer,puffer,pufferfish,file uses pufferfish (22 rows) more than puffer (7),species name,FishBase,White-spotted puffer,https://www.fishbase.se/summary/Arothron-hispidus.html,,pufferfish
+check,414,Arothron hispidus,Tetraodontidae,stripebelly puffer,puffer,pufferfish,file uses pufferfish (22 rows) more than puffer (7),species name,FishBase,White-spotted puffer,https://www.fishbase.se/summary/Arothron-hispidus.html,,pufferfish
+check,404,Arothron immaculatus,Tetraodontidae,immaculate puffer,puffer,pufferfish,file uses pufferfish (22 rows) more than puffer (7),species name,FishBase,Immaculate puffer,https://www.fishbase.se/summary/Arothron-immaculatus.html,,pufferfish
+check,406,Arothron immaculatus,Tetraodontidae,immaculate puffer,puffer,pufferfish,file uses pufferfish (22 rows) more than puffer (7),species name,FishBase,Immaculate puffer,https://www.fishbase.se/summary/Arothron-immaculatus.html,,pufferfish
+check,402,Arothron manilensis,Tetraodontidae,striped puffer,puffer,pufferfish,file uses pufferfish (22 rows) more than puffer (7),species name,FishBase,Narrowlined puffer,https://www.fishbase.se/summary/Arothron-manilensis.html,,pufferfish
+check,405,Arothron manilensis,Tetraodontidae,striped puffer,puffer,pufferfish,file uses pufferfish (22 rows) more than puffer (7),species name,FishBase,Narrowlined puffer,https://www.fishbase.se/summary/Arothron-manilensis.html,,pufferfish
+check,403,Arothron mappa,Tetraodontidae,map puffer,puffer,pufferfish,file uses pufferfish (22 rows) more than puffer (7),species name,FishBase,Map puffer,https://www.fishbase.se/summary/Arothron-mappa.html,,pufferfish
+check,2104,Auriglobus modestus,Tetraodontidae,bronze puffer,puffer,pufferfish,file uses pufferfish (22 rows) more than puffer (7),genus or family name,ITIS (family Tetraodontidae),puffers,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=173283,,pufferfish
+check,2102,Canthigaster rivulata,Tetraodontidae,brown-lined puffer,puffer,pufferfish,file uses pufferfish (22 rows) more than puffer (7),species name,FishBase,Brown-lined puffer,https://www.fishbase.se/summary/Canthigaster-rivulata.html,,pufferfish
+check,2098,Canthigaster rostrata,Tetraodontidae,sharpnose puffer,puffer,pufferfish,file uses pufferfish (22 rows) more than puffer (7),species name,FishBase,Caribbean sharpnose-puffer,https://www.fishbase.se/summary/Canthigaster-rostrata.html,,pufferfish
+check,2090,Colomesus asellus,Tetraodontidae,Amazon puffer,puffer,pufferfish,file uses pufferfish (22 rows) more than puffer (7),species name,FishBase,Amazon puffer,https://www.fishbase.se/summary/Colomesus-asellus.html,,pufferfish
+check,399,Colomesus psittacus,Tetraodontidae,banded puffer,puffer,pufferfish,file uses pufferfish (22 rows) more than puffer (7),species name,FishBase,Banded puffer,https://www.fishbase.se/summary/Colomesus-psittacus.html,,pufferfish
+check,375,Tetraodon lineatus,Tetraodontidae,Nile puffer,puffer,pufferfish,file uses pufferfish (22 rows) more than puffer (7),species name,ITIS,Nile puffer,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=173357,,pufferfish
+check,562,Sylvilagus andinus,Leporidae,Andean cottontail,cottontail,rabbit,three labels for rabbits,genus or family name,ITIS (family Leporidae),Rabbits,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=180110,,rabbit
+check,1527,Sylvilagus andinus,Leporidae,Andean cottontail,cottontail,rabbit,three labels for rabbits,genus or family name,ITIS (family Leporidae),Rabbits,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=180110,,rabbit
+check,454,Sylvilagus aquaticus,Leporidae,swamp rabbit,rabbit,rabbit,three labels for rabbits,species name,ITIS,Swamp Rabbit,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=180121,,rabbit
+check,1520,Sylvilagus aquaticus,Leporidae,swamp rabbit,rabbit,rabbit,three labels for rabbits,species name,ITIS,Swamp Rabbit,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=180121,,rabbit
+check,456,Sylvilagus audubonii,Leporidae,desert cottontail,cottontail,rabbit,three labels for rabbits,genus or family name,ITIS (family Leporidae),Rabbits,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=180110,,rabbit
+check,459,Sylvilagus audubonii,Leporidae,desert cottontail,cottontail,rabbit,three labels for rabbits,genus or family name,ITIS (family Leporidae),Rabbits,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=180110,,rabbit
+check,1521,Sylvilagus audubonii,Leporidae,desert cottontail,cottontail,rabbit,three labels for rabbits,genus or family name,ITIS (family Leporidae),Rabbits,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=180110,,rabbit
+check,453,Sylvilagus brasiliensis,Leporidae,tapeti,tapeti,rabbit,three labels for rabbits,species name,ITIS,Forest Rabbit,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=625365,,rabbit
+check,457,Sylvilagus brasiliensis,Leporidae,tapeti,tapeti,rabbit,three labels for rabbits,species name,ITIS,Forest Rabbit,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=625365,,rabbit
+check,460,Sylvilagus brasiliensis,Leporidae,tapeti,tapeti,rabbit,three labels for rabbits,species name,ITIS,Forest Rabbit,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=625365,,rabbit
+check,1526,Sylvilagus brasiliensis,Leporidae,tapeti,tapeti,rabbit,three labels for rabbits,species name,ITIS,Forest Rabbit,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=625365,,rabbit
+check,1528,Sylvilagus brasiliensis,Leporidae,tapeti,tapeti,rabbit,three labels for rabbits,species name,ITIS,Forest Rabbit,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=625365,,rabbit
+check,455,Sylvilagus dicei,Leporidae,Dice's cottontail,cottontail,rabbit,three labels for rabbits,genus or family name,ITIS (family Leporidae),Rabbits,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=180110,,rabbit
+check,461,Sylvilagus floridanus,Leporidae,eastern cottontail,cottontail,rabbit,three labels for rabbits,genus or family name,ITIS (family Leporidae),Rabbits,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=180110,,rabbit
+check,1530,Sylvilagus floridanus,Leporidae,eastern cottontail,cottontail,rabbit,three labels for rabbits,genus or family name,ITIS (family Leporidae),Rabbits,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=180110,,rabbit
+check,1531,Sylvilagus floridanus,Leporidae,eastern cottontail,cottontail,rabbit,three labels for rabbits,genus or family name,ITIS (family Leporidae),Rabbits,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=180110,,rabbit
+check,445,Sylvilagus idahoensis,Leporidae,pygmy rabbit,rabbit,rabbit,three labels for rabbits,species name,ITIS,Pygmy Rabbit,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=180125,,rabbit
+check,1529,Sylvilagus obscurus,Leporidae,Appalachian cottontail,cottontail,rabbit,three labels for rabbits,species name,ITIS,Wood Rabbit,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=552514,,rabbit
+check,239,Bullisichthys caribbaeus,Serranidae,pugnose bass,bass,sea bass,"Serranidae; ""bass"" alone suggests freshwater bass",genus or family name,ITIS (family Serranidae),sea basses,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=167674,,sea bass
+check,1175,Jeboehlkia gladifer,Serranidae,bladefin bass,bass,sea bass,"Serranidae; ""bass"" alone suggests freshwater bass",genus or family name,ITIS (family Serranidae),sea basses,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=167674,,sea bass
+check,958,Liopropoma aberrans,Serranidae,eyestripe bass,bass,sea bass,"Serranidae; ""bass"" alone suggests freshwater bass",genus or family name,ITIS (family Serranidae),sea basses,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=167674,,sea bass
+check,957,Liopropoma japonicum,Serranidae,spotlined bass,bass,sea bass,"Serranidae; ""bass"" alone suggests freshwater bass",genus or family name,ITIS (family Serranidae),sea basses,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=167674,,sea bass
+check,255,Liopropoma mowbrayi,Serranidae,cave bass,bass,sea bass,"Serranidae; ""bass"" alone suggests freshwater bass",genus or family name,ITIS (family Serranidae),sea basses,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=167674,,sea bass
+check,960,Liopropoma mowbrayi,Serranidae,cave bass,bass,sea bass,"Serranidae; ""bass"" alone suggests freshwater bass",genus or family name,ITIS (family Serranidae),sea basses,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=167674,,sea bass
+check,959,Liopropoma rubre,Serranidae,peppermint bass,bass,sea bass,"Serranidae; ""bass"" alone suggests freshwater bass",genus or family name,ITIS (family Serranidae),sea basses,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=167674,,sea bass
+check,249,Schultzea beta,Serranidae,school bass,bass,sea bass,"Serranidae; ""bass"" alone suggests freshwater bass",genus or family name,ITIS (family Serranidae),sea basses,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=167674,,sea bass
+check,740,Nematalosa erebi,Clupeidae,tukari,sardine,shad,family majority gave sardine,species name,FishBase,Australian river gizzard shad,https://www.fishbase.se/summary/Nematalosa-erebi.html,,shad
+check,1741,Clupeichthys aesarnensis,Clupeidae,Thai river sprat,sardine,sprat,sprat is closer than sardine; not yet a name in the file,species name,FishBase,Thai river sprat,https://www.fishbase.se/summary/Clupeichthys-aesarnensis.html,,sprat
+check,1742,Clupeichthys goniognathus,Clupeidae,Sumatran river sprat,sardine,sprat,sprat is closer than sardine; not yet a name in the file,species name,FishBase,Sumatran river sprat,https://www.fishbase.se/summary/Clupeichthys-goniognathus.html,,sprat
+check,1743,Clupeichthys perakensis,Clupeidae,Perak river sprat,sardine,sprat,sprat is closer than sardine; not yet a name in the file,species name,FishBase,Perak river sprat,https://www.fishbase.se/summary/Clupeichthys-perakensis.html,,sprat
+check,2042,Clupeoides borneensis,Clupeidae,Borneo river sprat,sardine,sprat,sprat is closer than sardine; not yet a name in the file,species name,FishBase,Borneo river sprat,https://www.fishbase.se/summary/Clupeoides-borneensis.html,,sprat
+check,1738,Clupeonella cultriventris,Clupeidae,Azov sea sprat,sardine,sprat,sprat is closer than sardine; not yet a name in the file,species name,FishBase,Black and Caspian Sea sprat,https://www.fishbase.se/summary/Clupeonella-cultriventris.html,,sprat
+check,1739,Clupeonella cultriventris,Clupeidae,Azov sea sprat,sardine,sprat,sprat is closer than sardine; not yet a name in the file,species name,FishBase,Black and Caspian Sea sprat,https://www.fishbase.se/summary/Clupeonella-cultriventris.html,,sprat
+check,727,Microthrissa royauxi,Clupeidae,royal sprat,sardine,sprat,sprat is closer than sardine; not yet a name in the file,species name,FishBase,Royal sprat,https://www.fishbase.se/summary/Microthrissa-royauxi.html,,sprat
+check,744,Sprattus muelleri,Clupeidae,New Zealand sprat,sardine,sprat,sprat is closer than sardine; not yet a name in the file,genus or family name,FDA Seafood List,Sprat,https://www.hfpappexternal.fda.gov/scripts/fdcc/index.cfm?set=SeafoodList,,sprat
+check,750,Stolothrissa tanganicae,Clupeidae,Lake Tanganyika sprat,sardine,sprat,sprat is closer than sardine; not yet a name in the file,species name,FDA Seafood List,Sprat,https://www.hfpappexternal.fda.gov/scripts/fdcc/index.cfm?set=SeafoodList,,sprat
+check,59,Balaenoptera bonaerensis,Balaenopteridae,Antarctic minke whale,whale,whale,placeholder: last word of the GBIF name,species name,ITIS,Antarctic Minke Whale,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=612592,,whale
+check,69,Balaenoptera musculus,Balaenopteridae,blue whale,whale,whale,placeholder: last word of the GBIF name,species name,ITIS,Blue Whale,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=180528,,whale
+check,70,Balaenoptera musculus,Balaenopteridae,blue whale,whale,whale,placeholder: last word of the GBIF name,species name,ITIS,Blue Whale,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=180528,,whale
+check,71,Balaenoptera musculus,Balaenopteridae,blue whale,whale,whale,placeholder: last word of the GBIF name,species name,ITIS,Blue Whale,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=180528,,whale
+check,73,Balaenoptera musculus,Balaenopteridae,blue whale,whale,whale,placeholder: last word of the GBIF name,species name,ITIS,Blue Whale,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=180528,,whale
+check,566,Balaenoptera ricei,Balaenopteridae,Rice's whale,whale,whale,placeholder: last word of the GBIF name,species name,ITIS,Rice's whale,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=1217454,,whale
+check,472,Eubalaena australis,Balaenidae,southern right whale,whale,whale,placeholder: last word of the GBIF name,species name,ITIS,Southern Right Whale,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=552771,,whale
+check,567,Eubalaena australis,Balaenidae,southern right whale,whale,whale,placeholder: last word of the GBIF name,species name,ITIS,Southern Right Whale,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=552771,,whale
+check,568,Eubalaena glacialis,Balaenidae,North Atlantic right whale,whale,whale,placeholder: last word of the GBIF name,species name,ITIS,North Atlantic Right Whale,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=180537,,whale
+check,569,Eubalaena japonica,Balaenidae,North Pacific right whale,whale,whale,placeholder: last word of the GBIF name,species name,ITIS,North Pacific Right Whale,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=612591,,whale
+check,68,Kogia sima,Physeteridae,dwarf sperm whale,whale,whale,placeholder: last word of the GBIF name,species name,ITIS,Dwarf Sperm Whale,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=180492,,whale
+check,729,Hyperlophus vittatus,Clupeidae,whitebait,sardine,whitebait,family majority gave sardine,species name,ITIS,whitebait,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=161817,"only ITIS gives ""whitebait""; FDA market name is ""Sprat, Sandy"" and FishBase ""Sandy sprat"", so ""sprat"" is better supported",sprat
+ok,802,Anchoa choerostoma,Engraulidae,Bermuda anchovy,anchovy,anchovy,,,,,,,
+ok,825,Anchoa parva,Engraulidae,little anchovy,anchovy,anchovy,,,,,,,
+ok,827,Anchoa spinifer,Engraulidae,spicule anchovy,anchovy,anchovy,,,,,,,
+ok,865,Coilia dussumieri,Engraulidae,gold spotted grenadier anchovy,anchovy,anchovy,,,,,,,
+ok,792,Coilia macrognathos,Engraulidae,longjaw grenadier anchovy,anchovy,anchovy,,,,,,,
+ok,546,Coilia nasus,Engraulidae,Japanese grenadier anchovy,anchovy,anchovy,,,,,,,
+ok,431,Coilia rebentischii,Engraulidae,many-fingered grenadier anchovy,anchovy,anchovy,,,,,,,
+ok,784,Coilia reynaldi,Engraulidae,Reynald's grenadier anchovy,anchovy,anchovy,,,,,,,
+ok,432,Encrasicholina heteroloba,Engraulidae,shorthead anchovy,anchovy,anchovy,,,,,,,
+ok,815,Lycengraulis batesii,Engraulidae,Bates' sabretooth anchovy,anchovy,anchovy,,,,,,,
+ok,816,Lycengraulis grossidens,Engraulidae,Atlantic sabretooth anchovy,anchovy,anchovy,,,,,,,
+ok,767,Lycothrissa crocodilus,Engraulidae,sabretoothed thryssa,anchovy,anchovy,,,,,,,
+ok,545,Pterengraulis atherinoides,Engraulidae,wingfin anchovy,anchovy,anchovy,,,,,,,
+ok,794,Setipinna breviceps,Engraulidae,shorthead hairfin anchovy,anchovy,anchovy,,,,,,,
+ok,796,Setipinna melanochir,Engraulidae,dusky-hairfin anchovy,anchovy,anchovy,,,,,,,
+ok,793,Setipinna taty,Engraulidae,scaly hairfin anchovy,anchovy,anchovy,,,,,,,
+ok,864,Setipinna tenuifilis,Engraulidae,common hairfin anchovy,anchovy,anchovy,,,,,,,
+ok,798,Stolephorus indicus,Engraulidae,Indian anchovy,anchovy,anchovy,,,,,,,
+ok,829,Stolephorus insularis,Engraulidae,Hardenberg's anchovy,anchovy,anchovy,,,,,,,
+ok,766,Stolephorus waitei,Engraulidae,spotty-face anchovy,anchovy,anchovy,,,,,,,
+ok,801,Stolephorus waitei,Engraulidae,spotty-face anchovy,anchovy,anchovy,,,,,,,
+ok,810,Thryssa baelama,Engraulidae,baelama anchovy,anchovy,anchovy,,,,,,,
+ok,811,Thryssa baelama,Engraulidae,baelama anchovy,anchovy,anchovy,,,,,,,
+ok,812,Thryssa brevicauda,Engraulidae,short-tail thryssa,anchovy,anchovy,,,,,,,
+ok,791,Thryssa dussumieri,Engraulidae,Dussumier's thryssa,anchovy,anchovy,,,,,,,
+ok,717,Thryssa hamiltonii,Engraulidae,Hamilton's thryssa,anchovy,anchovy,,,,,,,
+ok,718,Thryssa hamiltonii,Engraulidae,Hamilton's thryssa,anchovy,anchovy,,,,,,,
+ok,809,Thryssa kammalensis,Engraulidae,kammal thryssa,anchovy,anchovy,,,,,,,
+ok,821,Thryssa malabarica,Engraulidae,Malabar thryssa,anchovy,anchovy,,,,,,,
+ok,828,Thryssa malabarica,Engraulidae,Malabar thryssa,anchovy,anchovy,,,,,,,
+ok,537,Thryssa polybranchialis,Engraulidae,humphead thryssa,anchovy,anchovy,,,,,,,
+ok,797,Thryssa scratchleyi,Engraulidae,freshwater anchovy,anchovy,anchovy,,,,,,,
+ok,720,Thryssa setirostris,Engraulidae,longjaw thryssa,anchovy,anchovy,,,,,,,
+ok,716,Thryssa vitrirostris,Engraulidae,orangemouth anchovy,anchovy,anchovy,,,,,,,
+ok,721,Thryssa vitrirostris,Engraulidae,orangemouth anchovy,anchovy,anchovy,,,,,,,
+ok,763,Thryssa vitrirostris,Engraulidae,orangemouth anchovy,anchovy,anchovy,,,,,,,
+ok,2232,Sphyraena putnamae,Sphyraenidae,sawtooth barracuda,barracuda,barracuda,,,,,,,
+ok,2233,Sphyraena putnamae,Sphyraenidae,sawtooth barracuda,barracuda,barracuda,,,,,,,
+ok,2234,Sphyraena putnamae,Sphyraenidae,sawtooth barracuda,barracuda,barracuda,,,,,,,
+ok,2236,Sphyraena putnamae,Sphyraenidae,sawtooth barracuda,barracuda,barracuda,,,,,,,
+ok,2237,Sphyraena putnamae,Sphyraenidae,sawtooth barracuda,barracuda,barracuda,,,,,,,
+ok,961,Liopropoma carmabi,Serranidae,candy basslet,basslet,basslet,,,,,,,
+ok,1119,Liopropoma latifasciatum,Serranidae,blackstripe basslet,basslet,basslet,,,,,,,
+ok,1120,Liopropoma latifasciatum,Serranidae,blackstripe basslet,basslet,basslet,,,,,,,
+ok,485,Liopropoma mitratum,Serranidae,ochre basslet,basslet,basslet,,,,,,,
+ok,484,Liopropoma pallidum,Serranidae,pallid basslet,basslet,basslet,,,,,,,
+ok,1863,Cathorops melanopus,Ariidae,dark sea catfish,catfish,catfish,,,,,,,
+ok,1267,Cetopsidium orientale,Cetopsidae,whale catfish,catfish,catfish,,,,,,,
+ok,1268,Cetopsidium orientale,Cetopsidae,whale catfish,catfish,catfish,,,,,,,
+ok,1894,Doras carinatus,Doradidae,sierra catfish,catfish,catfish,,,,,,,
+ok,1895,Doras carinatus,Doradidae,sierra catfish,catfish,catfish,,,,,,,
+ok,1925,Guyanancistrus brevispinis,Loricariidae,suckermouth catfish,catfish,catfish,,,,,,,
+ok,1897,Hemisorubim platyrhynchos,Pimelodidae,porthole shovelnose catfish,catfish,catfish,,,,,,,
+ok,1829,Lacantunia enigmatica,Lacantuniidae,Chiapas catfish,catfish,catfish,,,,,,,
+ok,426,Microglanis poecilus,Pseudopimelodidae,bumblebee catfish,catfish,catfish,,,,,,,
+ok,346,Microglanis secundus,Pseudopimelodidae,dwarf marbled catfish,catfish,catfish,,,,,,,
+ok,1922,Nemapteryx armiger,Ariidae,copper catfish,catfish,catfish,,,,,,,
+ok,1923,Neoarius graeffei,Ariidae,blue salmon catfish,catfish,catfish,,,,,,,
+ok,1846,Pimelodus blochii,Pimelodidae,Bloch's catfish,catfish,catfish,,,,,,,
+ok,1824,Plotosus lineatus,Plotosidae,striped eel catfish,catfish,catfish,,,,,,,
+ok,1892,Porochilus obbesi,Plotosidae,Obbes' catfish,catfish,catfish,,,,,,,
+ok,1930,Pseudancistrus barbatus,Loricariidae,bearded catfish,catfish,catfish,,,,,,,
+ok,1818,Pseudauchenipterus nodosus,Auchenipteridae,cocosoda catfish,catfish,catfish,,,,,,,
+ok,1800,Pseudopimelodus bufonius,Pseudopimelodidae,bumblebee catfish,catfish,catfish,,,,,,,
+ok,1292,Rineloricaria platyura,Loricariidae,whiptail catfish,catfish,catfish,,,,,,,
+ok,1293,Rineloricaria platyura,Loricariidae,whiptail catfish,catfish,catfish,,,,,,,
+ok,1294,Rineloricaria stewarti,Loricariidae,whiptail catfish,catfish,catfish,,,,,,,
+ok,1917,Sciades dowii,Ariidae,brown sea catfish,catfish,catfish,,,,,,,
+ok,1791,Tatia brunnea,Auchenipteridae,wood catfish,catfish,catfish,,,,,,,
+ok,382,Tatia punctata,Auchenipteridae,driftwood catfish,catfish,catfish,,,,,,,
+ok,1792,Trachelyopterus coriaceus,Auchenipteridae,wood catfish,catfish,catfish,,,,,,,
+ok,709,Cirrhigaleus asper,Squalidae,roughskin spurdog,dogfish,dogfish,,,,,,,
+ok,710,Cirrhigaleus barbifer,Squalidae,mandarin dogfish,dogfish,dogfish,,,,,,,
+ok,272,Inia geoffrensis,Iniidae,Amazon river dolphin,dolphin,dolphin,,,,,,,
+ok,270,Inia geoffrensis geoffrensis,Iniidae,Amazon river dolphin,dolphin,dolphin,,,,,,,
+ok,271,Inia geoffrensis geoffrensis,Iniidae,Amazon river dolphin,dolphin,dolphin,,,,,,,
+ok,323,Platanista minor,Platanistidae,Indus river dolphin,dolphin,dolphin,,,,,,,
+ok,269,Steno bredanensis,Delphinidae,rough-toothed dolphin,dolphin,dolphin,,,,,,,
+ok,520,Pterycombus petersii,Bramidae,prickly fanfish,fanfish,fanfish,,,,,,,
+ok,2044,Fodiator rostratus,Exocoetidae,sharpchin flyingfish,flyingfish,flyingfish,,,,,,,
+ok,2030,Prognichthys brevipinnis,Exocoetidae,shortfin flyingfish,flyingfish,flyingfish,,,,,,,
+ok,2031,Prognichthys tringa,Exocoetidae,Panamic flyingfish,flyingfish,flyingfish,,,,,,,
+ok,135,Cephalopholis aurantia,Serranidae,golden hind,grouper,grouper,,,,,,,
+ok,1667,Cromileptes altivelis,Serranidae,humpback grouper,grouper,grouper,,,,,,,
+ok,1626,Epinephelus melanostigma,Serranidae,one-blotch grouper,grouper,grouper,,,,,,,
+ok,1713,Epinephelus trimaculatus,Serranidae,threespot gouper,grouper,grouper,,,,,,,
+ok,1111,Gracila albomarginata,Serranidae,masked grouper,grouper,grouper,,,,,,,
+ok,949,Saloptia powelli,Serranidae,golden grouper,grouper,grouper,,,,,,,
+ok,765,Herklotsichthys quadrimaculatus,Clupeidae,bluestripe herring,herring,herring,,,,,,,
+ok,698,Spratelloides delicatulus,Clupeidae,delicate round herring,herring,herring,,,,,,,
+ok,1220,Bodianus albotaeniatus,Labridae,Hawaiian hogfish,hogfish,hogfish,,,,,,,
+ok,492,Bodianus anthioides,Labridae,lyretail hogfish,hogfish,hogfish,,,,,,,
+ok,1101,Bodianus axillaris,Labridae,axilspot hogfish,hogfish,hogfish,,,,,,,
+ok,1221,Bodianus bilunulatus,Labridae,tarry hogfish,hogfish,hogfish,,,,,,,
+ok,1209,Bodianus mesothorax,Labridae,coral hogfish,hogfish,hogfish,,,,,,,
+ok,1133,Bodianus oxycephalus,Labridae,Japanese pigfish,hogfish,hogfish,,,,,,,
+ok,1210,Bodianus tanyokidus,Labridae,ear-ring hogfish,hogfish,hogfish,,,,,,,
+ok,490,Polylepion russelli,Labridae,yellowstriped hogfish,hogfish,hogfish,,,,,,,
+ok,1557,Tylosurus crocodilus crocodilus,Belonidae,hound needlefish,houndfish,houndfish,,,,,,,
+ok,2028,Geotria australis,Geotriidae,pouched lamprey,lamprey,lamprey,,,,,,,
+ok,2275,Ichthyomyzon gagei,Petromyzontidae,southern brook lamprey,lamprey,lamprey,,,,,,,
+ok,2276,Ichthyomyzon unicuspis,Petromyzontidae,silver lamprey,lamprey,lamprey,,,,,,,
+ok,2279,Lampetra aepyptera,Petromyzontidae,least brook lamprey,lamprey,lamprey,,,,,,,
+ok,25,Mordacia lapicida,Petromyzontidae,Chilean lamprey,lamprey,lamprey,,,,,,,
+ok,1382,Agonostomus catalai,Mugilidae,Comoro mullet,mullet,mullet,,,,,,,
+ok,1305,Cestraeus goldiei,Mugilidae,goldie river mullet,mullet,mullet,,,,,,,
+ok,1308,Cestraeus oxyrhyncus,Mugilidae,sharp-nosed river mullet,mullet,mullet,,,,,,,
+ok,1309,Chaenomugil proboscideus,Mugilidae,snouted mullet,mullet,mullet,,,,,,,
+ok,548,Chelon auratus,Mugilidae,golden grey mullet,mullet,mullet,,,,,,,
+ok,1327,Chelon bandialensis,Mugilidae,diassanga mullet,mullet,mullet,,,,,,,
+ok,1311,Chelon dumerili,Mugilidae,mullet,mullet,mullet,,,,,,,
+ok,1323,Chelon dumerili,Mugilidae,mullet,mullet,mullet,,,,,,,
+ok,1335,Chelon labrosus,Mugilidae,thicklip grey mullet,mullet,mullet,,,,,,,
+ok,2150,Chelon labrosus,Mugilidae,thicklip grey mullet,mullet,mullet,,,,,,,
+ok,1324,Chelon ramada,Mugilidae,thinlip grey mullet,mullet,mullet,,,,,,,
+ok,1328,Chelon saliens,Mugilidae,leaping mullet,mullet,mullet,,,,,,,
+ok,1320,Ellochelon vaigiensis,Mugilidae,squaretail mullet,mullet,mullet,,,,,,,
+ok,1307,Joturus pichardi,Mugilidae,bobo mullet,mullet,mullet,,,,,,,
+ok,1374,Minimugil cascasia,Mugilidae,yellowtail mullet,mullet,mullet,,,,,,,
+ok,1373,Neochelon falcipinnis,Mugilidae,sicklefin mullet,mullet,mullet,,,,,,,
+ok,1969,Oedalechilus labeo,Mugilidae,boxlip mullet,mullet,mullet,,,,,,,
+ok,488,Osteomugil robustus,Mugilidae,robust mullet,mullet,mullet,,,,,,,
+ok,1334,Planiliza abu,Mugilidae,abu mullet,mullet,mullet,,,,,,,
+ok,1331,Planiliza alata,Mugilidae,diamond mullet,mullet,mullet,,,,,,,
+ok,1330,Planiliza macrolepis,Mugilidae,largescale mullet,mullet,mullet,,,,,,,
+ok,1345,Planiliza ordensis,Mugilidae,diamond mullet,mullet,mullet,,,,,,,
+ok,1333,Planiliza subviridis,Mugilidae,greenback mullet,mullet,mullet,,,,,,,
+ok,2153,Cryptotomus roseus,Labridae,bluelip parrotfish,parrotfish,parrotfish,,,,,,,
+ok,2215,Leptoscarus vaigiensis,Labridae,marbled parrotfish,parrotfish,parrotfish,,,,,,,
+ok,2242,Nicholsina usta,Labridae,emerald parrotfish,parrotfish,parrotfish,,,,,,,
+ok,2164,Scarus vetula,Labridae,queen parrotfish,parrotfish,parrotfish,,,,,,,
+ok,903,Psammoperca waigiensis,Centropomidae,sand perch,perch,perch,,,,,,,
+ok,527,Eumegistus illustris,Bramidae,brilliant pomfret,pomfret,pomfret,,,,,,,
+ok,528,Taractichthys steindachneri,Bramidae,sickle pomfret,pomfret,pomfret,,,,,,,
+ok,529,Taractichthys steindachneri,Bramidae,sickle pomfret,pomfret,pomfret,,,,,,,
+ok,1409,Trachinotus teraia,Carangidae,Terai pompano,pompano,pompano,,,,,,,
+ok,415,Arothron firmamentum,Tetraodontidae,starry toado,pufferfish,pufferfish,,,,,,,
+ok,409,Arothron reticularis,Tetraodontidae,reticulated pufferfish,pufferfish,pufferfish,,,,,,,
+ok,2092,Arothron stellatus,Tetraodontidae,starry toadfish,pufferfish,pufferfish,,,,,,,
+ok,2097,Canthigaster amboinensis,Tetraodontidae,spotted toby,pufferfish,pufferfish,,,,,,,
+ok,2101,Canthigaster bennetti,Tetraodontidae,Bennett's toby,pufferfish,pufferfish,,,,,,,
+ok,2106,Canthigaster coronata,Tetraodontidae,crown toby,pufferfish,pufferfish,,,,,,,
+ok,2096,Canthigaster jactator,Tetraodontidae,whitespotted toby,pufferfish,pufferfish,,,,,,,
+ok,2103,Canthigaster jamestyleri,Tetraodontidae,goldface toby,pufferfish,pufferfish,,,,,,,
+ok,2091,Canthigaster janthinoptera,Tetraodontidae,honeycomb toby,pufferfish,pufferfish,,,,,,,
+ok,2099,Canthigaster valentini,Tetraodontidae,model toby,pufferfish,pufferfish,,,,,,,
+ok,2014,Carinotetraodon travancoricus,Tetraodontidae,Malabar pufferfish,pufferfish,pufferfish,,,,,,,
+ok,2015,Carinotetraodon travancoricus,Tetraodontidae,Malabar pufferfish,pufferfish,pufferfish,,,,,,,
+ok,374,Chelonodontops pleurospilus,Tetraodontidae,blaasop beauty,pufferfish,pufferfish,,,,,,,
+ok,390,Dichotomyctere fluviatilis,Tetraodontidae,green pufferfish,pufferfish,pufferfish,,,,,,,
+ok,423,Omegophora armilla,Tetraodontidae,ringed toadfish,pufferfish,pufferfish,,,,,,,
+ok,2107,Pelagocephalus marki,Tetraodontidae,rippled blaasop,pufferfish,pufferfish,,,,,,,
+ok,2152,Tetraodon mbu,Tetraodontidae,freshwater puffer fish,pufferfish,pufferfish,,,,,,,
+ok,373,Tetraodon pustulatus,Tetraodontidae,puffer fish,pufferfish,pufferfish,,,,,,,
+ok,759,Amblygaster sirm,Clupeidae,spotted sardinella,sardine,sardine,,,,,,,
+ok,734,Sardinella maderensis,Clupeidae,Madeiran sardinella,sardine,sardine,,,,,,,
+ok,703,Sardinella marquesensis,Clupeidae,Marquesan sardinella,sardine,sardine,,,,,,,
+ok,764,Sardinella marquesensis,Clupeidae,Marquesan sardinella,sardine,sardine,,,,,,,
+ok,844,Sardinella melanura,Clupeidae,blacktip sardinella,sardine,sardine,,,,,,,
+ok,868,Arctocephalus forsteri,Otariidae,Australasian fur seal,seal,seal,,,,,,,
+ok,866,Arctocephalus pusillus,Otariidae,brown fur seal,seal,seal,,,,,,,
+ok,870,Arctocephalus townsendi,Otariidae,Guadalupe fur seal,seal,seal,,,,,,,
+ok,2124,Callorhinus ursinus,Otariidae,northern fur seal,seal,seal,,,,,,,
+ok,337,Hydrurga leptonyx,Phocidae,leopard seal,seal,seal,,,,,,,
+ok,338,Hydrurga leptonyx,Phocidae,leopard seal,seal,seal,,,,,,,
+ok,342,Leptonychotes weddellii,Phocidae,Weddell seal,seal,seal,,,,,,,
+ok,339,Lobodon carcinophaga,Phocidae,crabeater seal,seal,seal,,,,,,,
+ok,345,Mirounga leonina,Phocidae,southern elephant seal,seal,seal,,,,,,,
+ok,335,Monachus monachus,Phocidae,Mediterranean monk seal,seal,seal,,,,,,,
+ok,867,Neomonachus schauinslandi,Phocidae,Hawaiian monk seal,seal,seal,,,,,,,
+ok,556,Neomonachus tropicalis,Phocidae,Caribbean monk seal,seal,seal,,,,,,,
+ok,343,Ommatophoca rossii,Phocidae,Ross seal,seal,seal,,,,,,,
+ok,736,Anodontostoma chacunda,Clupeidae,chacunda gizzard shad,shad,shad,,,,,,,
+ok,704,Hilsa kelee,Clupeidae,kelee shad,shad,shad,,,,,,,
+ok,738,Nematalosa come,Clupeidae,western Pacific gizzard shad,shad,shad,,,,,,,
+ok,739,Nematalosa come,Clupeidae,western Pacific gizzard shad,shad,shad,,,,,,,
+ok,741,Nematalosa japonica,Clupeidae,Japanese gizzard shad,shad,shad,,,,,,,
+ok,702,Nematalosa nasus,Clupeidae,gizzard shad,shad,shad,,,,,,,
+ok,851,Breviraja spinosa,Rajidae,spinose skate,skate,skate,,,,,,,
+ok,860,Leucoraja wallacei,Rajidae,yellowspotted skate,skate,skate,,,,,,,
+ok,857,Okamejei cairae,Rajidae,Borneo sand skate,skate,skate,,,,,,,
+ok,861,Okamejei hollandi,Rajidae,Holland skate,skate,skate,,,,,,,
+ok,971,Lipocheilus carnolabrum,Lutjanidae,Tang's snapper,snapper,snapper,,,,,,,
+ok,1491,Centropomus medius,Centropomidae,blackfin snook,snook,snook,,,,,,,
+ok,473,Aesopia cornuta,Soleidae,unicorn sole,sole,sole,,,,,,,
+ok,1514,Aseraggodes kaianus,Soleidae,kai sole,sole,sole,,,,,,,
+ok,1498,Bathysolea profundicola,Soleidae,deepwater sole,sole,sole,,,,,,,
+ok,125,Dagetichthys commersonnii,Soleidae,Commerson's sole,sole,sole,,,,,,,
+ok,2246,Heteromycteris japonicus,Soleidae,bamboo sole,sole,sole,,,,,,,
+ok,2248,Heteromycteris japonicus,Soleidae,bamboo sole,sole,sole,,,,,,,
+ok,1515,Liachirus melanospilos,Soleidae,carpet sole,sole,sole,,,,,,,
+ok,464,Pseudaesopia japonica,Soleidae,wavyband sole,sole,sole,,,,,,,
+ok,593,Caulolatilus cyanops,Malacanthidae,blackline tilefish,tilefish,tilefish,,,,,,,
+ok,2227,Hoplolatilus cuniculus,Malacanthidae,dusky tilefish,tilefish,tilefish,,,,,,,
+ok,360,Hoplolatilus marcosi,Malacanthidae,red-lined tilefish,tilefish,tilefish,,,,,,,
+ok,359,Hoplolatilus purpureus,Malacanthidae,purple sand tilefish,tilefish,tilefish,,,,,,,
+ok,1611,Hoplolatilus starcki,Malacanthidae,Stark's tilefish,tilefish,tilefish,,,,,,,
+ok,2138,Malacanthus brevirostris,Malacanthidae,quakerfish,tilefish,tilefish,,,,,,,
+ok,2087,Malacanthus latovittatus,Malacanthidae,blue blanquillo,tilefish,tilefish,,,,,,,
+ok,1042,Anampses caeruleopunctatus,Labridae,bluespotted wrasse,wrasse,wrasse,,,,,,,
+ok,1043,Anampses caeruleopunctatus,Labridae,bluespotted wrasse,wrasse,wrasse,,,,,,,
+ok,1153,Anampses geographicus,Labridae,geographic wrasse,wrasse,wrasse,,,,,,,
+ok,1137,Anampses melanurus,Labridae,white-spotted wrasse,wrasse,wrasse,,,,,,,
+ok,1138,Anampses melanurus,Labridae,white-spotted wrasse,wrasse,wrasse,,,,,,,
+ok,1639,Cheilio inermis,Labridae,cigar wrasse,wrasse,wrasse,,,,,,,
+ok,1745,Choerodon rubescens,Labridae,baldchin groper,wrasse,wrasse,,,,,,,
+ok,661,Cirrhilabrus exquisitus,Labridae,exquisite wrasse,wrasse,wrasse,,,,,,,
+ok,660,Cirrhilabrus lanceolatus,Labridae,long-tailed wrasse,wrasse,wrasse,,,,,,,
+ok,662,Cirrhilabrus scottorum,Labridae,Scott's wrasse,wrasse,wrasse,,,,,,,
+ok,1241,Ctenolabrus rupestris,Labridae,goldsinny,wrasse,wrasse,,,,,,,
+ok,1188,Cymolutes torquatus,Labridae,finescale razorfish,wrasse,wrasse,,,,,,,
+ok,117,Decodon melasma,Labridae,blackspot wrasse,wrasse,wrasse,,,,,,,
+ok,1105,Doratonotus megalepis,Labridae,dwarf wrasse,wrasse,wrasse,,,,,,,
+ok,963,Gomphosus varius,Labridae,bird wrasse,wrasse,wrasse,,,,,,,
+ok,1044,Halichoeres bathyphilus,Labridae,greenband wrasse,wrasse,wrasse,,,,,,,
+ok,1250,Halichoeres claudia,Labridae,Claudia's wrasse,wrasse,wrasse,,,,,,,
+ok,1108,Halichoeres pictus,Labridae,rainbow wrasse,wrasse,wrasse,,,,,,,
+ok,1702,Hologymnosus annulatus,Labridae,ring wrasse,wrasse,wrasse,,,,,,,
+ok,1197,Iniistius celebicus,Labridae,Celebes razorfish,wrasse,wrasse,,,,,,,
+ok,440,Iniistius evides,Labridae,blackspot razorfish,wrasse,wrasse,,,,,,,
+ok,1737,Iniistius melanopus,Labridae,fin-spot razor wrasse,wrasse,wrasse,,,,,,,
+ok,1192,Iniistius pavo,Labridae,peacock razorfish,wrasse,wrasse,,,,,,,
+ok,1194,Iniistius pentadactylus,Labridae,fivefinger wrasse,wrasse,wrasse,,,,,,,
+ok,1193,Iniistius trivittatus,Labridae,three banded razorfish,wrasse,wrasse,,,,,,,
+ok,1195,Iniistius verrens,Labridae,blue razor wrasse,wrasse,wrasse,,,,,,,
+ok,1196,Iniistius verrens,Labridae,blue razor wrasse,wrasse,wrasse,,,,,,,
+ok,491,Labrichthys unilineatus,Labridae,tubelip wrasse,wrasse,wrasse,,,,,,,
+ok,937,Labroides bicolor,Labridae,bicolor cleaner wrasse,wrasse,wrasse,,,,,,,
+ok,1140,Labroides dimidiatus,Labridae,bluestreak cleaner wrasse,wrasse,wrasse,,,,,,,
+ok,939,Labropsis xanthonota,Labridae,yellowback tubelip,wrasse,wrasse,,,,,,,
+ok,1151,Macropharyngodon meleagris,Labridae,leopard wrasse,wrasse,wrasse,,,,,,,
+ok,1152,Macropharyngodon negrosensis,Labridae,black wrasse,wrasse,wrasse,,,,,,,
+ok,1212,Novaculichthys taeniourus,Labridae,rockmover wrasse,wrasse,wrasse,,,,,,,
+ok,1213,Novaculoides macrolepidotus,Labridae,seagrass wrasse,wrasse,wrasse,,,,,,,
+ok,195,Paracheilinus carpenteri,Labridae,pink flasher wrasse,wrasse,wrasse,,,,,,,
+ok,252,Pseudocheilinus evanidus,Labridae,striated wrasse,wrasse,wrasse,,,,,,,
+ok,1722,Pseudocheilinus hexataenia,Labridae,pyjama,wrasse,wrasse,,,,,,,
+ok,1723,Pseudocheilinus ocellatus,Labridae,magenta wrasse,wrasse,wrasse,,,,,,,
+ok,1721,Pseudocheilinus octotaenia,Labridae,eight-lined wrasse,wrasse,wrasse,,,,,,,
+ok,1720,Pseudocheilinus tetrataenia,Labridae,fourline wrasse,wrasse,wrasse,,,,,,,
+ok,1260,Pseudocoris yamashiroi,Labridae,redspot wrasse,wrasse,wrasse,,,,,,,
+ok,1075,Pseudodax moluccanus,Labridae,chiseltooth wrasse,wrasse,wrasse,,,,,,,
+ok,1208,Pseudojuloides atavai,Labridae,Polynesian wrasse,wrasse,wrasse,,,,,,,
+ok,1020,Pseudojuloides cerasinus,Labridae,smalltail wrasse,wrasse,wrasse,,,,,,,
+ok,1039,Pteragogus aurigarius,Labridae,cocktail wrasse,wrasse,wrasse,,,,,,,
+ok,1040,Pteragogus aurigarius,Labridae,cocktail wrasse,wrasse,wrasse,,,,,,,
+ok,476,Pteragogus cryptus,Labridae,sneaky wrasse,wrasse,wrasse,,,,,,,
+ok,1041,Pteragogus enneacanthus,Labridae,cockerel wrasse,wrasse,wrasse,,,,,,,
+ok,1071,Suezichthys notatus,Labridae,threespot wrasse,wrasse,wrasse,,,,,,,
+ok,2178,Wetmorella albofasciata,Labridae,whitebanded sharpnose wrasse,wrasse,wrasse,,,,,,,
+ok,1191,Xyrichtys martinicensis,Labridae,rosy razorfish,wrasse,wrasse,,,,,,,
+ok,1143,Xyrichtys novacula,Labridae,pearly razorfish,wrasse,wrasse,,,,,,,
+ok,361,Xyrichtys splendens,Labridae,green razorfish,wrasse,wrasse,,,,,,,
+done,300,Mus musculus,Muridae,house mouse,rat,house mouse,"already ""house mouse""; the ""rat"" suggestion was never applied",,,,,,
+done,349,Mus musculus,Muridae,house mouse,rat,house mouse,"already ""house mouse""; the ""rat"" suggestion was never applied",,,,,,
+done,350,Mus musculus,Muridae,house mouse,rat,house mouse,"already ""house mouse""; the ""rat"" suggestion was never applied",,,,,,
+done,2141,Mus musculus,Muridae,house mouse,rat,house mouse,"already ""house mouse""; the ""rat"" suggestion was never applied",,,,,,
+done,355,Mus musculus castaneus,Muridae,(was blank),,house mouse,"was unnamed; set to ""house mouse"" 2026-12-02 (not one of the 405 GBIF rows)",,,,,,
+done,348,Mus musculus domesticus,Muridae,(was blank),,house mouse,"was unnamed; set to ""house mouse"" 2026-12-02 (not one of the 405 GBIF rows)",,,,,,
+done,356,Mus musculus domesticus,Muridae,(was blank),,house mouse,"was unnamed; set to ""house mouse"" 2026-12-02 (not one of the 405 GBIF rows)",,,,,,
+done,351,Mus musculus; Mus musculus castaneus; Mus musculus domesticus; Mus musculus helgolandicus; Mus musculus molossinus; Mus musculus musculus,Muridae,(was blank),,house mouse,"was unnamed; set to ""house mouse"" 2026-12-02 (not one of the 405 GBIF rows)",,,,,,
+done,354,Mus musculus; Mus musculus castaneus; Mus musculus musculus,Muridae,(was blank),,house mouse,"was unnamed; set to ""house mouse"" 2026-12-02 (not one of the 405 GBIF rows)",,,,,,
+done,352,Mus musculus; Mus musculus gentilulus,Muridae,(was blank),,house mouse,"was unnamed; set to ""house mouse"" 2026-12-02 (not one of the 405 GBIF rows)",,,,,,
+done,347,Mus musculus; Mus musculus musculus,Muridae,(was blank),,house mouse,"was unnamed; set to ""house mouse"" 2026-12-02 (not one of the 405 GBIF rows)",,,,,,
+done,2294,Rhacodactylus leachianus,Diplodactylidae,New Caledonia giant gecko,gecko,New Caledonia giant gecko (control),"lab control: ""(control)"" label applied (BINF-329)",,,,,,

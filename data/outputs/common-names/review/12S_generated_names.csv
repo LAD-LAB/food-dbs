@@ -1,4 +1,4 @@
-row,name,taxon,conventional_name,basis
+row,name,taxon,common_name,basis
 260,Holocentrus,Holocentrus adscensionis; Holocentrus rufus,squirrelfish,all named species share one common name
 599,Zenopsis,Zenopsis conchifer; Zenopsis nebulosus,dory,shared last word of the common names (100% of named species)
 749,Clupeidae,Alosa aestivalis; Alosa alabamae; Alosa alosa; Alosa chrysochloris; Alosa mediocris; Alosa pseudoharengus; Alosa sapidissima; Brevoortia gunteri; Brevoortia patronus; Brevoortia smithi,"shad, menhaden, herring, alewife, and american shad",composed from the members' common names (5 names)

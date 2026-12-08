@@ -322,14 +322,23 @@ if (length(missed) > 0) {
 
 # Update the common names
 
-The common-name files (`data/outputs/common-names/`) have one row per distinct reference amplicon, so the species just added have no row yet and `assign_common_names()` cannot name them. This rebuilds the file for the extended marker with `code/Common names.R`, carrying the hand-curated `conventional_name` column forward from the current file, and writes the lists to review to `data/outputs/common-names/review/`. It runs before the QC gate, whose check 12 fails if the file does not cover the reference. Set `UPDATE_COMMON_NAMES <- FALSE` to skip it.
+The common-name files (`data/outputs/common-names/`) have one row per distinct reference amplicon, so the species just added have no row yet and `assign_common_names()` cannot name them. This first reruns `code/Indistinguishable groups.R` on the extended files, then rebuilds the file for the extended marker with `code/Common names.R`, which reads the groups table to flag names that cover fewer species than their group, carrying the hand-curated `common_name` column forward from the current file, and writes the lists to review to `data/outputs/common-names/review/`. It runs before the QC gate, whose check 12 fails if the file does not cover the reference. Set `UPDATE_COMMON_NAMES <- FALSE` to skip it. For 12S, `code/Fine common names.R` then gives single-species rows their own GBIF name where the curated one covers several species (`LOOKUP_FINE_NAMES`); check `review/12S_fine_names_gbif.csv`.
 
 The files change in place, so if the extension is abandoned afterwards, restore them with `git checkout -- data/outputs/common-names`.
 
 ```{r common-names}
 UPDATE_COMMON_NAMES <- TRUE
+LOOKUP_FINE_NAMES   <- TRUE   # 12S only: own GBIF name for species whose curated one covers several
 
 if (UPDATE_COMMON_NAMES) {
+  # Groups first: Common names.R reads the groups table to flag names that claim more than the amplicon can tell apart.
+  # Markers with no files for OUT_SUFFIX are skipped.
+  ig <- system2("Rscript",
+                c(shQuote(here("code", "Indistinguishable groups.R")), shQuote(here()), OUT_SUFFIX),
+                stdout = TRUE, stderr = TRUE)
+  cat(tail(ig, 8), sep = "\n")
+  if (!is.null(attr(ig, "status")) && attr(ig, "status") != 0)
+    warning("Indistinguishable groups.R failed - the groups tables are stale and the name-vs-group flags will be too. Run it by hand before shipping.")
   cn <- system2("Rscript",
                 c(shQuote(here("code", "Common names.R")), shQuote(here()), OUT_SUFFIX,
                   paste0("--marker=", if (MARKER == "12SV5") "12S" else "trnL")),
@@ -337,6 +346,14 @@ if (UPDATE_COMMON_NAMES) {
   cat(tail(cn, 25), sep = "\n")
   if (!is.null(attr(cn, "status")) && attr(cn, "status") != 0)
     warning("Common names.R failed - the common-name files were not updated. Run it by hand before shipping.")
+  if (LOOKUP_FINE_NAMES && MARKER == "12SV5") {
+    fn <- system2("Rscript",
+                  c(shQuote(here("code", "Fine common names.R")), shQuote(here())),
+                  stdout = TRUE, stderr = TRUE)
+    cat(tail(fn, 12), sep = "\n")
+    if (!is.null(attr(fn, "status")) && attr(fn, "status") != 0)
+      warning("Fine common names.R failed - new rows keep their broad names. Run it by hand before shipping.")
+  }
 }
 ```
 

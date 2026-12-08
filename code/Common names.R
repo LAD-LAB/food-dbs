@@ -11,14 +11,24 @@
 ## What it writes to data/outputs/common-names/:
 ##   "trnL common names.csv", "12S common names.csv"
 ##       One row per DISTINCT reference amplicon, in the layout assign_common_names() reads:
-##       asv, name, taxon, common_name, conventional_name, family (+ taxa_number, Notes, genus,
-##       genus_conventional_name for trnL). asv/name/taxon/common_name/taxa_number are rebuilt
+##       asv, name, taxon, all_common_names, common_name, common_name_broad, family (+ taxa_number, Notes, genus,
+##       genus_common_name for trnL). asv/name/taxon/all_common_names/taxa_number are rebuilt
 ##       from the reference; the hand-curated columns are CARRIED from the previous file, never
 ##       regenerated (see "Carrying curation" below).
-##   review/<marker>_rows_needing_names.csv   rows with no conventional_name, with a draft
+##       all_common_names = the common name of every species in the row, from the food list (reference only);
+##       common_name = the fine-grained name (one species, or the species an amplicon cannot tell apart);
+##       common_name_broad = the broad name for plotting (several fine names may share one).
+##       Columns were renamed in 2026-12: conventional_name -> common_name, common_name -> all_common_names,
+##       general_name -> common_name_broad, genus_conventional_name -> genus_common_name. A previous file in the
+##       old layout is read through that mapping (a file with no general_name is read as if the broad name
+##       were the old conventional_name).
+##   review/<marker>_rows_needing_common_name_broad.csv   rows that have a common_name and no common_name_broad
+##   review/<marker>_rows_needing_names.csv   rows with no common_name, with a draft
 ##   review/<marker>_retired_rows.csv         previously curated rows that no new row was carried from
 ##   review/<marker>_carried_names_species_changed.csv   carried names whose species list is no longer the one they were written for
 ##       (these two accumulate across runs, because each run's 'previous file' is the last run's output)
+##   review/<marker>_name_vs_group_flags.csv   named rows whose indistinguishable group (species_groups<suffix>.csv from
+##       code/Indistinguishable groups.R, run first) reaches species outside the row, so the name may claim too much. Flag only.
 ##   review/summary.csv                       the numbers
 ##
 ## Carrying curation, in order, per new row:
@@ -26,9 +36,11 @@
 ##      (else an old row whose amplicon contains / is contained in this one, if they all agree)
 ##   2. a previous row with the identical species list           -> all curated columns
 ##   3. every species has a single-species previous row and they
-##      agree on one conventional_name                           -> that name
-##   otherwise conventional_name is left empty and the row is listed for review.
-## assign_common_names() only reads conventional_name, so an empty one means "no name".
+##      agree on one common_name                                 -> that name
+##   otherwise common_name is left empty and the row is listed for review.
+## assign_common_names() reads common_name (and genus_common_name), so an empty one means "no name". NOTE: the
+## copies of assign_common_names() released before the 2026-12 rename read `conventional_name`; they need the
+## updated function to read these files.
 ##
 ## The previous files are read from the working tree; run this BEFORE committing new ones, or the
 ## carry source is the file you just wrote (re-running is harmless: step 1 then matches every row).
@@ -51,7 +63,7 @@ cfg <- list(
   trnL = list(dir = "trnL",  seq = "trnLGH%s.fasta", tax = "trnLGH_taxonomy%s.fasta", file = "trnL common names.csv", tag = "trnL", trim = c(17, 22)),
   `12S` = list(dir = "12Sv5", seq = "12Sv5%s.fasta",  tax = "12Sv5_taxonomy%s.fasta",  file = "12S common names.csv",  tag = "12S", trim = c(18, 18)))
 
-## Common names from the food list: scientific_name or build_name -> common_name
+## Common names from the food list (human-foods.csv, whose own column is `common_name`): scientific_name or build_name -> name
 foods <- read_csv(file.path("data", "inputs", "human-foods.csv"), show_col_types = FALSE, na = c("", "NA"))
 fl <- bind_rows(transmute(foods, label = scientific_name, cn = common_name),
                 transmute(foods, label = build_name,      cn = common_name)) |>
@@ -72,8 +84,18 @@ read_old <- function(path) {
   x <- read_csv(path, show_col_types = FALSE, na = character(), col_types = cols(.default = col_character()),
                 locale = locale(encoding = "UTF-8"))
   names(x)[1] <- "row"
-  if (!("name_source" %in% names(x))) x$name_source <- ifelse(x$conventional_name != "", "curated", "")
-  x$conventional_name[x$name_source == "generated from members"] <- ""   # re-derived below, never carried
+  # A previous file in an older layout: the fine name was `conventional_name`, the machine list of every
+  # taxon's name was `common_name`, and there was no broad name (so every name in it was already the broad
+  # one) until `general_name` was added. Map them onto the current columns.
+  if ("conventional_name" %in% names(x)) {
+    if (!("general_name" %in% names(x))) x$general_name <- x$conventional_name
+    ren <- c(common_name = "all_common_names", conventional_name = "common_name", general_name = "common_name_broad",
+             genus_conventional_name = "genus_common_name")
+    hit <- names(x) %in% names(ren); names(x)[hit] <- unname(ren[names(x)[hit]])
+  }
+  if (!("name_source" %in% names(x))) x$name_source <- ifelse(x$common_name != "", "curated", "")
+  x$common_name[x$name_source == "generated from members"] <- ""   # re-derived below, never carried
+  x$common_name_broad[x$name_source == "generated from members"] <- ""
   x
 }
 
@@ -89,7 +111,7 @@ for (m in names(cfg)) {
   lin <- strsplit(sub("^>", "", recs$lineage), ";", fixed = TRUE)
 
   old_path <- file.path(OUT, k$file); old <- read_old(old_path)
-  cur_cols <- intersect(c("conventional_name", "family", "Notes", "genus", "genus_conventional_name"), names(old))
+  cur_cols <- intersect(c("common_name", "common_name_broad", "family", "Notes", "genus", "genus_common_name"), names(old))
   old_sp <- split_list(old$taxon)
 
   ## one row per distinct amplicon
@@ -100,11 +122,11 @@ for (m in names(cfg)) {
   }) |> bind_rows() |> arrange(asv)
   rows$core <- substr(rows$asv, k$trim[1] + 1, nchar(rows$asv) - k$trim[2])   # primer sites removed, as in a denoised ASV
 
-  ## machine common_name: food list, then the old single-species rows (covers non-food species such as the mouse)
-  old_single <- old[lengths(old_sp) == 1 & old$common_name != "" & old$common_name != "NA", ]
-  old_cn <- setNames(old_single$common_name, old_single$taxon)
+  ## machine all_common_names: food list, then the old single-species rows (covers non-food species such as the mouse)
+  old_single <- old[lengths(old_sp) == 1 & old$all_common_names != "" & old$all_common_names != "NA", ]
+  old_cn <- setNames(old_single$all_common_names, old_single$taxon)
   lookup_cn <- function(lab) { v <- unname(food_cn[lab]); miss <- is.na(v); v[miss] <- unname(old_cn[lab[miss]]); v[is.na(v)] <- "NA"; v }
-  rows$common_name <- vapply(split_list(rows$taxon), function(l) paste(lookup_cn(l), collapse = "; "), "")
+  rows$all_common_names <- vapply(split_list(rows$taxon), function(l) paste(lookup_cn(l), collapse = "; "), "")
 
   ## carry curation
   ## Hand-added rows have no taxon (human haplotypes, the spike-ins, field sequences that were never in a
@@ -116,14 +138,14 @@ for (m in names(cfg)) {
   covers <- function(oa, r) grepl(rows$core[r], oa, fixed = TRUE) || grepl(oa, rows$asv[r], fixed = TRUE)
   man_sp <- character(0); man_covered <- rep(FALSE, length(manual_i))
   for (q in seq_along(manual_i)) {
-    oa <- old$asv[manual_i[q]]; if (old$conventional_name[manual_i[q]] == "") next
+    oa <- old$asv[manual_i[q]]; if (old$common_name[manual_i[q]] == "") next
     hit <- which(vapply(seq_len(nrow(rows)), function(r) covers(oa, r), TRUE))
     if (length(hit)) { man_covered[q] <- TRUE
-      for (h in hit) { l <- split_list(rows$taxon[h])[[1]]; if (length(l) == 1 && is.na(man_sp[l])) man_sp[l] <- old$conventional_name[manual_i[q]] } }
+      for (h in hit) { l <- split_list(rows$taxon[h])[[1]]; if (length(l) == 1 && is.na(man_sp[l])) man_sp[l] <- old$common_name[manual_i[q]] } }
   }
-  ## label -> every conventional_name it carries in any old row, and the first such row
-  has_nm <- old$conventional_name != "" & old$taxon != ""
-  ol <- tibble(label = unlist(old_sp[has_nm]), cn = rep(old$conventional_name[has_nm], lengths(old_sp[has_nm])), src = rep(which(has_nm), lengths(old_sp[has_nm])))
+  ## label -> every common_name it carries in any old row, and the first such row
+  has_nm <- old$common_name != "" & old$taxon != ""
+  ol <- tibble(label = unlist(old_sp[has_nm]), cn = rep(old$common_name[has_nm], lengths(old_sp[has_nm])), src = rep(which(has_nm), lengths(old_sp[has_nm])))
   lab_names <- split(ol$cn, ol$label); lab_src <- split(ol$src, ol$label)
   m1 <- match(rows$asv, old$asv)
   m2 <- match(rows$taxon, old$taxon)
@@ -137,8 +159,8 @@ for (m in names(cfg)) {
       # match. assign_common_names() matches by containment, so do the same: old rows whose
       # amplicon contains this one, or is contained in it. Accept only if they agree.
       ov <- which(vapply(old$asv, function(o) covers(o, r), TRUE) & old$taxon != "")
-      nmv <- unique(old$conventional_name[ov]); nmv <- nmv[nmv != ""]
-      if (length(ov) > 0 && length(unique(old$conventional_name[ov])) == 1 && length(nmv) == 1) { src <- ov[1]; basis[r] <- "overlapping old amplicon" }
+      nmv <- unique(old$common_name[ov]); nmv <- nmv[nmv != ""]
+      if (length(ov) > 0 && length(unique(old$common_name[ov])) == 1 && length(nmv) == 1) { src <- ov[1]; basis[r] <- "overlapping old amplicon" }
     }
     if (!is.na(src)) { carry[r, ] <- unlist(old[src, cur_cols]); src_row[r] <- src; next }
     # Species-level: every label already carries one agreed name somewhere in the old file
@@ -146,57 +168,100 @@ for (m in names(cfg)) {
     labs <- split_list(rows$taxon[r])[[1]]
     cand <- lapply(labs, function(l) unique(c(lab_names[[l]], unname(man_sp[l]))[!is.na(c(lab_names[[l]], unname(man_sp[l])))]))
     if (all(lengths(cand) == 1) && length(unique(unlist(cand))) == 1) {
-      carry[r, "conventional_name"] <- cand[[1]]
-      if (!is.null(lab_src[[labs[1]]]) && any(cand[[1]] == old$conventional_name[lab_src[[labs[1]]]])) {
-        src_row[r] <- lab_src[[labs[1]]][old$conventional_name[lab_src[[labs[1]]]] == cand[[1]]][1]; basis[r] <- "species name from an old row"
+      carry[r, "common_name"] <- cand[[1]]
+      if (!is.null(lab_src[[labs[1]]]) && any(cand[[1]] == old$common_name[lab_src[[labs[1]]]])) {
+        src_row[r] <- lab_src[[labs[1]]][old$common_name[lab_src[[labs[1]]]] == cand[[1]]][1]; basis[r] <- "species name from an old row"
       } else basis[r] <- "species name from a manual row"
+      # the broad name travels with the fine one; with no source row (a manual row) the two are the same name
+      carry[r, "common_name_broad"] <- if (!is.na(src_row[r])) old$common_name_broad[src_row[r]] else carry[r, "common_name"]
     }
   }
   ## Rows with several species and no curated name: build one from the members' common names (the same
   ## rule as group_common_name in code/Indistinguishable groups.R). Re-derived on every run, so it follows
   ## the species list; marked in name_source so it is never mistaken for curation.
-  name_src <- ifelse(carry[, "conventional_name"] != "", "curated", ""); gen_basis <- rep(NA_character_, nrow(rows))
-  for (r in which(carry[, "conventional_name"] == "" & rows$n_taxa > 1)) {
+  ## Provenance travels with a carried name: it keeps the label of the old row it came from (for example
+  ## "sourced from GBIF"). Only "generated from members" is re-derived (above), and a name whose source row has
+  ## no label, or no source row, is hand-curated.
+  src_label <- rep("", nrow(rows)); has_src <- !is.na(src_row); src_label[has_src] <- old$name_source[src_row[has_src]]
+  name_src <- ifelse(carry[, "common_name"] != "", ifelse(src_label %in% c("", "generated from members"), "curated", src_label), "")
+  gen_basis <- rep(NA_character_, nrow(rows))
+  for (r in which(carry[, "common_name"] == "" & rows$n_taxa > 1)) {
     labs <- split_list(rows$taxon[r])[[1]]; nmv <- lookup_cn(labs); nmv[nmv == "NA"] <- NA
     if (all(is.na(nmv))) next
-    g <- compose_group_name(nmv, rows$name[r]); carry[r, "conventional_name"] <- g[["name"]]; name_src[r] <- "generated from members"; gen_basis[r] <- g[["basis"]]
+    g <- compose_group_name(nmv, rows$name[r]); carry[r, "common_name"] <- g[["name"]]; carry[r, "common_name_broad"] <- g[["name"]]   # a group the amplicon cannot split is its own broad name
+    name_src[r] <- "generated from members"; gen_basis[r] <- g[["basis"]]
   }
-  res <- bind_cols(rows[c("asv", "name", "taxon", "common_name")], as_tibble(carry)); res$name_source <- name_src
+  res <- bind_cols(rows[c("asv", "name", "taxon", "all_common_names")], as_tibble(carry)); res$name_source <- name_src
   if (m == "trnL") res$taxa_number <- as.character(rows$n_taxa)
-  col_order <- c("asv", "name", "taxon", "common_name", "conventional_name", "family", if (m == "trnL") c("taxa_number", "Notes", "genus", "genus_conventional_name"), "name_source")
+  col_order <- c("asv", "name", "taxon", "all_common_names", "common_name", "common_name_broad", "family", if (m == "trnL") c("taxa_number", "Notes", "genus", "genus_common_name"), "name_source")
   res <- res[, col_order]
   man_keep <- manual_i[!man_covered]                       # manual rows no generated row contains: keep as they were
   if (length(man_keep)) res <- bind_rows(res, mutate(old[man_keep, col_order], across(everything(), as.character)))
   res <- bind_cols(row = as.character(seq_len(nrow(res))), res)
 
   ## review lists
-  gen <- seq_len(nrow(rows)); unnamed <- res$conventional_name == ""; unnamed[setdiff(seq_len(nrow(res)), gen)] <- FALSE
+  gen <- seq_len(nrow(rows)); unnamed <- res$common_name == ""; unnamed[setdiff(seq_len(nrow(res)), gen)] <- FALSE
   new_sp  <- setdiff(unlist(split_list(rows$taxon)), unlist(old_sp))
   draft <- vapply(seq_len(nrow(res)), function(r) { if (r > nrow(rows)) return(""); labs <- split_list(rows$taxon[r])[[1]]
     cn <- unname(lookup_cn(labs)); cn <- unique(cn[cn != "NA"]); if (length(cn) == 1) cn else "" }, "")
-  review <- res[unnamed, c("row", "name", "taxon", "common_name")] |>
-    mutate(draft_conventional_name = draft[unnamed], species_new_since_previous_file = vapply(split_list(taxon), function(l) all(l %in% new_sp), TRUE),
+  review <- res[unnamed, c("row", "name", "taxon", "all_common_names")] |>
+    mutate(draft_common_name = draft[unnamed], species_new_since_previous_file = vapply(split_list(taxon), function(l) all(l %in% new_sp), TRUE),
            carried_empty = basis[unnamed] != "none", asv = res$asv[unnamed])
   idx_gen <- which(!is.na(gen_basis))
-  generated <- tibble(row = res$row[idx_gen], name = res$name[idx_gen], taxon = res$taxon[idx_gen], conventional_name = res$conventional_name[idx_gen], basis = gen_basis[idx_gen])
+  generated <- tibble(row = res$row[idx_gen], name = res$name[idx_gen], taxon = res$taxon[idx_gen], common_name = res$common_name[idx_gen], basis = gen_basis[idx_gen])
+  ## common_name_broad is the broad name for plotting; common_name is the fine one. A row that has the fine name
+  ## and no broad one is listed, so it is never left blank by accident (assign_common_names() would give it no broad name).
+  needs_broad <- res[res$common_name != "" & res$common_name_broad == "", c("row", "name", "taxon", "all_common_names", "common_name", "family", "name_source")]
+  ## Indistinguishable groups (code/Indistinguishable groups.R, which runs first): species the amplicon cannot
+  ## tell apart. A row's name can only be right for the species in the row, so every named row whose group
+  ## reaches species outside it is listed. FLAG ONLY: a curated name is never replaced by a group name.
+  ## Unnamed rows get the group's suggested name as a second draft on the rows-needing-names list.
+  group_flags <- NULL
+  gfile <- file.path("data", "outputs", "indistinguishable-groups", sprintf("species_groups%s.csv", SFX))
+  if (!file.exists(gfile)) {
+    cat(sprintf("%s: %s not found - run code/Indistinguishable groups.R first; no group flags written\n", m, gfile))
+  } else {
+    gt <- read_csv(gfile, show_col_types = FALSE, na = character(), col_types = cols(.default = col_character()), locale = locale(encoding = "UTF-8"))
+    gt <- gt[gt$marker == (if (m == "trnL") "trnL g/h" else "12SV5") & gt$group_id != "NA" & gt$group_id != "", ]   # species alone in their group have "NA"
+    gid <- setNames(gt$group_id, gt$species); members <- split(gt$species, gt$group_id)
+    gname <- setNames(gt$group_common_name[match(names(members), gt$group_id)], names(members))
+    sp_key <- function(l) ifelse(l %in% gt$species, l, sub("^(\\S+ \\S+).*$", "\\1", l))   # subspecies and varieties belong to their species
+    flag_rows <- lapply(seq_len(nrow(rows)), function(r) {
+      kk <- unique(sp_key(split_list(rows$taxon[r])[[1]])); g <- unique(unname(gid[kk[kk %in% names(gid)]]))
+      if (!length(g)) return(NULL)
+      mem <- unique(unlist(members[g])); outside <- setdiff(mem, kk)
+      if (!length(outside)) return(NULL)
+      tibble(row = res$row[r], name = res$name[r], common_name = res$common_name[r], name_source = res$name_source[r], taxon = rows$taxon[r],
+             group_id = paste(g, collapse = "; "), n_species_in_group = length(mem), n_species_outside_row = length(outside),
+             species_outside_row = paste(head(sort(outside), 15), collapse = "; "), group_suggested_name = paste(unique(gname[g]), collapse = " | "))
+    })
+    group_flags <- bind_rows(Filter(Negate(is.null), flag_rows))
+    if (!nrow(group_flags)) group_flags <- tibble(row = character(), name = character(), common_name = character(), name_source = character(), taxon = character(),
+      group_id = character(), n_species_in_group = integer(), n_species_outside_row = integer(), species_outside_row = character(), group_suggested_name = character())
+    mm <- match(review$row, group_flags$row)
+    review$n_species_outside_row <- ifelse(is.na(mm), 0L, group_flags$n_species_outside_row[mm])
+    review$group_suggested_name <- ifelse(is.na(mm), "", group_flags$group_suggested_name[mm])
+    group_flags <- group_flags[group_flags$common_name != "", ]
+    cat(sprintf("%s: %d named rows whose indistinguishable group reaches species outside the row (review/%s_name_vs_group_flags.csv)\n", m, nrow(group_flags), k$tag))
+  }
   # Rows whose curated name was carried but whose species list is not the one it was written for.
-  chg <- which(!is.na(src_row) & rows$taxon != old$taxon[src_row] & carry[, "conventional_name"] != "")
-  changed <- tibble(row = res$row[chg], name = res$name[chg], conventional_name = carry[chg, "conventional_name"], basis = basis[chg],
+  chg <- which(!is.na(src_row) & rows$taxon != old$taxon[src_row] & carry[, "common_name"] != "")
+  changed <- tibble(row = res$row[chg], name = res$name[chg], common_name = carry[chg, "common_name"], basis = basis[chg],
                     taxon_now = rows$taxon[chg], taxon_when_named = old$taxon[src_row[chg]],
                     species_added = vapply(chg, function(r) paste(setdiff(split_list(rows$taxon[r])[[1]], split_list(old$taxon[src_row[r]])[[1]]), collapse = "; "), ""),
                     species_removed = vapply(chg, function(r) paste(setdiff(split_list(old$taxon[src_row[r]])[[1]], split_list(rows$taxon[r])[[1]]), collapse = "; "), ""))
-  retired <- old[!(seq_len(nrow(old)) %in% c(src_row, manual_i)) & old$conventional_name != "", c("row", "asv", "name", "taxon", "conventional_name")]
+  retired <- old[!(seq_len(nrow(old)) %in% c(src_row, manual_i)) & old$common_name != "", c("row", "asv", "name", "taxon", "common_name")]
   named_now <- unique(unlist(split_list(rows$taxon[!unnamed[gen]])))
   retired$species_in_reference <- vapply(split_list(retired$taxon), function(l) all(l %in% unlist(split_list(rows$taxon))), TRUE)
   retired$species_named_now <- vapply(split_list(retired$taxon), function(l) all(l %in% named_now), TRUE)
 
   sp_all <- unique(unlist(split_list(rows$taxon))); sp_unnamed <- unique(unlist(split_list(rows$taxon[unnamed[gen]])))
   sp_named <- unique(unlist(split_list(rows$taxon[!unnamed[gen]])))
-  old_unn <- old$conventional_name == ""
+  old_unn <- old$common_name == ""
   s <- tibble(marker = m, reference = SFX, rows = nrow(res), species = length(sp_all),
               rows_from_identical_amplicon = sum(basis == "identical amplicon"), rows_from_identical_species_list = sum(basis == "identical species list"),
               rows_from_overlapping_amplicon = sum(basis == "overlapping old amplicon"), rows_from_species_level_name = sum(basis %in% c("species name from an old row", "species name from a manual row")), manual_rows_absorbed = sum(man_covered), manual_rows_kept = length(man_keep), rows_carried_with_changed_species_list = nrow(changed),
-              rows_generated_from_members = sum(name_src == "generated from members"), rows_with_conventional_name = sum(!unnamed[gen]) , rows_without = sum(unnamed),
+              rows_generated_from_members = sum(name_src == "generated from members"), rows_with_common_name = sum(!unnamed[gen]) , rows_without = sum(unnamed), rows_with_common_name_but_no_common_name_broad = nrow(needs_broad),
               species_only_in_unnamed_rows = length(setdiff(sp_unnamed, sp_named)), species_new_since_previous_file = length(new_sp),
               old_rows = nrow(old), old_rows_without_name = sum(old_unn), old_rows_retired_with_a_name = nrow(retired),
               retired_and_species_no_longer_named = sum(!retired$species_named_now), retired_and_species_gone_from_reference = sum(!retired$species_in_reference))
@@ -218,6 +283,8 @@ for (m in names(cfg)) {
       review$carried_empty[hit] <- prev$carried_empty[mm[hit]] == "TRUE" }
     write_lf(review, rp)
     write_lf(generated, file.path(REV, sprintf("%s_generated_names.csv", k$tag)))
+    write_lf(needs_broad, file.path(REV, sprintf("%s_rows_needing_common_name_broad.csv", k$tag)))
+    if (!is.null(group_flags)) write_lf(group_flags, file.path(REV, sprintf("%s_name_vs_group_flags.csv", k$tag)))   # rewritten every run: it compares with the groups table, not the previous file
     # These two lists describe what changed relative to the previous file, and the previous file is the
     # one a re-run has just overwritten. So they accumulate: new entries are added to what is already
     # there (a re-run adds nothing and loses nothing). Delete an entry once it has been reviewed, or
@@ -227,7 +294,7 @@ for (m in names(cfg)) {
         x <- bind_rows(prev, mutate(x, across(everything(), as.character))) |> distinct(across(all_of(key)), .keep_all = TRUE) }
       write_lf(x, p) }
     write_lf_accumulate(retired, file.path(REV, sprintf("%s_retired_rows.csv", k$tag)), c("asv", "taxon"))
-    write_lf_accumulate(changed, file.path(REV, sprintf("%s_carried_names_species_changed.csv", k$tag)), c("taxon_now", "taxon_when_named", "conventional_name"))
+    write_lf_accumulate(changed, file.path(REV, sprintf("%s_carried_names_species_changed.csv", k$tag)), c("taxon_now", "taxon_when_named", "common_name"))
   }
 }
 if (!DRY && length(summary_rows)) { x <- bind_rows(summary_rows) |> mutate(run = format(Sys.time(), "%Y-%m-%d %H:%M"), .before = 1)   # appended: one block of rows per run

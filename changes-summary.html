@@ -586,7 +586,7 @@
         <ul class="changes">
           <li>
             <div>
-              <strong>What it does:</strong> rebuilds the trnL and 12S common-name files from a reference release (one row per distinct amplicon: asv, name, taxon, common_name) and carries the hand-curated <em>conventional_name</em> column forward from the previous file instead of regenerating it. No MButils dependency. It now runs automatically at the end of the pipeline notebook and of the Extend notebook, before the QC gate.
+              <strong>What it does:</strong> rebuilds the trnL and 12S common-name files from a reference release (one row per distinct amplicon: asv, name, taxon, all_common_names) and carries the hand-curated <em>common_name</em> column forward from the previous file instead of regenerating it. No MButils dependency. It now runs automatically at the end of the pipeline notebook and of the Extend notebook, before the QC gate.
             </div>
           </li>
           <li>
@@ -613,7 +613,7 @@
         <ul class="changes">
           <li>
             <div>
-              <strong>Rule:</strong> names a set of species that cannot be told apart from their common names: the shared name or last word when the members agree, otherwise the names listed ("shad, menhaden, herring, alewife, and american shad"), cut to six with "and other <em>taxon</em>". Used by <em>Common names.R</em> (conventional_name of multi-species rows without a curated name; re-derived every run, never carried forward) and by <em>Indistinguishable groups.R</em> (group_common_name, replacing the last-word-or-taxon-label rule: 261 of 458 groups are now composed from the members' names, 11 fall back to a taxon label).
+              <strong>Rule:</strong> names a set of species that cannot be told apart from their common names: the shared name or last word when the members agree, otherwise the names listed ("shad, menhaden, herring, alewife, and american shad"), cut to six with "and other <em>taxon</em>". Used by <em>Common names.R</em> (common_name of multi-species rows without a curated name; re-derived every run, never carried forward) and by <em>Indistinguishable groups.R</em> (group_common_name, replacing the last-word-or-taxon-label rule: 261 of 458 groups are now composed from the members' names, 11 fall back to a taxon label).
             </div>
           </li>
         </ul>

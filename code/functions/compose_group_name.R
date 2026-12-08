@@ -1,5 +1,5 @@
 # Name for a set of species that cannot be told apart (they share an amplicon), built from
-# their common names. Used by code/Common names.R (the conventional_name of a row whose
+# their common names. Used by code/Common names.R (the common_name of a row whose
 # species have no curated name) and code/Indistinguishable groups.R (group_common_name),
 # so both give the same name for the same species.
 #
