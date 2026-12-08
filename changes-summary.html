@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>FoodSeq food-dbs — Changes in release 2026.10</title>
+  <title>FoodSeq food-dbs — Changes in release 2026.12</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -220,7 +220,7 @@
 </head>
 <body>
 <h1>food-dbs — Changes in release 2026.12</h1>
-<p class="subtitle">Only what changed since release 2026.11 — last updated Nov 2026</p>
+<p class="subtitle">Only what changed since release 2026.11 — last updated Dec 2026</p>
 <p class="scope-note">
   This page covers the changes made <strong>since the previous release, 2026.11</strong> (pipeline commit <span class="tag">e040875</span>, Zenodo 10.5281/zenodo.24144519). It does not repeat earlier work: for what changed up to 2026.11, see the earlier versions of this page in the git history.
 </p>
@@ -257,12 +257,12 @@
       </div>
       <div class="tree-row">
         <span class="connector">│   ├── </span>
-        <span class="filename modified">qc_reference_build.R (usage text)</span>
+        <span class="filename modified">qc_reference_build.R (checks 12-14, usage text)</span>
         <span class="badge badge-modified">MODIFIED</span>
       </div>
       <div class="tree-row">
         <span class="connector">│   ├── </span>
-        <span class="filename modified">Extend reference.Rmd, Coverage recheck.Rmd (suffix defaults)</span>
+        <span class="filename modified">Extend reference.Rmd (naming steps, two fixes), Coverage recheck.Rmd (suffix defaults)</span>
         <span class="badge badge-modified">MODIFIED</span>
       </div>
       <div class="tree-row">
@@ -271,13 +271,28 @@
         <span class="badge badge-new">NEW</span>
       </div>
       <div class="tree-row">
-        <span class="connector">│   └── </span>
+        <span class="connector">│   ├── </span>
+        <span class="filename new">Common names.R, Fine common names.R</span>
+        <span class="badge badge-new">NEW</span>
+      </div>
+      <div class="tree-row">
+        <span class="connector">│   ├── </span>
+        <span class="filename new">Build zenodo package.R</span>
+        <span class="badge badge-new">NEW</span>
+      </div>
+      <div class="tree-row">
+        <span class="connector">│   ├── </span>
         <span class="filename new">functions/collapse_to_group_rank.R</span>
         <span class="badge badge-new">NEW</span>
       </div>
       <div class="tree-row">
+        <span class="connector">│   └── </span>
+        <span class="filename new">functions/compose_group_name.R</span>
+        <span class="badge badge-new">NEW</span>
+      </div>
+      <div class="tree-row">
         <span class="connector">├── </span>
-        <span class="filename modified">foodseq_reference_pipeline.Rmd (comment)</span>
+        <span class="filename modified">foodseq_reference_pipeline.Rmd (runs the naming scripts)</span>
         <span class="badge badge-modified">MODIFIED</span>
       </div>
       <div class="tree-row" style="margin-top:6px">
@@ -290,9 +305,24 @@
         <span class="badge badge-modified">MODIFIED</span>
       </div>
       <div class="tree-row">
-        <span class="connector">│   └── </span>
+        <span class="connector">│   ├── </span>
         <span class="filename modified">known-absent-species.csv (+ Chitala chitala)</span>
         <span class="badge badge-modified">MODIFIED</span>
+      </div>
+      <div class="tree-row">
+        <span class="connector">│   ├── </span>
+        <span class="filename modified">human-foods.csv (name corrections)</span>
+        <span class="badge badge-modified">MODIFIED</span>
+      </div>
+      <div class="tree-row">
+        <span class="connector">│   ├── </span>
+        <span class="filename modified">reference-additions.csv</span>
+        <span class="badge badge-modified">MODIFIED</span>
+      </div>
+      <div class="tree-row">
+        <span class="connector">│   └── </span>
+        <span class="filename new">gbif-vernacular-names.csv, fishbase-itis-names.csv</span>
+        <span class="badge badge-new">NEW</span>
       </div>
       <div class="tree-row" style="margin-top:6px">
         <span class="connector">└── </span>
@@ -302,6 +332,11 @@
         <span class="connector">    ├── </span>
         <span class="filename new">indistinguishable-groups/ (3 tables + README)</span>
         <span class="badge badge-new">NEW</span>
+      </div>
+      <div class="tree-row">
+        <span class="connector">    ├── </span>
+        <span class="filename modified">common-names/ (new columns, rebuilt names, README)</span>
+        <span class="badge badge-modified">MODIFIED</span>
       </div>
       <div class="tree-row">
         <span class="connector">    ├── </span>
@@ -413,12 +448,12 @@
           </li>
           <li>
             <div>
-              <strong>For common names:</strong> a group common name for each species and group, from the members' common names (a shared name or last word where they agree, otherwise the names listed, cut to six; a taxon label such as 'Rosaceae (family)' only when no member has a name). <span class="reason">Generated, not curated; assign_common_names() itself has not been changed.</span>
+              <strong>For common names:</strong> a group common name for each species and group, from the members' common names (a shared name or last word where they agree, otherwise the names listed, cut to six; a taxon label such as 'Rosaceae (family)' only when no member has a name). <span class="reason">Generated, not curated; assign_common_names() does not use these group names.</span>
             </div>
           </li>
           <li>
             <div>
-              <strong>Review flags:</strong> a group that shares a rank above family usually means a mislabelled reference record. After the BINF-321 review one 12SV5 group is still flagged (<em>Coris aygula</em> with three <em>Lutjanus</em>); it is genuine, so its collapse to the class Actinopteri is correct but coarse.
+              <strong>Review flags:</strong> a group that shares a rank above family usually means a mislabelled reference record. After review, one 12SV5 group is still flagged (<em>Coris aygula</em> with three <em>Lutjanus</em>); it is genuine, so its collapse to the class Actinopteri is correct but coarse.
             </div>
           </li>
         </ul>
@@ -430,7 +465,7 @@
     <div class="card">
       <div class="card-header modified">
         <span class="badge badge-modified">MODIFIED</span>
-        <span class="card-filename">12SV5 — six mislabelled records omitted (BINF-321)</span>
+        <span class="card-filename">12SV5 — six mislabelled records omitted</span>
         <span class="card-subtitle">2,684 → 2,678 (see next card for the final total)</span>
       </div>
       <div class="card-body">
@@ -452,7 +487,7 @@
           </li>
           <li>
             <div>
-              <strong><em>Chitala chitala</em> is lost:</strong> all four NCBI records with a V5 site (<span class="tag">ON764424.1</span>, <span class="tag">NC_070068.1</span>, <span class="tag">AF417344.1</span>, <span class="tag">KX894524.1</span>) carry the <em>Osteoglossum</em> 12S sequence. The species goes into known-absent-species.csv and the last three go on the omit list so a rebuild cannot add them. <span class="reason">The RefSeq record NC_070068.1 is among them, which is worth reporting to NCBI (BINF-323).</span>
+              <strong><em>Chitala chitala</em> is lost:</strong> all four NCBI records with a V5 site (<span class="tag">ON764424.1</span>, <span class="tag">NC_070068.1</span>, <span class="tag">AF417344.1</span>, <span class="tag">KX894524.1</span>) carry the <em>Osteoglossum</em> 12S sequence. The species goes into known-absent-species.csv and the last three go on the omit list so a rebuild cannot add them. <span class="reason">The RefSeq record NC_070068.1 is among them, which is worth reporting to NCBI.</span>
             </div>
           </li>
           <li>
@@ -467,14 +502,14 @@
     <div class="card">
       <div class="card-header modified">
         <span class="badge badge-modified">MODIFIED</span>
-        <span class="card-filename">12SV5 — three more mislabelled records omitted, one species re-added (BINF-310)</span>
+        <span class="card-filename">12SV5 — three more mislabelled records omitted, one species re-added</span>
         <span class="card-subtitle">2,678 → 2,676</span>
       </div>
       <div class="card-body">
         <ul class="changes">
           <li>
             <div>
-              <strong>How they were found:</strong> the remaining label-audit candidates from BINF-310, checked with the same whole-12S comparison. Omitted: <span class="tag">AY949357.1</span> (labelled <em>Cephalopholis argus</em>; 98.6% identical to <em>Chlorurus bowersi</em> and 96-97% to other parrotfish, only 88.7% to the <em>C. argus</em> mitogenome); <span class="tag">PX022895.1</span> (<em>Caranx crysos</em>; 98.0-98.7% identical to squirrelfish <em>Holocentrus</em>/<em>Sargocentron</em>, 88.8% to the <em>C. crysos</em> mitogenome); <span class="tag">MH248237.1</span> (<em>Mulloidichthys flavolineatus</em>; 99.8% identical to the <em>Aprion virescens</em> record OP035220.2 and only 83-85% to real goatfish).
+              <strong>How they were found:</strong> the remaining label-audit candidates, checked with the same whole-12S comparison. Omitted: <span class="tag">AY949357.1</span> (labelled <em>Cephalopholis argus</em>; 98.6% identical to <em>Chlorurus bowersi</em> and 96-97% to other parrotfish, only 88.7% to the <em>C. argus</em> mitogenome); <span class="tag">PX022895.1</span> (<em>Caranx crysos</em>; 98.0-98.7% identical to squirrelfish <em>Holocentrus</em>/<em>Sargocentron</em>, 88.8% to the <em>C. crysos</em> mitogenome); <span class="tag">MH248237.1</span> (<em>Mulloidichthys flavolineatus</em>; 99.8% identical to the <em>Aprion virescens</em> record OP035220.2 and only 83-85% to real goatfish).
             </div>
           </li>
           <li>
@@ -516,7 +551,7 @@
     <div class="card">
       <div class="card-header new">
         <span class="badge badge-new">NEW</span>
-        <span class="card-filename">12SV5 — Mus musculus added (BINF-79)</span>
+        <span class="card-filename">12SV5 — Mus musculus added</span>
         <span class="card-subtitle">2,676 → 2,696</span>
       </div>
       <div class="card-body">
@@ -577,26 +612,89 @@
     <div class="section-header">Common names</div>
 
     <div class="card">
-      <div class="card-header new">
-        <span class="badge badge-new">NEW</span>
-        <span class="card-filename">code/Common names.R</span>
-        <span class="card-subtitle">BINF-232</span>
+      <div class="card-header modified">
+        <span class="badge badge-modified">MODIFIED</span>
+        <span class="card-filename">Common-name files — columns changed</span>
+        <span class="card-subtitle">check your code</span>
       </div>
       <div class="card-body">
         <ul class="changes">
           <li>
             <div>
-              <strong>What it does:</strong> rebuilds the trnL and 12S common-name files from a reference release (one row per distinct amplicon: asv, name, taxon, all_common_names) and carries the hand-curated <em>common_name</em> column forward from the previous file instead of regenerating it. No MButils dependency. It now runs automatically at the end of the pipeline notebook and of the Extend notebook, before the QC gate.
+              <strong>Columns:</strong> <span class="tag">conventional_name</span> is now <span class="tag">common_name</span>, the fine-grained name (one species, or the species an amplicon cannot tell apart). New <span class="tag">common_name_broad</span> is a broader name for plotting, which several fine names may share. trnL <span class="tag">genus_conventional_name</span> is now <span class="tag">genus_common_name</span>. New <span class="tag">name_source</span> says where each name came from.
             </div>
           </li>
           <li>
             <div>
-              <strong>Result:</strong> trnL 1,101 rows (was 1,037), 12S 2,421 (was 2,169, with 23 hand-added rows kept). Through <em>assign_common_names()</em> the share of reference ASVs that get a name goes from 50.0% to 58.9% (trnL) and 65.3% to 66.4% (12S). Earlier names are kept. Rows of several species with no curated name get one built from the members' common names (87 trnL and 13 12S rows, marked in a new <em>name_source</em> column). Still without a name: 435 trnL and 782 12S rows, nearly all single-species.
+              <strong>Removed:</strong> the old <span class="tag">common_name</span> column, a list of every species' name that nothing read. The review lists in the repository still show it.
             </div>
           </li>
           <li>
             <div>
-              <strong>Review lists</strong> in <span class="tag">data/outputs/common-names/review/</span>: rows needing a name (with a draft from the species' own common name for 404 trnL and 182 12S rows), generated names, carried names whose species list has changed (120 trnL, 265 12S), and retired rows.
+              <strong>Compatibility:</strong> versions of <em>assign_common_names()</em> written before this change read <span class="tag">conventional_name</span> and cannot use these files. <span class="reason">An updated version has to accept the new columns before these files can be used with it.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header modified">
+        <span class="badge badge-modified">MODIFIED</span>
+        <span class="card-filename">Common-name files — the names</span>
+        <span class="card-subtitle">trnL and 12S</span>
+      </div>
+      <div class="card-body">
+        <ul class="changes">
+          <li>
+            <div>
+              <strong>Rows</strong> (one per distinct amplicon): trnL 1,101 (was 1,037), 12S 2,421 (was 2,169, with 23 hand-added rows kept).
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Named rows:</strong> trnL 668 (was 565), 12S 2,051 (was 1,701). Every named row has both a fine and a broad name; they differ on 1,306 12S rows and are the same throughout trnL. Still without a name: 433 trnL and 370 12S rows, each a single species (two rows list varieties of one daylily).
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Species-level 12S names:</strong> many species that shared a broad name ("wrasse", "grouper") now have their own English name, with the broad name kept in <em>common_name_broad</em>. 1,265 12S rows and 2 trnL rows carry a name sourced from GBIF. <span class="reason">Most of these have not been reviewed one by one, and a few GBIF names are unusual.</span>
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Corrections:</strong> names that claimed a food or species the row does not include were fixed in both files (for example walnuts no longer labelled "pecans and walnuts", and suckers no longer "carp"), including 21 12S rows found by an automated screen. Each is listed with its source in the folder's README, and the food list was changed to match where it was the cause.
+            </div>
+          </li>
+          <li>
+            <div>
+              Rows of several species with no curated name get one built from the members' common names (87 trnL and 13 12S rows).
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header new">
+        <span class="badge badge-new">NEW</span>
+        <span class="card-filename">code/Common names.R and code/Fine common names.R</span>
+      </div>
+      <div class="card-body">
+        <ul class="changes">
+          <li>
+            <div>
+              <strong>Common names.R</strong> rebuilds both files from a reference release and carries the hand-curated names forward from the previous file instead of regenerating them. No MButils dependency.
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Fine common names.R</strong> (12S) looks up English species names on GBIF for single-species rows that share a broad name, applies the confident ones, and lists FishBase and ITIS names for the rest for a person to decide. Answers are saved in <em>data/inputs/</em>, so reruns give the same names.
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Review lists</strong> in <span class="tag">data/outputs/common-names/review/</span>: rows needing a name (433 trnL and 370 12S, with a draft for 404 and 182), generated names, carried names whose species list has changed, retired rows, and names that may claim too much given which species the amplicon can separate.
             </div>
           </li>
         </ul>
@@ -613,7 +711,7 @@
         <ul class="changes">
           <li>
             <div>
-              <strong>Rule:</strong> names a set of species that cannot be told apart from their common names: the shared name or last word when the members agree, otherwise the names listed ("shad, menhaden, herring, alewife, and american shad"), cut to six with "and other <em>taxon</em>". Used by <em>Common names.R</em> (common_name of multi-species rows without a curated name; re-derived every run, never carried forward) and by <em>Indistinguishable groups.R</em> (group_common_name, replacing the last-word-or-taxon-label rule: 261 of 458 groups are now composed from the members' names, 11 fall back to a taxon label).
+              <strong>Rule:</strong> names a set of species that cannot be told apart from their common names: the shared name or last word when the members agree, otherwise the names listed ("shad, menhaden, herring, alewife, and american shad"), cut to six with "and other <em>taxon</em>". Used by <em>Common names.R</em> (common_name of multi-species rows without a curated name; re-derived every run, never carried forward) and by <em>Indistinguishable groups.R</em> (group_common_name, replacing the last-word-or-taxon-label rule: 262 of 458 groups are now composed from the members' names, 11 fall back to a taxon label).
             </div>
           </li>
         </ul>
@@ -630,24 +728,7 @@
         <ul class="changes">
           <li>
             <div>
-              <strong>QC check 12:</strong> fails when a reference amplicon has no row in the common-names file (or its primer-trimmed core lies in no row), or the file is missing, so a skipped run cannot reach a release; the release package includes these files. <strong>Automatic call:</strong> a new chunk before the QC gate in both notebooks runs <em>Common names.R</em> (switch: <em>UPDATE_COMMON_NAMES</em>; a failure only warns). The script has a <em>--marker</em> option for Extend, skips markers with no reference file, and accumulates its review lists across re-runs.
-            </div>
-          </li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-header modified">
-        <span class="badge badge-modified">MODIFIED</span>
-        <span class="card-filename">data/outputs/common-names/{trnL,12S} common names.csv</span>
-        <span class="card-subtitle">regenerated</span>
-      </div>
-      <div class="card-body">
-        <ul class="changes">
-          <li>
-            <div>
-              Rebuilt against v2026.12; see the README in that folder.
+              <strong>QC check 12:</strong> fails when a reference amplicon has no row in the common-names file (or its primer-trimmed core lies in no row), or the file is missing, so a skipped run cannot reach a release; the release package includes these files. <strong>QC check 13</strong> fails when the indistinguishable-groups table does not cover the reference. <strong>QC check 14</strong> fails when a common-names file has no <em>common_name_broad</em> column, and warns when named rows lack a broad name. <strong>Automatic call:</strong> new chunks before the QC gate in both notebooks run <em>Indistinguishable groups.R</em>, <em>Common names.R</em> (switch: <em>UPDATE_COMMON_NAMES</em>; a failure only warns) and, for 12S, <em>Fine common names.R</em> (switch: <em>LOOKUP_FINE_NAMES</em>). The script has a <em>--marker</em> option for Extend, skips markers with no reference file, and accumulates its review lists across re-runs.
             </div>
           </li>
         </ul>

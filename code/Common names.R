@@ -1,4 +1,4 @@
-## Rebuild the common-name files from a reference release (BINF-232).
+## Rebuild the common-name files from a reference release.
 ##
 ##   Rscript "code/Common names.R" . _v2026.12            # write the files
 ##   Rscript "code/Common names.R" . _v2026.12 --dry      # measure only, write nothing
@@ -11,15 +11,15 @@
 ## What it writes to data/outputs/common-names/:
 ##   "trnL common names.csv", "12S common names.csv"
 ##       One row per DISTINCT reference amplicon, in the layout assign_common_names() reads:
-##       asv, name, taxon, all_common_names, common_name, common_name_broad, family (+ taxa_number, Notes, genus,
-##       genus_common_name for trnL). asv/name/taxon/all_common_names/taxa_number are rebuilt
+##       asv, name, taxon, common_name, common_name_broad, family (+ taxa_number, Notes, genus,
+##       genus_common_name for trnL). asv/name/taxon/taxa_number are rebuilt
 ##       from the reference; the hand-curated columns are CARRIED from the previous file, never
 ##       regenerated (see "Carrying curation" below).
-##       all_common_names = the common name of every species in the row, from the food list (reference only);
 ##       common_name = the fine-grained name (one species, or the species an amplicon cannot tell apart);
 ##       common_name_broad = the broad name for plotting (several fine names may share one).
 ##       Columns were renamed in 2026-12: conventional_name -> common_name, common_name -> all_common_names,
-##       general_name -> common_name_broad, genus_conventional_name -> genus_common_name. A previous file in the
+##       general_name -> common_name_broad, genus_conventional_name -> genus_common_name. all_common_names was then
+##       removed from the files: it is now only a column of two review lists. A previous file in the
 ##       old layout is read through that mapping (a file with no general_name is read as if the broad name
 ##       were the old conventional_name).
 ##   review/<marker>_rows_needing_common_name_broad.csv   rows that have a common_name and no common_name_broad
@@ -122,9 +122,11 @@ for (m in names(cfg)) {
   }) |> bind_rows() |> arrange(asv)
   rows$core <- substr(rows$asv, k$trim[1] + 1, nchar(rows$asv) - k$trim[2])   # primer sites removed, as in a denoised ASV
 
-  ## machine all_common_names: food list, then the old single-species rows (covers non-food species such as the mouse)
-  old_single <- old[lengths(old_sp) == 1 & old$all_common_names != "" & old$all_common_names != "NA", ]
-  old_cn <- setNames(old_single$all_common_names, old_single$taxon)
+  ## all_common_names, the name of every species in a row (shown in the review lists, and the members' names
+  ## that group names are built from): food list, then the common_name of the species' own single-species row
+  ## in the previous file (covers non-food species such as the mouse)
+  old_single <- old[lengths(old_sp) == 1 & old$common_name != "", ]
+  old_cn <- setNames(old_single$common_name, old_single$taxon)
   lookup_cn <- function(lab) { v <- unname(food_cn[lab]); miss <- is.na(v); v[miss] <- unname(old_cn[lab[miss]]); v[is.na(v)] <- "NA"; v }
   rows$all_common_names <- vapply(split_list(rows$taxon), function(l) paste(lookup_cn(l), collapse = "; "), "")
 
@@ -191,9 +193,9 @@ for (m in names(cfg)) {
     g <- compose_group_name(nmv, rows$name[r]); carry[r, "common_name"] <- g[["name"]]; carry[r, "common_name_broad"] <- g[["name"]]   # a group the amplicon cannot split is its own broad name
     name_src[r] <- "generated from members"; gen_basis[r] <- g[["basis"]]
   }
-  res <- bind_cols(rows[c("asv", "name", "taxon", "all_common_names")], as_tibble(carry)); res$name_source <- name_src
+  res <- bind_cols(rows[c("asv", "name", "taxon")], as_tibble(carry)); res$name_source <- name_src
   if (m == "trnL") res$taxa_number <- as.character(rows$n_taxa)
-  col_order <- c("asv", "name", "taxon", "all_common_names", "common_name", "common_name_broad", "family", if (m == "trnL") c("taxa_number", "Notes", "genus", "genus_common_name"), "name_source")
+  col_order <- c("asv", "name", "taxon", "common_name", "common_name_broad", "family", if (m == "trnL") c("taxa_number", "Notes", "genus", "genus_common_name"), "name_source")
   res <- res[, col_order]
   man_keep <- manual_i[!man_covered]                       # manual rows no generated row contains: keep as they were
   if (length(man_keep)) res <- bind_rows(res, mutate(old[man_keep, col_order], across(everything(), as.character)))
@@ -204,14 +206,15 @@ for (m in names(cfg)) {
   new_sp  <- setdiff(unlist(split_list(rows$taxon)), unlist(old_sp))
   draft <- vapply(seq_len(nrow(res)), function(r) { if (r > nrow(rows)) return(""); labs <- split_list(rows$taxon[r])[[1]]
     cn <- unname(lookup_cn(labs)); cn <- unique(cn[cn != "NA"]); if (length(cn) == 1) cn else "" }, "")
-  review <- res[unnamed, c("row", "name", "taxon", "all_common_names")] |>
-    mutate(draft_common_name = draft[unnamed], species_new_since_previous_file = vapply(split_list(taxon), function(l) all(l %in% new_sp), TRUE),
+  review <- res[unnamed, c("row", "name", "taxon")] |>
+    mutate(all_common_names = rows$all_common_names[which(unnamed)], draft_common_name = draft[unnamed], species_new_since_previous_file = vapply(split_list(taxon), function(l) all(l %in% new_sp), TRUE),
            carried_empty = basis[unnamed] != "none", asv = res$asv[unnamed])
   idx_gen <- which(!is.na(gen_basis))
   generated <- tibble(row = res$row[idx_gen], name = res$name[idx_gen], taxon = res$taxon[idx_gen], common_name = res$common_name[idx_gen], basis = gen_basis[idx_gen])
   ## common_name_broad is the broad name for plotting; common_name is the fine one. A row that has the fine name
   ## and no broad one is listed, so it is never left blank by accident (assign_common_names() would give it no broad name).
-  needs_broad <- res[res$common_name != "" & res$common_name_broad == "", c("row", "name", "taxon", "all_common_names", "common_name", "family", "name_source")]
+  nb <- which(res$common_name != "" & res$common_name_broad == "")
+  needs_broad <- tibble(res[nb, c("row", "name", "taxon")], all_common_names = rows$all_common_names[nb], res[nb, c("common_name", "family", "name_source")])
   ## Indistinguishable groups (code/Indistinguishable groups.R, which runs first): species the amplicon cannot
   ## tell apart. A row's name can only be right for the species in the row, so every named row whose group
   ## reaches species outside it is listed. FLAG ONLY: a curated name is never replaced by a group name.

@@ -46,6 +46,7 @@ Osteomugil speigleri,,1,mullet,speigler's mullet,low,your decision applied,,,Spe
 Pampus cinereus,,1,butterfish,grey pomfret,low,your decision applied,,,Grey pomfret,https://www.fishbase.se/summary/Pampus-cinereus.html,,,grey pomfret,GBIF and FishBase agree,grey pomfret
 Paracaesio xanthurus,,1,snapper,yellowtail blue snapper,low,your decision applied,false fusilier | southern fusilier | yellowback fusilier | pedley's fusilier | yellowtail fusilier,"GBIF match type FUZZY -> Paracaesio xanthura (Bleeker, 1869)",Yellowtail blue snapper,https://www.fishbase.se/summary/Paracaesio-xanthurus.html,yellowback fusilier | southern fusilier | yellowtail blue snapper,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=168970,yellowtail blue snapper,"GBIF, FishBase and ITIS agree",yellowtail blue snapper
 Pimelodus ornatus,,2,katvis,ornate pim,,your decision applied,,bad GBIF name replaced,,,,,,,ornate pim
+Polyspina piosae,,1,crab,orange-barred pufferfish,high,your decision applied,orangebarred pufferfish | orangebarred puffer,,,,,,,,pufferfish
 Pseudocheilinus hexataenia,,1,pyjama,sixline wrasse,,your decision applied,,bad GBIF name replaced,,,,,,,sixline wrasse
 Pusa caspica,,1,seal,caspian seal,high,your decision applied,,,,,Caspian Seal,https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=622019,caspian seal,GBIF and ITIS agree,caspian seal
 Scophthalmus maximus,,1,turbot,britt,high,your decision applied,breet | butt,,,,,,,,turbot

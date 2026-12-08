@@ -323,8 +323,7 @@ One file per marker (`trnL common names.csv`, `12S common names.csv`), as
 read by `assign_common_names()` in the lab's analysis code. Each row is one
 distinct reference amplicon: `asv` (the amplicon, primer sites included),
 `name` (the lowest taxon shared by every record with that amplicon),
-`taxon` (their species labels, separated by `; `), `all_common_names`
-(their common names from `human-foods.csv`, for reference only), the
+`taxon` (their species labels, separated by `; `), the
 hand-curated `common_name`, the fine-grained name an analysis displays
 (one species, or the species the amplicon cannot tell apart), and
 `common_name_broad`, a broader name for plotting (several fine names may
@@ -332,8 +331,8 @@ share one, such as "catfish"), with `family`, `Notes` and genus-level
 columns (`genus_common_name` in the trnL file). A row of several species
 with no curated name gets one built from the members' common names,
 marked `generated from members` in `name_source`. An empty `common_name`
-means no name; 41% of the trnL and 34% of the 12S
-reference amplicons are in that state, almost all of them single-species
+means no name; 39% of the trnL and 15% of the 12S
+reference amplicons are in that state, all of them single-species
 rows. The folder's README describes the columns and how the files are
 rebuilt from a release, carrying the curated names forward.
 
@@ -635,9 +634,9 @@ Relative to the 2025 databases (as described for 2026.08):
     (for 12SV5, comparison of the whole 12S gene). Other mislabelled records
     may remain wherever they do not share an amplicon with a record from
     another family.
--   **Common names are incomplete.** 41% of the trnL and 34% of the 12S
+-   **Common names are incomplete.** 39% of the trnL and 15% of the 12S
     reference amplicons have no `common_name` in `common-names/`,
-    almost all of them single-species rows; some carried names may no
+    all of them single-species rows; some carried names may no
     longer cover every species that now shares the amplicon, and generated
     names (`name_source`) list only the members that have a common name.
 -   **12SV5 assignment is stochastic.** `dada2::assignTaxonomy()` uses
@@ -705,7 +704,7 @@ Or train a naive Bayes classifier with
 ### Common names and species that share an amplicon
 
 ``` r
-# Common names: add a common_name to each ASV of a phyloseq object
+# Common names: add common_name and common_name_broad to each ASV of a phyloseq object
 ps <- assign_common_names(ps, "common-names/12S common names.csv")
 
 # Agglomerate 12SV5 results to the rank the amplicon can resolve
@@ -714,7 +713,9 @@ map <- read.csv("indistinguishable-groups/12SV5_rank_collapse_map_v2026.12.csv")
 
 `assign_common_names()` and the agglomeration helper
 (`code/functions/collapse_to_group_rank.R`) are in the GitHub repository
-and the lab's analysis code.
+and the lab's analysis code. These common-name files need the version of
+`assign_common_names()` that reads the new column names (December 2026);
+older versions look for `conventional_name` and cannot use them.
 
 ### Extending the databases
 

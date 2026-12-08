@@ -1,6 +1,6 @@
 # Common names for reference amplicons
 
-The two files here are read by `assign_common_names()` (in the analysis repos' `Functions/`) to put a common name on each ASV. Rebuilt for release v2026.12 by [`code/Common names.R`](../../../code/Common%20names.R) (BINF-232).
+The two files here are read by `assign_common_names()` (in the analysis repos' `Functions/`) to put a common name on each ASV. Rebuilt for release v2026.12 by [`code/Common names.R`](../../../code/Common%20names.R).
 
 ```bash
 Rscript "code/Common names.R" . _v2026.12          # write the files and the review lists
@@ -14,10 +14,12 @@ The columns were renamed so the file matches the phyloseq output, where `assign_
 
 | Until v2026.11 | Now |
 |---|---|
-| `common_name` (every species' name from the food list; never read by the function) | `all_common_names` |
+| `common_name` (every species' name from the food list; never read by the function) | *(removed)* |
 | `conventional_name` (hand-curated, what the function read) | `common_name` |
 | *(none)* | `common_name_broad` |
 | `genus_conventional_name` (trnL) | `genus_common_name` |
+
+The list of every species' name is not in the files: nothing read it. It is still built from the food list on each run and shown as `all_common_names` in two review lists (`<marker>_rows_needing_names.csv` and `<marker>_rows_needing_common_name_broad.csv`).
 
 `code/Common names.R` reads a previous file in the old layout through this mapping, so earlier releases still carry forward. **The copies of `assign_common_names()` released before this change read `conventional_name` and cannot use these files**; the function still has to be updated (not done yet) to read the new layout, and should keep accepting the old one, recognised by its `conventional_name` column.
 
@@ -39,7 +41,6 @@ One row per **distinct reference amplicon** (the full amplicon, primer sites inc
 | `asv` | script | The reference amplicon |
 | `name` | script | Lowest taxon shared by every record with this amplicon |
 | `taxon` | script | The species (and subspecies) labels with this amplicon, joined by `; ` |
-| `all_common_names` | script | The common name of every species in `taxon`, from `data/inputs/human-foods.csv` (`NA` where there is none). For reference: `assign_common_names()` does not read it |
 | `taxa_number` (trnL) | script | Number of labels in `taxon` |
 | `common_name` | **hand, carried**, or generated | The **fine-grained** name: one species, or the species this amplicon cannot tell apart. This is what `assign_common_names()` copies into the phyloseq `common_name` column. Empty means no name |
 | `common_name_broad` | **hand, carried**, or generated | The **broad** name for plotting ("catfish", "wrasse"); several fine names may share one. A species the amplicon can tell apart keeps its own `common_name`, and the grouping is done here instead. For rows whose `common_name` is already a broad curated name, the two are the same. Empty with a `common_name` set means the broad name is still to be decided (listed in `review/<marker>_rows_needing_common_name_broad.csv`). **Not yet added to the phyloseq by `assign_common_names()`**: that needs a change in foodseq.tools |
@@ -67,7 +68,7 @@ It applies a name only at high or medium confidence (the GBIF match is exact, an
 
 ### Names generated from the members
 
-A row of several species (species that cannot be told apart with this amplicon) with no curated name gets one built from the members' common names, by the rule in `code/functions/compose_group_name.R`, the same rule that names the groups in `data/outputs/indistinguishable-groups/`: a shared name or last word where the members agree, otherwise their names listed ("shad, menhaden, herring, alewife, and american shad"), cut to six with "and other <taxon>" when there are more. `name_source` is `generated from members` for these rows, they are listed in `review/<marker>_generated_names.csv` with the rule that applied, and they are **re-derived on every run and never carried forward**, so they follow the species list and are not mistaken for curation. To replace one, write the name in `common_name` and set `name_source` to `curated`.
+A row of several species (species that cannot be told apart with this amplicon) with no curated name gets one built from the members' common names (from the food list, else the `common_name` of the species' own single-species row), by the rule in `code/functions/compose_group_name.R`, the same rule that names the groups in `data/outputs/indistinguishable-groups/`: a shared name or last word where the members agree, otherwise their names listed ("shad, menhaden, herring, alewife, and american shad"), cut to six with "and other <taxon>" when there are more. `name_source` is `generated from members` for these rows, they are listed in `review/<marker>_generated_names.csv` with the rule that applied, and they are **re-derived on every run and never carried forward**, so they follow the species list and are not mistaken for curation. To replace one, write the name in `common_name` and set `name_source` to `curated`.
 
 ### Names follow the exact sequence, not the species groups
 
@@ -81,7 +82,7 @@ The 147 rows flagged `fix` or `check` in `review/shorthand_review_2026-12-01.csv
 * Integrated Taxonomic Information System (ITIS). https://www.itis.gov, https://doi.org/10.5066/F7KH0KBK (retrieved 2026-12-07).
 * U.S. Food and Drug Administration. The Seafood List, updated August 2026. https://www.hfpappexternal.fda.gov/scripts/fdcc/index.cfm?set=SeafoodList (accessed 2026-12-07). It lists very few of these species.
 
-### Names that included the wrong taxa (BINF-248, 2026-12-08)
+### Names that included the wrong taxa (2026-12-08)
 
 These names claimed a food that the row's species do not include, or were misspelled. Both `common_name` and `common_name_broad` were changed, except where noted.
 
@@ -105,6 +106,33 @@ These names claimed a food that the row's species do not include, or were misspe
 | 12S | *Paranthias colonus; P. furcifer* (fine name only; broad stays "sea bass") | sea bass | creolefish | ITIS TSN 551113, 167838; FDA Seafood List common names |
 
 The FDA Seafood List gives "Carp" as the acceptable **market** name for these suckers, pikeminnows, ziege and rudd. We follow the species' common name instead, because they are not carps. `data/inputs/human-foods.csv` was changed to match (also *Ptychocheilus grandis*, "annatto" and "chinese mesona"), with a note on the fish entries.
+
+### Further 12S name fixes (2026-12-08)
+
+An automated screen found these names claiming a species or group that the row's species do not belong to. The rows and the reason for each are in `review/12S_names_to_check_2026-12-08.csv`. ITIS numbers are TSNs; "FDA" is the common name in the FDA Seafood List.
+
+| Species in the row | `common_name` / `common_name_broad` was | Now | Source |
+|---|---|---|---|
+| *Hypomesus transpacificus* | delta smelt / surf smelt | delta smelt / smelt | ITIS 162032; FDA |
+| *Delphinus capensis* | common dolphin and pantropical spotted dolphin | long-beaked common dolphin / dolphin | ITIS 555654 |
+| *Pseudorca crassidens* | Irrawaddy dolphin and false killer whale | false killer whale / dolphin | ITIS 180463 |
+| *Alopias superciliosus* | bigeye thresher and shortfin mako | bigeye thresher | ITIS 159921; FDA |
+| *Opsanus beta* | gulf toadfish / oyster toadfish | gulf toadfish / toadfish | ITIS 164424; FDA |
+| *Polyspina piosae* | crab | pufferfish | family Tetraodontidae (ITIS 646309 has no English name; GBIF lists "orange-barred pufferfish", not used) |
+| *Abudefduf sordidus* (2 rows) | blackspot sergeant / surgeonfish | blackspot sergeant / damselfish | ITIS 170049; FDA |
+| *Bubalus bubalis* | water buffalo and goat | water buffalo | ITIS 552476 |
+| *Euthynnus alletteratus* | little tunny / kawakawa and skipjack tuna | little tunny / tuna | ITIS 172402 |
+| *Euthynnus alletteratus; E. lineatus* | kawakawa and skipjack tuna | little tunny and black skipjack / tuna | ITIS 172402, 172405; FDA |
+| *Gadus finnmarchicus; G. macrocephalus; G. ogac* | Alaska pollock, Pacific cod, Atlantic cod, and haddock | Alaska pollock and Pacific cod / cod and pollock | ITIS 164711, 164717; "Alaska pollock" kept from the earlier name (*G. finnmarchicus* is not in ITIS or FDA) |
+| *Ctenopharyngodon idella* | grass carp and silver carp | grass carp | ITIS 163537; FDA |
+| *Barbonymus schwanefeldii* | tinfoil barb / mud carp; bata | tinfoil barb / barb | the species' own name (not in ITIS or FDA) |
+| *Perca fluviatilis; Sander canadensis* | European perch, sauger, and zander | European perch and sauger | ITIS 168470, 650171; FDA |
+| *Lepomis gibbosus; L. microlophus* | sunfish; bluegill | pumpkinseed and redear sunfish / sunfish | ITIS 168144, 168154; FDA |
+| *Lepomis gibbosus* | pumpkinseed / sunfish; bluegill | pumpkinseed / sunfish | ITIS 168144; FDA |
+| *Pseudoplatystoma corruscans* | spotted sorubim / sorubi; caparari | spotted sorubim / catfish | FDA |
+| *Pseudoplatystoma tigrinum* | tiger catfish / sorubi; caparari | tiger catfish / catfish | FDA (as "Tiger Sorubim") |
+| *Oncorhynchus masou* and subspecies; *O. mykiss* | cutthroat trout, chum salmon, cherry salmon, and rainbow trout | cherry salmon and rainbow trout / salmon and trout | ITIS 161978, 161989; FDA |
+| *Caprodon schlegelii* | sunrise perch / grouper | sunrise perch / sea bass | FDA ("Schlegel's Red Bass") |
 
 ## Review lists (`review/`)
 

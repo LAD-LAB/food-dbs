@@ -52,4 +52,4 @@ Sebastes carnatus,12SV5,"Recovered 2026-09-03. July 2026 candidate; valid amplic
 Urophycis brasiliensis,12SV5,"Recovered 2026-09-03. July 2026 candidate; valid amplicon confirmed"
 Zenopsis conchifer,12SV5,"Recovered 2026-09-03. July 2026 candidate (was Zenopsis conchifera); valid amplicon confirmed"
 Mulloidichthys flavolineatus,12SV5,"Recovered 2026-11-12. Only reference record MH248237.1 was a snapper-type mislabel (omitted); mitogenomes OP035107.2 and PZ226842.1 are genuine Mullidae (98.4-98.7% to other Mulloidichthys over the whole 12S gene)"
-Mus musculus,12SV5,"Added 2026-11-12 (BINF-79). Not a food species: laboratory mouse, present in the 2022 reference. 441 records with the V5 primer pair, 20 retained after deduplication by taxon and sequence; PDB structure entries excluded"
+Mus musculus,12SV5,"Added 2026-11-12. Not a food species: laboratory mouse, present in the 2022 reference. 441 records with the V5 primer pair, 20 retained after deduplication by taxon and sequence; PDB structure entries excluded"
