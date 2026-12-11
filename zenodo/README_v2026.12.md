@@ -331,9 +331,9 @@ share one, such as "catfish"), with `family`, `Notes` and genus-level
 columns (`genus_common_name` in the trnL file). A row of several species
 with no curated name gets one built from the members' common names,
 marked `generated from members` in `name_source`. An empty `common_name`
-means no name; 39% of the trnL and 15% of the 12S
-reference amplicons are in that state, all of them single-species
-rows. The folder's README describes the columns and how the files are
+means no name; 2.6% of the trnL (29 of 1,101) and 7.6% of the 12S
+(183 of 2,421) reference amplicons are in that state, nearly all of them
+single-species rows. The folder's README describes the columns and how the files are
 rebuilt from a release, carrying the curated names forward.
 
 ### Species that share an amplicon (`indistinguishable-groups/`)
@@ -634,9 +634,9 @@ Relative to the 2025 databases (as described for 2026.08):
     (for 12SV5, comparison of the whole 12S gene). Other mislabelled records
     may remain wherever they do not share an amplicon with a record from
     another family.
--   **Common names are incomplete.** 39% of the trnL and 15% of the 12S
-    reference amplicons have no `common_name` in `common-names/`,
-    all of them single-species rows; some carried names may no
+-   **Common names are incomplete.** 2.6% of the trnL (29 rows) and 7.6% of the 12S
+    (183 rows) reference amplicons have no `common_name` in `common-names/`,
+    nearly all of them single-species rows; some carried names may no
     longer cover every species that now shares the amplicon, and generated
     names (`name_source`) list only the members that have a common name.
 -   **12SV5 assignment is stochastic.** `dada2::assignTaxonomy()` uses
