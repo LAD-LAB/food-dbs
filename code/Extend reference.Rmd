@@ -56,8 +56,8 @@ SOURCE <- "marker"
 # `data/outputs/coverage-recheck/CANDIDATES_*.csv` are in this format.
 ADDITIONS <- here('data', 'inputs', 'reference-additions.csv')
 
-IN_SUFFIX  <- "_v2026.11"      # reference being extended
-OUT_SUFFIX <- "_v2026.11_ext"  # what to write
+IN_SUFFIX  <- "_v2026.12"      # reference being extended
+OUT_SUFFIX <- "_v2026.12_ext"  # what to write
 
 # An NCBI API key lifts the rate limit from 3 to 10 requests/second.
 # rentrez::set_entrez_key("your_key_here")
@@ -75,7 +75,8 @@ cfg <- list(
     fwd     = DNAString("GGGCAATCCTGAGCCAA"),
     rev     = DNAString("CCATTGAGTCTCTGCACCTATC"),
     query   = "trnL",
-    phyla   = c("Streptophyta", "Cyanobacteriota")
+    phyla   = c("Streptophyta", "Cyanobacteriota"),
+    n_ranks = 10L
   ),
   `12SV5` = list(
     dir     = here('data', 'outputs', 'dada2-compatible', '12Sv5'),
@@ -84,7 +85,8 @@ cfg <- list(
     fwd     = DNAString("TAGAACAGGCTCCTCTAG"),
     rev     = DNAString("TTAGATACCCCACTATGC"),
     query   = "12S",
-    phyla   = c("Chordata")
+    phyla   = c("Chordata"),
+    n_ranks = 8L   # stops at subspecies; foodseq.tools::assignment_12S() expects 8
   )
 )[[MARKER]]
 
@@ -163,9 +165,17 @@ cat(length(raw), "records returned\n")
 # plastome query for that species returns it.
 omit_acc <- read_csv(here('data', 'inputs', 'omit-accessions.csv'), show_col_types = FALSE) |>
   filter(grepl(if (MARKER == "12SV5") "12SV5" else "trnLGH", markers)) |> pull(accession)
-raw_acc  <- sub("\\s.*$", "", names(raw))
+# query_ncbi() names start with ">", which must be stripped or no accession ever matches.
+raw_acc  <- sub("^>", "", sub("\\s.*$", "", names(raw)))
 cat(sum(raw_acc %in% omit_acc), "record(s) dropped because they are listed in omit-accessions.csv\n")
 raw <- raw[!(raw_acc %in% omit_acc)]
+
+# PDB structure entries ("Chain A, 12S mitochondrial rRNA") come back from the 12S query.
+# They are not sequencing records, and their accession ("pdb|7PNW|A") does not resolve
+# reliably to a taxon: the mouse mitoribosome 7PNW|A was resolved to Homo sapiens.
+is_pdb <- grepl("^pdb\\|", raw_acc[!(raw_acc %in% omit_acc)])
+cat(sum(is_pdb), "PDB structure record(s) dropped\n")
+raw <- raw[!is_pdb]
 
 amp <- find_primer_pair(raw, fwd = cfg$fwd, rev = cfg$rev)
 cat(length(amp), "contain the", MARKER, "primer pair\n")
@@ -272,6 +282,10 @@ merged <- bind_rows(
 ) |>
   arrange(taxon, accession)
 
+# keep each marker's number of ranks (12SV5 has no variety or forma fields)
+merged$lineage <- vapply(strsplit(merged$lineage, ";", fixed = TRUE),
+                         function(f) paste(f[seq_len(cfg$n_ranks)], collapse = ";"), "")
+
 cat(nrow(current), "+", nrow(new), "=", nrow(merged), "records\n")
 
 out <- DNAStringSet(merged$seq)
@@ -312,6 +326,43 @@ if (length(missed) > 0) {
 }
 ```
 
+# Update the common names
+
+The common-name files (`data/outputs/common-names/`) have one row per distinct reference amplicon, so the species just added have no row yet and `assign_common_names()` cannot name them. This first reruns `code/Indistinguishable groups.R` on the extended files, then rebuilds the file for the extended marker with `code/Common names.R`, which reads the groups table to flag names that cover fewer species than their group, carrying the hand-curated `common_name` column forward from the current file, and writes the lists to review to `data/outputs/common-names/review/`. It runs before the QC gate, whose check 12 fails if the file does not cover the reference. Set `UPDATE_COMMON_NAMES <- FALSE` to skip it. For 12S, `code/Fine common names.R` then gives single-species rows their own GBIF name where the curated one covers several species (`LOOKUP_FINE_NAMES`); check `review/12S_fine_names_gbif.csv`.
+
+The files change in place, so if the extension is abandoned afterwards, restore them with `git checkout -- data/outputs/common-names`.
+
+```{r common-names}
+UPDATE_COMMON_NAMES <- TRUE
+LOOKUP_FINE_NAMES   <- TRUE   # 12S only: own GBIF name for species whose curated one covers several
+
+if (UPDATE_COMMON_NAMES) {
+  # Groups first: Common names.R reads the groups table to flag names that claim more than the amplicon can tell apart.
+  # Markers with no files for OUT_SUFFIX are skipped.
+  ig <- system2("Rscript",
+                c(shQuote(here("code", "Indistinguishable groups.R")), shQuote(here()), OUT_SUFFIX),
+                stdout = TRUE, stderr = TRUE)
+  cat(tail(ig, 8), sep = "\n")
+  if (!is.null(attr(ig, "status")) && attr(ig, "status") != 0)
+    warning("Indistinguishable groups.R failed - the groups tables are stale and the name-vs-group flags will be too. Run it by hand before shipping.")
+  cn <- system2("Rscript",
+                c(shQuote(here("code", "Common names.R")), shQuote(here()), OUT_SUFFIX,
+                  paste0("--marker=", if (MARKER == "12SV5") "12S" else "trnL")),
+                stdout = TRUE, stderr = TRUE)
+  cat(tail(cn, 25), sep = "\n")
+  if (!is.null(attr(cn, "status")) && attr(cn, "status") != 0)
+    warning("Common names.R failed - the common-name files were not updated. Run it by hand before shipping.")
+  if (LOOKUP_FINE_NAMES && MARKER == "12SV5") {
+    fn <- system2("Rscript",
+                  c(shQuote(here("code", "Fine common names.R")), shQuote(here())),
+                  stdout = TRUE, stderr = TRUE)
+    cat(tail(fn, 12), sep = "\n")
+    if (!is.null(attr(fn, "status")) && attr(fn, "status") != 0)
+      warning("Fine common names.R failed - new rows keep their broad names. Run it by hand before shipping.")
+  }
+}
+```
+
 # Verify before shipping
 
 Run the QC gate against the extended pair. It compares them to the reference you extended, so the record count should rise by exactly what was added and every other check should pass.
@@ -320,7 +371,7 @@ The 4th argument restricts the gate to the marker you extended. Without it the g
 
 ```{r qc-gate, eval = FALSE}
 # From a shell, at the repo root:
-#   Rscript code/qc_reference_build.R . _v2026.11_ext _v2026.11 trnL
+#   Rscript code/qc_reference_build.R . _v2026.12_ext _v2026.12 trnL
 ```
 
 ```{r qc-gate-run}

@@ -1,0 +1,166 @@
+row,name,common_name,name_source,taxon,group_id,n_species_in_group,n_species_outside_row,species_outside_row,group_suggested_name
+8,Hyporthodus acanthistius,rooster hind,sourced from GBIF,Hyporthodus acanthistius,12SV5_G108,2,1,Plectropomus leopardus,grouper
+9,Plectropomus leopardus,leopard coral trout,sourced from GBIF,Plectropomus leopardus,12SV5_G108,2,1,Hyporthodus acanthistius,grouper
+10,Plectropomus leopardus,leopard coral trout,sourced from GBIF,Plectropomus leopardus,12SV5_G108,2,1,Hyporthodus acanthistius,grouper
+19,Osmerus mordax,american smelt,sourced from GBIF,Osmerus mordax,12SV5_G130,2,1,Thaleichthys pacificus,smelt
+26,Lethenteron mitsukurii,Northern Japanese brook lamprey,curated,Lethenteron mitsukurii,12SV5_G113,2,1,Lethenteron camtschaticum,Lethenteron (genus)
+32,Opsanus tau,oyster toadfish,curated,Opsanus tau,12SV5_G128,2,1,Opsanus beta,toadfish
+136,Aethalodelphis obliquidens,dolphin,curated,Aethalodelphis obliquidens,12SV5_G049,2,1,Cephalorhynchus heavisidii,Delphinidae (family)
+165,Cystophora cristata,hooded seal,curated,Cystophora cristata,12SV5_G083,2,1,Pusa caspica,Phocidae (family)
+179,Scomberomorus cavalla,king mackerel,curated,Scomberomorus cavalla,12SV5_G144,2,1,Scomberomorus commerson,mackerel
+186,Sardinella aurita,round sardinella,sourced from GBIF,Sardinella aurita,12SV5_G042,3,2,Sardinella brasiliensis; Sardinella longiceps,sardine
+221,Cephalopholis miniata,coral hind,sourced from GBIF,Cephalopholis miniata,12SV5_G069,2,1,Cephalopholis spiloparaea,grouper
+226,Cephalopholis sonnerati,tomato hind,sourced from GBIF,Cephalopholis sonnerati,12SV5_G070,2,1,Cephalopholis urodeta,grouper
+239,Anas crecca crecca,Eurasian teal,curated,Anas crecca crecca,12SV5_G055,2,1,Anas platyrhynchos,mallard duck
+240,Anas platyrhynchos,mallard,curated,Anas platyrhynchos,12SV5_G055,2,1,Anas crecca,mallard duck
+241,Anas platyrhynchos,mallard,curated,Anas platyrhynchos,12SV5_G055,2,1,Anas crecca,mallard duck
+261,Anas platyrhynchos,mallard,curated,Anas platyrhynchos,12SV5_G055,2,1,Anas crecca,mallard duck
+276,Cheilinus oxycephalus,point-head maori wrasse,sourced from GBIF,Cheilinus oxycephalus,12SV5_G073,2,1,Cheilinus chlorourus,Cheilinus (genus)
+294,Opsanus beta,gulf toadfish,sourced from GBIF,Opsanus beta,12SV5_G128,2,1,Opsanus tau,toadfish
+313,Thunnus maccoyii,southern bluefin tuna,curated,Thunnus maccoyii,12SV5_G005,8,7,Katsuwonus pelamis; Thunnus alalunga; Thunnus atlanticus; Thunnus obesus; Thunnus orientalis; Thunnus thynnus; Thunnus tonggol,tuna
+315,Mugil platanus,lebranche mullet,curated,Mugil platanus,12SV5_G123,2,1,Mugil liza,mullet
+323,Paralabrax clathratus,kelp bass,sourced from GBIF,Paralabrax clathratus,12SV5_G132,2,1,Serranus scriba,sea bass and leathered perch
+324,Serranus scriba,leathered perch,curated,Serranus scriba,12SV5_G132,2,1,Paralabrax clathratus,sea bass and leathered perch
+329,Serranus phoebe,tattler bass,curated,Serranus phoebe,12SV5_G148,2,1,Serranus maytagi,Serranus (genus)
+354,Cephalorhynchus heavisidii,heaviside's dolphin,curated,Cephalorhynchus heavisidii,12SV5_G049,2,1,Aethalodelphis obliquidens,Delphinidae (family)
+378,Cervus elaphus,red deer,curated,Cervus elaphus,12SV5_G071,2,1,Cervus canadensis,elk and red deer
+427,Pusa caspica,caspian seal,curated,Pusa caspica,12SV5_G083,2,1,Cystophora cristata,Phocidae (family)
+466,Epinephelus fasciatus,blacktip grouper,sourced from GBIF,Epinephelus fasciatus,12SV5_G090,2,1,Epinephelus chlorostigma,grouper
+467,Epinephelus fasciatus,blacktip grouper,sourced from GBIF,Epinephelus fasciatus,12SV5_G090,2,1,Epinephelus chlorostigma,grouper
+557,Chlorurus sp.,parrotfish,curated,Chlorurus sp.,12SV5_G074,2,1,Chlorurus bowersi,Chlorurus (genus)
+565,Sander canadensis,sauger,curated,Sander canadensis,12SV5_G135,2,1,Perca fluviatilis,sauger and common perch
+583,Thunnus thynnus,atlantic bluefin tuna,sourced from GBIF,Thunnus thynnus,12SV5_G005,8,7,Katsuwonus pelamis; Thunnus alalunga; Thunnus atlanticus; Thunnus maccoyii; Thunnus obesus; Thunnus orientalis; Thunnus tonggol,tuna
+584,Thunnus alalunga,albacore,curated,Thunnus alalunga,12SV5_G005,8,7,Katsuwonus pelamis; Thunnus atlanticus; Thunnus maccoyii; Thunnus obesus; Thunnus orientalis; Thunnus thynnus; Thunnus tonggol,tuna
+585,Katsuwonus pelamis,skipjack tuna,curated,Katsuwonus pelamis,12SV5_G005,8,7,Thunnus alalunga; Thunnus atlanticus; Thunnus maccoyii; Thunnus obesus; Thunnus orientalis; Thunnus thynnus; Thunnus tonggol,tuna
+586,Thunnus,bigeye tuna and longtail tuna,curated,Thunnus obesus; Thunnus tonggol,12SV5_G005,8,6,Katsuwonus pelamis; Thunnus alalunga; Thunnus atlanticus; Thunnus maccoyii; Thunnus orientalis; Thunnus thynnus,tuna
+588,Thunnus alalunga,albacore,curated,Thunnus alalunga,12SV5_G005,8,7,Katsuwonus pelamis; Thunnus atlanticus; Thunnus maccoyii; Thunnus obesus; Thunnus orientalis; Thunnus thynnus; Thunnus tonggol,tuna
+589,Thunnus,tuna,curated,Thunnus atlanticus; Thunnus orientalis; Thunnus thynnus; Thunnus tonggol,12SV5_G005,8,4,Katsuwonus pelamis; Thunnus alalunga; Thunnus maccoyii; Thunnus obesus,tuna
+592,Auxis rochei,bullet tuna,sourced from GBIF,Auxis rochei,12SV5_G022,3,2,Allothunnus fallai; Sarda sarda,tuna and bonito
+598,Euthynnus affinis,kawakawa,curated,Euthynnus affinis,12SV5_G099,2,1,Thunnus albacares,tuna
+599,Thunnus albacares,yellowfin tuna,curated,Thunnus albacares,12SV5_G099,2,1,Euthynnus affinis,tuna
+600,Euthynnus alletteratus,little tunny,sourced from GBIF,Euthynnus alletteratus,12SV5_G100,2,1,Euthynnus lineatus,tuna
+630,Labeo catla,catla,curated,Labeo catla,12SV5_G110,2,1,Labeo rohita,catla and roho labeo
+647,Eleginus gracilis,saffron cod,sourced from GBIF,Eleginus gracilis,12SV5_G088,2,1,Microgadus proximus,cod and tomcod
+699,Microgadus proximus,cod; tomcod,curated,Microgadus proximus,12SV5_G088,2,1,Eleginus gracilis,cod and tomcod
+702,Eleginus gracilis,saffron cod,sourced from GBIF,Eleginus gracilis,12SV5_G088,2,1,Microgadus proximus,cod and tomcod
+704,Eleginus gracilis,saffron cod,sourced from GBIF,Eleginus gracilis,12SV5_G088,2,1,Microgadus proximus,cod and tomcod
+720,Sebastes,Pacific ocean perch,curated,Sebastes alutus; Sebastes zacentrus,12SV5_G001,45,43,Sebastes aleutianus; Sebastes auriculatus; Sebastes aurora; Sebastes babcocki; Sebastes brevispinis; Sebastes caurinus; Sebastes ciliatus; Sebastes constellatus; Sebastes crameri; Sebastes dallii; Sebastes diploproa; Sebastes elongatus; Sebastes emphaeus; Sebastes entomelas; Sebastes eos,"rockfish, ocean perch, bocaccio, rose fish, widow rockfish, acadian redfish, and other Sebastes"
+721,Sebastes,rockfish,curated,Sebastes aleutianus; Sebastes aurora; Sebastes babcocki; Sebastes brevispinis; Sebastes ciliatus; Sebastes crameri; Sebastes diploproa; Sebastes emphaeus; Sebastes entomelas; Sebastes eos; Sebastes flavidus; Sebastes goodei; Sebastes helvomaculatus; Sebastes macdonaldi; Sebastes melanops; Sebastes miniatus; Sebastes mystinus; Sebastes paucispinis; Sebastes pinniger; Sebastes polyspinis; Sebastes proriger; Sebastes reedi; Sebastes rosenblatti; Sebastes ruberrimus; Sebastes rubrivinctus; Sebastes simulator; Sebastes variabilis; Sebastes variegatus; Sebastes zacentrus,12SV5_G001,45,16,Sebastes alutus; Sebastes auriculatus; Sebastes caurinus; Sebastes constellatus; Sebastes dallii; Sebastes elongatus; Sebastes fasciatus; Sebastes jordani; Sebastes maliger; Sebastes mentella; Sebastes nebulosus; Sebastes norvegicus; Sebastes rosaceus; Sebastes saxicola; Sebastes umbrosus,"rockfish, ocean perch, bocaccio, rose fish, widow rockfish, acadian redfish, and other Sebastes"
+722,Sebastes,rockfish,curated,Sebastes constellatus; Sebastes fasciatus; Sebastes goodei; Sebastes mentella; Sebastes norvegicus; Sebastes rosaceus; Sebastes umbrosus; Sebastes viviparus,12SV5_G001,45,37,Sebastes aleutianus; Sebastes alutus; Sebastes auriculatus; Sebastes aurora; Sebastes babcocki; Sebastes brevispinis; Sebastes caurinus; Sebastes ciliatus; Sebastes crameri; Sebastes dallii; Sebastes diploproa; Sebastes elongatus; Sebastes emphaeus; Sebastes entomelas; Sebastes eos,"rockfish, ocean perch, bocaccio, rose fish, widow rockfish, acadian redfish, and other Sebastes"
+723,Sebastes,rockfish,curated,Sebastes auriculatus; Sebastes caurinus; Sebastes dallii; Sebastes elongatus; Sebastes maliger; Sebastes nebulosus; Sebastes polyspinis,12SV5_G001,45,38,Sebastes aleutianus; Sebastes alutus; Sebastes aurora; Sebastes babcocki; Sebastes brevispinis; Sebastes ciliatus; Sebastes constellatus; Sebastes crameri; Sebastes diploproa; Sebastes emphaeus; Sebastes entomelas; Sebastes eos; Sebastes fasciatus; Sebastes flavidus; Sebastes goodei,"rockfish, ocean perch, bocaccio, rose fish, widow rockfish, acadian redfish, and other Sebastes"
+728,Sebastes,rockfish,curated,Sebastes jordani; Sebastes paucispinis,12SV5_G001,45,43,Sebastes aleutianus; Sebastes alutus; Sebastes auriculatus; Sebastes aurora; Sebastes babcocki; Sebastes brevispinis; Sebastes caurinus; Sebastes ciliatus; Sebastes constellatus; Sebastes crameri; Sebastes dallii; Sebastes diploproa; Sebastes elongatus; Sebastes emphaeus; Sebastes entomelas,"rockfish, ocean perch, bocaccio, rose fish, widow rockfish, acadian redfish, and other Sebastes"
+729,Sebastes,rockfish,curated,Sebastes maliger; Sebastes saxicola,12SV5_G001,45,43,Sebastes aleutianus; Sebastes alutus; Sebastes auriculatus; Sebastes aurora; Sebastes babcocki; Sebastes brevispinis; Sebastes caurinus; Sebastes ciliatus; Sebastes constellatus; Sebastes crameri; Sebastes dallii; Sebastes diploproa; Sebastes elongatus; Sebastes emphaeus; Sebastes entomelas,"rockfish, ocean perch, bocaccio, rose fish, widow rockfish, acadian redfish, and other Sebastes"
+738,Lethrinus harak,thumbprint emperor,sourced from GBIF,Lethrinus harak,12SV5_G114,2,1,Lethrinus nebulosus,emperor
+745,Netuma thalassina,giant whiskered fish,curated,Netuma thalassina,12SV5_G059,2,1,Arius maculatus,giant whiskered fish
+787,Sardinella,sardine,curated,Sardinella brasiliensis; Sardinella longiceps,12SV5_G042,3,1,Sardinella aurita,sardine
+819,Harengula jaguana,scaled sardine,sourced from GBIF,Harengula jaguana,12SV5_G104,2,1,Harengula clupeola,sardine
+847,Sardinella longiceps,indian oil sardine,sourced from GBIF,Sardinella longiceps,12SV5_G042,3,2,Sardinella aurita; Sardinella brasiliensis,sardine
+867,Cirrhinus molitorella,mud carp,curated,Cirrhinus molitorella,12SV5_G076,2,1,Labeo bata,bata and mud carp
+910,Engraulis encrasicolus,European anchovy,curated,Engraulis encrasicolus,12SV5_G016,4,3,Engraulis australis; Engraulis eurystole; Engraulis japonicus,"anchovy, european anchovy, and japanese anchoby"
+974,Nemipterus japonicus,japanese threadfin bream,sourced from GBIF,Nemipterus japonicus,12SV5_G125,2,1,Nemipterus virgatus,threadfin bream
+991,Alectis ciliaris,african pompano,sourced from GBIF,Alectis ciliaris,12SV5_G012,4,3,Carangoides otrynter; Uraspis helvola; Uraspis secunda,"jack, pompano, and threadfin"
+1003,Lepidorhombus boscii,four-spot megrim,sourced from GBIF,Lepidorhombus boscii,12SV5_G111,2,1,Lepidorhombus whiffiagonis,flounder
+1004,Lepidorhombus whiffiagonis,megrim,sourced from GBIF,Lepidorhombus whiffiagonis,12SV5_G111,2,1,Lepidorhombus boscii,flounder
+1009,Caranx,jack; trevally,curated,Caranx melampygus; Caranx sexfasciatus,12SV5_G025,3,1,Caranx latus,jack and trevally
+1058,Actinopteri,wrasse,curated,Coris aygula; Lutjanus kasmira,12SV5_G015,4,2,Lutjanus quinquelineatus; Lutjanus rufolineatus,snapper
+1059,Lutjanus monostigma,one-spot snapper,sourced from GBIF,Lutjanus monostigma,12SV5_G118,2,1,Lutjanus ophuysenii,snapper
+1062,Lutjanus rivulatus,blubberlip snapper,sourced from GBIF,Lutjanus rivulatus,12SV5_G120,2,1,Lutjanus stellatus,snapper
+1070,Lutjanus argentimaculatus,mangrove red snapper,sourced from GBIF,Lutjanus argentimaculatus,12SV5_G116,2,1,Lutjanus argentiventris,snapper
+1083,Lutjanus gibbus,humpback red snapper,sourced from GBIF,Lutjanus gibbus,12SV5_G020,4,3,Lutjanus erythropterus; Lutjanus malabaricus; Lutjanus sanguineus,snapper
+1088,Lutjanus,snapper,curated,Lutjanus erythropterus; Lutjanus gibbus,12SV5_G020,4,2,Lutjanus malabaricus; Lutjanus sanguineus,snapper
+1090,Polyprion americanus,atlantic wreckfish,sourced from GBIF,Polyprion americanus,12SV5_G136,2,1,Polyprion oxygeneios,sea bass and wreckfish
+1100,Lutjanus,snapper,curated,Lutjanus kasmira; Lutjanus quinquelineatus; Lutjanus rufolineatus,12SV5_G015,4,1,Coris aygula,snapper
+1168,Canthidermis maculata,rough triggerfish,sourced from GBIF,Canthidermis maculata,12SV5_G066,2,1,Canthidermis sufflamen,triggerfish
+1181,Anarhichas denticulatus,jelly cat,sourced from GBIF,Anarhichas denticulatus,12SV5_G054,2,1,Anarhichas minor,wolffish
+1188,Oreochromis niloticus,Nile tilapia,curated,Oreochromis niloticus,12SV5_G039,3,2,Oreochromis aureus; Sarotherodon melanotheron,tilapia
+1232,Plectorhinchus,grunt,curated,Plectorhinchus orientalis; Plectorhinchus vittatus,12SV5_G041,3,1,Plectorhinchus lineatus,grunt
+1233,Plectorhinchus,grunt,curated,Plectorhinchus lineatus; Plectorhinchus vittatus,12SV5_G041,3,1,Plectorhinchus orientalis,grunt
+1240,Kyphosus sectatrix,chub,curated,Kyphosus sectatrix,12SV5_G019,4,3,Kyphosus cinerascens; Kyphosus incisor; Kyphosus vaigiensis,"chub, drummer, and rudderfish"
+1286,Epinephelus malabaricus,malabar grouper,sourced from GBIF,Epinephelus malabaricus,12SV5_G095,2,1,Epinephelus tauvina,grouper
+1289,Haemulon,grunt,curated,Haemulon bonariense; Haemulon macrostomum,12SV5_G030,3,1,Haemulon parra,grunt
+1311,Haemulon,grunt,curated,Haemulon bonariense; Haemulon parra,12SV5_G030,3,1,Haemulon macrostomum,grunt
+1334,Actinopteri,white-spotted spinefoot,sourced from GBIF,Siganus canaliculatus,12SV5_G149,2,1,Siganus javus,spinefoot
+1388,Datnioides polota,silver tiger fish,sourced from GBIF,Datnioides polota,12SV5_G084,2,1,Datnioides pulcher,tripletail
+1390,Mugil liza,lebranche mullet,sourced from GBIF,Mugil liza,12SV5_G123,2,1,Mugil platanus,mullet
+1398,Actinopteri,barred surfperch,sourced from GBIF,Amphistichus argenteus,12SV5_G052,2,1,Hyperprosopon argenteum,surfperch
+1404,Moolgarda seheli,bluespot mullet,sourced from GBIF,Moolgarda seheli,12SV5_G122,2,1,Moolgarda crenilabis,mullet
+1424,Mugil liza,lebranche mullet,sourced from GBIF,Mugil liza,12SV5_G123,2,1,Mugil platanus,mullet
+1425,Mugil platanus,lebranche mullet,curated,Mugil platanus,12SV5_G123,2,1,Mugil liza,mullet
+1426,Mugil liza,lebranche mullet,sourced from GBIF,Mugil liza,12SV5_G123,2,1,Mugil platanus,mullet
+1427,Mugil liza,lebranche mullet,sourced from GBIF,Mugil liza,12SV5_G123,2,1,Mugil platanus,mullet
+1428,Mugil platanus,lebranche mullet,curated,Mugil platanus,12SV5_G123,2,1,Mugil liza,mullet
+1439,Mugil platanus,lebranche mullet,curated,Mugil platanus,12SV5_G123,2,1,Mugil liza,mullet
+1522,Caranx,jack; trevally,curated,Caranx latus; Caranx sexfasciatus,12SV5_G025,3,1,Caranx melampygus,jack and trevally
+1527,Carangidae,scad; jack mackerel,curated,Decapterus kurroides; Decapterus macarellus; Decapterus muroadsi; Trachurus japonicus; Trachurus lathami,12SV5_G009,6,1,Decapterus russelli,scad and jack mackerel
+1529,Decapterus russelli,indian scad,sourced from GBIF,Decapterus russelli,12SV5_G009,6,5,Decapterus kurroides; Decapterus macarellus; Decapterus muroadsi; Trachurus japonicus; Trachurus lathami,scad and jack mackerel
+1530,Decapterus,scad,curated,Decapterus macarellus; Decapterus russelli,12SV5_G009,6,4,Decapterus kurroides; Decapterus muroadsi; Trachurus japonicus; Trachurus lathami,scad and jack mackerel
+1531,Caranx latus,horse-eye jack,sourced from GBIF,Caranx latus,12SV5_G025,3,2,Caranx melampygus; Caranx sexfasciatus,jack and trevally
+1539,Caranx ignobilis,giant trevally,sourced from GBIF,Caranx ignobilis,12SV5_G024,3,2,Caranx caninus; Caranx lugubris,jack
+1541,Caranx ignobilis,giant trevally,sourced from GBIF,Caranx ignobilis,12SV5_G024,3,2,Caranx caninus; Caranx lugubris,jack
+1550,Pleuronectidae,american plaice; winter flounder,curated,Hippoglossoides platessoides; Pseudopleuronectes americanus,12SV5_G002,14,12,Isopsetta isolepis; Lepidopsetta bilineata; Lepidopsetta polyxystra; Limanda limanda; Liopsetta glacialis; Myzopsetta ferruginea; Myzopsetta proboscidea; Parophrys vetulus; Platichthys flesus; Pleuronectes platessa; Pleuronectes quadrituberculatus; Psettichthys melanostictus,"sole, flounder, plaice, english sole, american plaice, winter flounder, and other Pleuronectidae"
+1553,Hippoglossus hippoglossus,Atlantic halibut,curated,Hippoglossus hippoglossus,12SV5_G014,4,3,Clidoderma asperrimum; Hippoglossus stenolepis; Reinhardtius hippoglossoides,"halibut, sole, and greenland turbot"
+1554,Pleuronectidae,Greenland halibut,curated,Clidoderma asperrimum; Reinhardtius hippoglossoides,12SV5_G014,4,2,Hippoglossus hippoglossus; Hippoglossus stenolepis,"halibut, sole, and greenland turbot"
+1555,Pleuronectes platessa,plaice,sourced from GBIF,Pleuronectes platessa,12SV5_G002,14,13,Hippoglossoides platessoides; Isopsetta isolepis; Lepidopsetta bilineata; Lepidopsetta polyxystra; Limanda limanda; Liopsetta glacialis; Myzopsetta ferruginea; Myzopsetta proboscidea; Parophrys vetulus; Platichthys flesus; Pleuronectes quadrituberculatus; Psettichthys melanostictus; Pseudopleuronectes americanus,"sole, flounder, plaice, english sole, american plaice, winter flounder, and other Pleuronectidae"
+1556,Pleuronectidae,"sole, flounder, plaice, english sole, winter flounder, european flounder, and other Pleuronectidae",generated from members,Isopsetta isolepis; Lepidopsetta bilineata; Lepidopsetta polyxystra; Limanda limanda; Liopsetta glacialis; Myzopsetta ferruginea; Myzopsetta proboscidea; Parophrys vetulus; Platichthys flesus; Pleuronectes quadrituberculatus; Psettichthys melanostictus; Pseudopleuronectes americanus,12SV5_G002,14,2,Hippoglossoides platessoides; Pleuronectes platessa,"sole, flounder, plaice, english sole, american plaice, winter flounder, and other Pleuronectidae"
+1561,Hippoglossus,Atlantic halibut and Pacific halibut,curated,Hippoglossus hippoglossus; Hippoglossus stenolepis,12SV5_G014,4,2,Clidoderma asperrimum; Reinhardtius hippoglossoides,"halibut, sole, and greenland turbot"
+1569,Istiophoridae,marlin,curated,Istiompax indica; Makaira nigricans; Tetrapturus angustirostris; Tetrapturus pfluegeri,12SV5_G007,7,3,Istiophorus platypterus; Kajikia albida; Kajikia audax,"marlin, spearfish, sailfish, and pacific blue marlin"
+1570,Istiophoridae,marlin; sailfish,curated,Istiompax indica; Istiophorus platypterus; Kajikia albida; Kajikia audax,12SV5_G007,7,3,Makaira nigricans; Tetrapturus angustirostris; Tetrapturus pfluegeri,"marlin, spearfish, sailfish, and pacific blue marlin"
+1630,Carcharhinus,requiem shark,curated,Carcharhinus melanopterus; Carcharhinus obscurus,12SV5_G026,3,1,Carcharhinus perezii,shark
+1633,Carcharhinus obscurus,dusky shark,sourced from GBIF,Carcharhinus obscurus,12SV5_G026,3,2,Carcharhinus melanopterus; Carcharhinus perezii,shark
+1644,Lophius litulon,yellow goosefish,sourced from GBIF,Lophius litulon,12SV5_G033,3,2,Lophius budegassa; Lophius piscatorius,"angler, monkfish, and blackbellied angler"
+1649,Lutjanus sanguineus,humphead snapper,sourced from GBIF,Lutjanus sanguineus,12SV5_G020,4,3,Lutjanus erythropterus; Lutjanus gibbus; Lutjanus malabaricus,snapper
+1650,Lutjanus,snapper,curated,Lutjanus erythropterus; Lutjanus malabaricus; Lutjanus sanguineus,12SV5_G020,4,1,Lutjanus gibbus,snapper
+1655,Lutjanus,snapper,curated,Lutjanus erythropterus; Lutjanus malabaricus,12SV5_G020,4,2,Lutjanus gibbus; Lutjanus sanguineus,snapper
+1665,Actinopteri,sand seatrout,sourced from GBIF,Cynoscion arenarius,12SV5_G082,2,1,Cynoscion regalis,weakfish
+1666,Actinopteri,common weakfish,sourced from GBIF,Cynoscion regalis,12SV5_G082,2,1,Cynoscion arenarius,weakfish
+1679,Lophius piscatorius,angler,curated,Lophius piscatorius,12SV5_G033,3,2,Lophius budegassa; Lophius litulon,"angler, monkfish, and blackbellied angler"
+1680,Lophius,blackbellied angler; monkfish; angler,curated,Lophius budegassa; Lophius litulon,12SV5_G033,3,1,Lophius piscatorius,"angler, monkfish, and blackbellied angler"
+1694,Lepomis gibbosus,pumpkinseed,sourced from GBIF,Lepomis gibbosus,12SV5_G112,2,1,Lepomis microlophus,sunfish
+1700,Oreochromis niloticus,Nile tilapia,curated,Oreochromis niloticus,12SV5_G039,3,2,Oreochromis aureus; Sarotherodon melanotheron,tilapia
+1707,Epinephelus fuscoguttatus,brown-marbled grouper,sourced from GBIF,Epinephelus fuscoguttatus,12SV5_G092,2,1,Epinephelus polyphekadion,grouper
+1708,Epinephelus fuscoguttatus x Epinephelus lanceolatus,grouper,curated,Epinephelus fuscoguttatus x Epinephelus lanceolatus,12SV5_G092,2,1,Epinephelus polyphekadion,grouper
+1713,Epinephelus tauvina,greasy grouper,sourced from GBIF,Epinephelus tauvina,12SV5_G095,2,1,Epinephelus malabaricus,grouper
+1714,Epinephelus tauvina,greasy grouper,sourced from GBIF,Epinephelus tauvina,12SV5_G095,2,1,Epinephelus malabaricus,grouper
+1742,Serranidae,grouper,curated,Epinephelus marginatus; Mycteroperca bonaci; Mycteroperca microlepis,12SV5_G017,4,1,Mycteroperca interstitialis,grouper
+1743,Mycteroperca,grouper,curated,Mycteroperca bonaci; Mycteroperca interstitialis,12SV5_G017,4,2,Epinephelus marginatus; Mycteroperca microlepis,grouper
+1747,Epinephelus fuscoguttatus,brown-marbled grouper,sourced from GBIF,Epinephelus fuscoguttatus,12SV5_G092,2,1,Epinephelus polyphekadion,grouper
+1748,Epinephelus polyphekadion,camouflage grouper,sourced from GBIF,Epinephelus polyphekadion,12SV5_G092,2,1,Epinephelus fuscoguttatus,grouper
+1749,Epinephelus,grouper,curated,Epinephelus morrhua; Epinephelus poecilonotus,12SV5_G028,3,1,Epinephelus radiatus,grouper
+1750,Epinephelus radiatus,oblique-banded grouper,sourced from GBIF,Epinephelus radiatus,12SV5_G028,3,2,Epinephelus morrhua; Epinephelus poecilonotus,grouper
+1754,Epinephelus polyphekadion,camouflage grouper,sourced from GBIF,Epinephelus polyphekadion,12SV5_G092,2,1,Epinephelus fuscoguttatus,grouper
+1782,Epinephelus areolatus,areolate grouper,sourced from GBIF,Epinephelus areolatus,12SV5_G089,2,1,Epinephelus merra,grouper
+1786,Cephalopholis sonnerati,tomato hind,sourced from GBIF,Cephalopholis sonnerati,12SV5_G070,2,1,Cephalopholis urodeta,grouper
+1792,Epinephelus malabaricus,malabar grouper,sourced from GBIF,Epinephelus malabaricus,12SV5_G095,2,1,Epinephelus tauvina,grouper
+1800,Epinephelus maculatus,highfin grouper,sourced from GBIF,Epinephelus maculatus,12SV5_G093,2,1,Epinephelus longispinis,grouper
+1868,Pangasiidae,pangasius,curated,Pangasianodon hypophthalmus; Pangasius bocourti,12SV5_G040,3,1,Pangasius larnaudii,"swai, spot pangasius, and striped catfish"
+1869,Pangasianodon hypophthalmus,striped catfish,sourced from GBIF,Pangasianodon hypophthalmus,12SV5_G040,3,2,Pangasius bocourti; Pangasius larnaudii,"swai, spot pangasius, and striped catfish"
+1887,Pangasiidae,pangasius,curated,Pangasianodon hypophthalmus; Pangasius larnaudii,12SV5_G040,3,1,Pangasius bocourti,"swai, spot pangasius, and striped catfish"
+1926,Oncorhynchus mykiss,rainbow trout,curated,Oncorhynchus mykiss,12SV5_G127,2,1,Oncorhynchus masou,masu salmon and rainbow trout
+1959,Oncorhynchus mykiss,rainbow trout,curated,Oncorhynchus mykiss,12SV5_G127,2,1,Oncorhynchus masou,masu salmon and rainbow trout
+1963,Salvelinus,char,curated,Salvelinus malma lordi; Salvelinus namaycush,12SV5_G021,4,2,Salvelinus alpinus; Salvelinus fontinalis,trout and arctic char
+1965,Salvelinus,arctic char and brook trout,curated,Salvelinus alpinus; Salvelinus alpinus alpinus; Salvelinus alpinus erythrinus; Salvelinus fontinalis; Salvelinus malma; Salvelinus malma malma; Salvelinus malma miyabei,12SV5_G021,4,1,Salvelinus namaycush,trout and arctic char
+1966,Oncorhynchus mykiss newberrii,rainbow trout,curated,Oncorhynchus mykiss newberrii,12SV5_G127,2,1,Oncorhynchus masou,masu salmon and rainbow trout
+1972,Salmo trutta fario,salmon,curated,Salmo trutta fario,12SV5_G140,2,1,Salmo labrax,sea trout and black sea salmon
+1975,Coregonus lavaretus,common whitefish,curated,Coregonus lavaretus,12SV5_G006,7,6,Coregonus artedi; Coregonus clupeaformis; Coregonus maraena; Coregonus zenithicus; Prosopium cylindraceum; Prosopium williamsoni,"cisco, whitefish, and lake whitefish"
+1976,Salmonidae,cisco; lake whitefish; whitefish,curated,Coregonus artedi; Coregonus clupeaformis; Coregonus maraena; Coregonus zenithicus; Prosopium cylindraceum; Prosopium williamsoni,12SV5_G006,7,1,Coregonus lavaretus,"cisco, whitefish, and lake whitefish"
+2005,Netuma thalassina,giant whiskered fish,curated,Netuma thalassina,12SV5_G059,2,1,Arius maculatus,giant whiskered fish
+2031,Acipenser,sturgeon,curated,Acipenser fulvescens; Acipenser oxyrinchus desotoi; Acipenser oxyrinchus oxyrinchus,12SV5_G004,9,7,Acipenser baerii; Acipenser gueldenstaedtii; Acipenser nudiventris; Huso huso; Pseudoscaphirhynchus fedtschenkoi; Pseudoscaphirhynchus hermanni; Pseudoscaphirhynchus kaufmanni,sturgeon
+2033,Scaphirhynchus platorynchus,shovelnose sturgeon,sourced from GBIF,Scaphirhynchus platorynchus,12SV5_G143,2,1,Scaphirhynchus albus,sturgeon
+2038,Pseudoscaphirhynchus kaufmanni,amu darya shovelnose sturgeon,sourced from GBIF,Pseudoscaphirhynchus kaufmanni,12SV5_G004,9,8,Acipenser baerii; Acipenser fulvescens; Acipenser gueldenstaedtii; Acipenser nudiventris; Acipenser oxyrinchus; Huso huso; Pseudoscaphirhynchus fedtschenkoi; Pseudoscaphirhynchus hermanni,sturgeon
+2039,Acipenseridae,beluga sturgeon,curated,Acipenser baerii; Acipenser gueldenstaedtii; Acipenser nudiventris; Acipenser oxyrinchus; Acipenser oxyrinchus desotoi; Acipenser oxyrinchus oxyrinchus; Huso huso; Pseudoscaphirhynchus fedtschenkoi; Pseudoscaphirhynchus hermanni,12SV5_G004,9,2,Acipenser fulvescens; Pseudoscaphirhynchus kaufmanni,sturgeon
+2044,Acipenser gueldenstaedtii,russian sturgeon,sourced from GBIF,Acipenser gueldenstaedtii,12SV5_G004,9,8,Acipenser baerii; Acipenser fulvescens; Acipenser nudiventris; Acipenser oxyrinchus; Huso huso; Pseudoscaphirhynchus fedtschenkoi; Pseudoscaphirhynchus hermanni; Pseudoscaphirhynchus kaufmanni,sturgeon
+2056,Mugil platanus,lebranche mullet,curated,Mugil platanus,12SV5_G123,2,1,Mugil liza,mullet
+2067,Sphyrna lewini,scalloped hammerhead,sourced from GBIF,Sphyrna lewini,12SV5_G152,2,1,Sphyrna mokarran,shark
+2068,Sphyrna lewini,scalloped hammerhead,sourced from GBIF,Sphyrna lewini,12SV5_G152,2,1,Sphyrna mokarran,shark
+2078,Carcharhinus,requiem shark,curated,Carcharhinus melanopterus; Carcharhinus perezii,12SV5_G026,3,1,Carcharhinus obscurus,shark
+2135,Anguilla rostrata,European eel and American eel,curated,Anguilla rostrata,12SV5_G056,2,1,Anguilla australis,eel
+2136,Anguilla rostrata,European eel and American eel,curated,Anguilla rostrata,12SV5_G056,2,1,Anguilla australis,eel
+2137,Anguilla australis schmidti,"European eel, Japanese eel, and American eel",curated,Anguilla australis schmidti,12SV5_G056,2,1,Anguilla rostrata,eel
+2212,Serranidae,grouper,curated,Epinephelus marginatus; Mycteroperca microlepis,12SV5_G017,4,2,Mycteroperca bonaci; Mycteroperca interstitialis,grouper
+2225,Epinephelus tauvina,greasy grouper,sourced from GBIF,Epinephelus tauvina,12SV5_G095,2,1,Epinephelus malabaricus,grouper
+2226,Euthynnus affinis,kawakawa,curated,Euthynnus affinis,12SV5_G099,2,1,Thunnus albacares,tuna
+2252,Chlorurus bowersi,bower's parrotfish,sourced from GBIF,Chlorurus bowersi,12SV5_G074,2,1,Chlorurus sp.,Chlorurus (genus)
+2269,Scomberomorus commerson,narrow-barred Spanish mackerel,curated,Scomberomorus commerson,12SV5_G144,2,1,Scomberomorus cavalla,mackerel
+2278,Cheilinus chlorourus,floral wrasse,sourced from GBIF,Cheilinus chlorourus,12SV5_G073,2,1,Cheilinus oxycephalus,Cheilinus (genus)
+2351,Hyporthodus niphobles,star-studded grouper,sourced from GBIF,Hyporthodus niphobles,12SV5_G109,2,1,Hyporthodus niveatus,grouper
+2398,Epinephelus radiatus,oblique-banded grouper,sourced from GBIF,Epinephelus radiatus,12SV5_G028,3,2,Epinephelus morrhua; Epinephelus poecilonotus,grouper

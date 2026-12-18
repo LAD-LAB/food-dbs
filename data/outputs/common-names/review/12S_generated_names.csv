@@ -1,0 +1,14 @@
+row,name,taxon,common_name,basis
+346,Holocentrus,Holocentrus adscensionis; Holocentrus rufus,squirrelfish,all named species share one common name
+685,Zenopsis,Zenopsis conchifer; Zenopsis nebulosus,dory,shared last word of the common names (100% of named species)
+835,Clupeidae,Alosa aestivalis; Alosa alabamae; Alosa alosa; Alosa chrysochloris; Alosa mediocris; Alosa pseudoharengus; Alosa sapidissima; Brevoortia gunteri; Brevoortia patronus; Brevoortia smithi,"shad, menhaden, herring, alewife, and american shad",composed from the members' common names (5 names)
+936,Caliraja,Caliraja rhina; Caliraja stellulata,skate,all named species share one common name
+979,Camelidae,Lama glama; Lama guanicoe; Vicugna pacos huacaya,llama and guanaco,composed from the members' common names (2 names)
+1068,Lutjanus,Lutjanus colorado; Lutjanus cyanopterus; Lutjanus novemfasciatus,snapper,all named species share one common name
+1095,Paracaesio,Paracaesio caerulea; Paracaesio kusakarii,snapper,only one species has a common name
+1234,Diagramma,Diagramma melanacrum; Diagramma pictum,grunt,all named species share one common name
+1312,Haemulon,Haemulon sciurus; Haemulon striatum,grunt,all named species share one common name
+1490,Actinopteri,Centropomus armatus; Centropomus unionensis,snook,only one species has a common name
+1549,Pleuronectidae,Hippoglossoides dubius; Hippoglossoides elassodon; Hippoglossoides robustus; Limanda aspera,"flounder, flathead sole, and yellowfin sole",composed from the members' common names (3 names)
+1556,Pleuronectidae,Isopsetta isolepis; Lepidopsetta bilineata; Lepidopsetta polyxystra; Limanda limanda; Liopsetta glacialis; Myzopsetta ferruginea; Myzopsetta proboscidea; Parophrys vetulus; Platichthys flesus; Pleuronectes quadrituberculatus; Psettichthys melanostictus; Pseudopleuronectes americanus,"sole, flounder, plaice, english sole, winter flounder, european flounder, and other Pleuronectidae",composed from the members' common names (6 of 8 names)
+2010,Ariidae,Arius maculatus; Netuma thalassina,giant whiskered fish,only one species has a common name

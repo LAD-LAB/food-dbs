@@ -13,16 +13,16 @@
 # If REPO_DIR is omitted, uses the current working directory.
 #
 # CURRENT_SUFFIX / PREVIOUS_SUFFIX select which build to check and which to
-# compare against, as filename suffixes (e.g. "_v2026.11"). Pass "-" for the
+# compare against, as filename suffixes (e.g. "_v2026.12"). Pass "-" for the
 # date-less filenames the pipeline itself writes (trnLGH_taxonomy.fasta etc.).
 # Defaults: CURRENT "_May2026", PREVIOUS "-".
 #
 # NOTE the pipeline OVERWRITES the date-less files in place, so right after a
 # rebuild those hold the NEW build, not the old baseline:
 #   on the cluster, straight after a rebuild:   ... .  -  _May2026
-#   locally, after archiving outputs by date:   ... .  _v2026.11  _Oct2026
+#   locally, after archiving outputs by date:   ... .  _v2026.12  _Nov2026
 #   (a previous build that has been archived is found in archive/<suffix>/,
-#    e.g. archive/oct2026/)
+#    e.g. archive/nov2026/)
 #
 # Coverage ratchet (check 6b): pins trnL and 12S to a FIXED legacy baseline
 # (archive/dateless/*_taxonomy.fasta) rather than "the previous build". Any
@@ -126,7 +126,7 @@ read_headers <- function(path) {
 check_marker <- function(marker, tax_fasta, seq_fasta, prev_fasta,
                          fail_controls, warn_controls, staples, n_fields,
                          optional = FALSE, legacy_fasta = NULL, ratchet_fail = TRUE,
-                         primers = NULL) {
+                         primers = NULL, cn_file = NULL, groups_file = NULL, groups_marker = NULL) {
   cat(sprintf("\n===== %s : %s =====\n", marker, basename(tax_fasta)))
   hdr <- read_headers(tax_fasta)
   if (is.null(hdr)) {
@@ -349,6 +349,45 @@ check_marker <- function(marker, tax_fasta, seq_fasta, prev_fasta,
     }
   }
 
+  # 9b. strand, judged by sequence content rather than primers
+  # Check 9 only sees records that START with a primer. A primer-trimmed record
+  # has neither, so a reversed one passes it: 88 human host-taxon controls from
+  # data/inputs/controls.csv were stored reverse-complemented through v2026.11
+  # without any check noticing. Here the records that start with the forward
+  # primer define the forward strand, and a primer-less record whose 12-mers match
+  # the reverse complement of that set better than the set itself is flagged.
+  if (!is.null(primers) && file.exists(seq_fasta)) {
+    sq <- Biostrings::readDNAStringSet(seq_fasta)
+    s  <- toupper(as.character(sq))
+    m_f <- Biostrings::vmatchPattern(Biostrings::DNAString(primers$fwd), sq,
+                                     max.mismatch = floor(0.2 * nchar(primers$fwd)), fixed = TRUE)
+    fwd_first <- vapply(Biostrings::startIndex(m_f), function(x) length(x) > 0 && min(x) <= 1, logical(1))
+    k <- 12L
+    kmers <- function(x) {
+      n <- nchar(x) - k + 1L
+      if (n < 1L) character() else substring(x, seq_len(n), seq_len(n) + k - 1L)
+    }
+    f_set <- unique(unlist(lapply(s[fwd_first], kmers)))
+    r_set <- as.character(Biostrings::reverseComplement(Biostrings::DNAStringSet(f_set)))
+    cand  <- which(!fwd_first)
+    if (length(cand) == 0L || length(f_set) == 0L) {
+      say("WARN", "strand check skipped: no forward-primer-first records to use as the forward reference")
+    } else {
+      ks   <- lapply(s[cand], kmers)
+      id   <- rep(seq_along(cand), lengths(ks))
+      kk   <- unlist(ks)
+      n_f  <- tabulate(id[kk %in% f_set], length(cand))
+      n_r  <- tabulate(id[kk %in% r_set], length(cand))
+      rev_strand <- n_r > n_f & n_r >= 5L
+      if (!any(rev_strand)) {
+        say("PASS", sprintf("strand: %d primer-trimmed record(s) checked by 12-mer content, none match the reverse strand better", length(cand)))
+      } else {
+        say("FAIL", sprintf("%d primer-trimmed record(s) look reverse-complemented (12-mers match the reverse strand better): %s",
+                            sum(rev_strand), paste(head(sub("[[:space:]].*$", "", names(sq)[cand[rev_strand]]), 6), collapse = ", ")))
+      }
+    }
+  }
+
   # 10. line endings
   # Reference FASTAs are LF. Windows R's writeXStringSet() writes CRLF, which the
   # laptop Extend workflow did for the 12SV5 and trnL g/h files released as 2026.08;
@@ -405,6 +444,82 @@ check_marker <- function(marker, tax_fasta, seq_fasta, prev_fasta,
       }
     }
   }
+
+  # 12. common-name file covers the reference
+  # assign_common_names() looks an ASV up as a substring of the `asv` column of the common-names
+  # file, so a reference amplicon with no row (or whose primer-trimmed core lies in no row) can never
+  # get a name. Species added by an extension or a rebuild fall in here until
+  # code/Common names.R is run. A FAIL, because the release package includes these files
+  # (code/Build zenodo package.R), so a stale or missing file would be published.
+  if (!is.null(cn_file) && file.exists(seq_fasta)) {
+    if (!file.exists(cn_file)) {
+      say("FAIL", sprintf("common names: %s not found - run Rscript \"code/Common names.R\" .", basename(cn_file)))
+    } else {
+      amp <- unique(as.character(Biostrings::readDNAStringSet(seq_fasta)))
+      cn  <- utils::read.csv(cn_file, stringsAsFactors = FALSE, check.names = FALSE, fileEncoding = "UTF-8-BOM")
+      miss <- amp[!(amp %in% cn$asv)]
+      if (length(miss) && !is.null(primers)) {
+        core <- substr(miss, nchar(primers$fwd) + 1, nchar(miss) - nchar(primers$rev))
+        miss <- miss[!vapply(core, function(cr) any(grepl(cr, cn$asv, fixed = TRUE)), TRUE)]
+      }
+      if (!length(miss)) {
+        say("PASS", sprintf("common names: all %d distinct amplicons are covered by %s", length(amp), basename(cn_file)))
+      } else {
+        say("FAIL", sprintf("common names: %d of %d distinct amplicons have no row in %s - run Rscript \"code/Common names.R\" . %s",
+                            length(miss), length(amp), basename(cn_file), if (cur_sfx == "") "-" else cur_sfx))
+      }
+    }
+  }
+
+  # 13. indistinguishable-groups table covers the reference
+  # code/Indistinguishable groups.R runs before Common names.R, and Common names.R flags names against its
+  # species_groups table. A species added by a rebuild or extension is missing from a stale table, so its
+  # names would go unchecked and the table in the release package would be wrong. A FAIL, like check 12.
+  # The groups script does not analyse species with no binomial or with a primer-trimmed core under 25 bp
+  # (MINCORE in that script, keep the two equal), so those are not expected in the table.
+  if (!is.null(groups_file) && !is.null(primers) && file.exists(seq_fasta)) {
+    GROUPS_MINCORE <- 25
+    if (!file.exists(groups_file)) {
+      say("FAIL", sprintf("groups: %s not found - run Rscript \"code/Indistinguishable groups.R\" . %s", basename(groups_file), if (cur_sfx == "") "-" else cur_sfx))
+    } else {
+      sq  <- as.character(Biostrings::readDNAStringSet(seq_fasta))
+      spp <- vapply(strsplit(hdr, ";", fixed = TRUE), function(x) if (length(x) >= 7) x[7] else NA_character_, "")
+      if (length(sq) != length(spp)) {
+        say("WARN", sprintf("groups: %d sequences but %d taxonomy headers - coverage not checked", length(sq), length(spp)))
+      } else {
+        core_len <- nchar(sq) - nchar(primers$fwd) - nchar(primers$rev)
+        expected <- unique(spp[!is.na(spp) & spp != "NA" & grepl(" ", spp) & !grepl("synthetic", spp) & core_len >= GROUPS_MINCORE])
+        gt   <- utils::read.csv(groups_file, stringsAsFactors = FALSE, check.names = FALSE, fileEncoding = "UTF-8-BOM")
+        miss <- setdiff(expected, gt$species[gt$marker == groups_marker])
+        if (!length(miss)) {
+          say("PASS", sprintf("groups: all %d analysable species are in %s", length(expected), basename(groups_file)))
+        } else {
+          say("FAIL", sprintf("groups: %d of %d analysable species are not in %s (e.g. %s) - run Rscript \"code/Indistinguishable groups.R\" . %s",
+                              length(miss), length(expected), basename(groups_file), paste(head(miss, 3), collapse = ", "), if (cur_sfx == "") "-" else cur_sfx))
+        }
+      }
+    }
+  }
+
+  # 14. every named row also has a broad name
+  # common_name is the fine-grained name and common_name_broad the broad one used for plotting. A file with no
+  # common_name_broad column is an old-format file (FAIL: assign_common_names() would have nothing broad to add).
+  # A row with a common_name and no common_name_broad is still waiting for a broad name, listed in
+  # review/<marker>_rows_needing_common_name_broad.csv (WARN: the release can go out, but those rows plot unbroadened).
+  if (!is.null(cn_file) && file.exists(cn_file)) {
+    cn <- utils::read.csv(cn_file, stringsAsFactors = FALSE, check.names = FALSE, fileEncoding = "UTF-8-BOM", na.strings = character())
+    if (!("common_name_broad" %in% names(cn))) {
+      say("FAIL", sprintf("common names: %s has no common_name_broad column - run Rscript \"code/Common names.R\" . %s", basename(cn_file), if (cur_sfx == "") "-" else cur_sfx))
+    } else {
+      nogen <- sum(cn$common_name != "" & cn$common_name_broad == "")
+      if (!nogen) {
+        say("PASS", sprintf("common names: every named row in %s has a common_name_broad", basename(cn_file)))
+      } else {
+        say("WARN", sprintf("common names: %d of %d named rows in %s have no common_name_broad (see review/%s_rows_needing_common_name_broad.csv)",
+                            nogen, sum(cn$common_name != ""), basename(cn_file), sub(" common names.csv$", "", basename(cn_file))))
+      }
+    }
+  }
 }
 
 # ---- controls.csv sanity ----------------------------------------------------
@@ -449,6 +564,8 @@ if ("trnL" %in% markers) check_marker(
   warn_controls = c("Ilex paraguariensis", "Trifolium pratense"),
   staples       = STAPLES$trnL, n_fields = 10L,
   primers       = list(fwd = "GGGCAATCCTGAGCCAA", rev = "CCATTGAGTCTCTGCACCTATC"),
+  cn_file       = file.path(repo_dir, "data", "outputs", "common-names", "trnL common names.csv"),
+  groups_file   = file.path(repo_dir, "data", "outputs", "indistinguishable-groups", paste0("species_groups", cur_sfx, ".csv")), groups_marker = "trnL g/h",
   legacy_fasta  = file.path(d2, "archive", "dateless", "trnLGH_taxonomy.fasta")
 )
 
@@ -486,8 +603,10 @@ if ("12S" %in% markers) check_marker(
   # had a record in any reference version. WARN-only until the lab removes it
   # from control.12S in Pipeline-to-Phyloseq.Rmd (or starts using it).
   warn_controls = c("Dromaius novaehollandiae", "Correlophus ciliatus"),
-  staples       = STAPLES$`12S`, n_fields = 10L,
+  staples       = STAPLES$`12S`, n_fields = 8L,
   primers       = list(fwd = "TAGAACAGGCTCCTCTAG", rev = "TTAGATACCCCACTATGC"),
+  cn_file       = file.path(repo_dir, "data", "outputs", "common-names", "12S common names.csv"),
+  groups_file   = file.path(repo_dir, "data", "outputs", "indistinguishable-groups", paste0("species_groups", cur_sfx, ".csv")), groups_marker = "12SV5",
   legacy_fasta  = file.path(d2, "archive", "dateless", "12Sv5_taxonomy.fasta")
 )
 

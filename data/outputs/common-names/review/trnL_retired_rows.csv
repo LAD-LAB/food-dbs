@@ -1,0 +1,6 @@
+row,asv,name,taxon,common_name,species_in_reference,species_named_now
+209,GGGCAATCCTGAGCCAAATCCGTGTTTTAAGAAAACAAGCGGTTCTTGAATTAGAATCCAAAGGAAAAGGATAGGTGCAGAGACTCAATAG,Oryza sativa,Oryza sativa,rice,TRUE,TRUE
+888,GGGCAATCCTGAGCCAACTCCTTTTTTCAAAAGAAAAAAAATAAGGATTCCGAAAACAAGAATAAAAAAAAAAGGATAGGTGCAGAGACTCAAAGG,Beta vulgaris,Beta vulgaris subsp. adanensis,beet,FALSE,FALSE
+915,GGGCAATCCTGAGCCAATCCATGTTTTGAGAAAACAAGTGGTTCTCGAACTAGAACCCAAAGGAAAAGGATAGGTGCAGAGACTCAATGG,Oryza sativa,Oryza sativa,rice,TRUE,TRUE
+,ATCCTGTTTTACGAAAACCAACAAAACAATAAGGGTTCATAAAGCGAGAATAAAAAAAG,,Corymbia calophylla; Myrceugenia lanceolata; Myrciaria vexator; Pimenta dioica; Plinia cauliflora; Psidium cattleyanum; Syzygium cumini; Syzygium jambos; Syzygium aqueum; Syzygium aromaticum; Syzygium malaccense; Syzygium samarangense; Eugenia stipitata; Eugenia uniflora; Plinia cauliflora; Rhodomyrtus tomentosa; Acca sellowiana; Psidium sartorianum,allspice and relatives in the myrtle family,FALSE,FALSE
+,ATCCTGTTTTACGAAAACCAACAAAACAATAAGGGTTCATAAAGCGAGAATAAAAAAAGGATAG,,Corymbia calophylla; Myrceugenia lanceolata; Myrciaria vexator; Pimenta dioica; Plinia cauliflora; Psidium cattleyanum; Syzygium cumini; Syzygium jambos; Eugenia stipitata; Eugenia uniflora; Plinia cauliflora; Acca sellowiana; Psidium sartorianum,allspice and relatives in the myrtle family,FALSE,FALSE

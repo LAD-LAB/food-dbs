@@ -1,0 +1,88 @@
+row,name,taxon,common_name,basis
+24,Impatiens,Impatiens balsamina; Impatiens walleriana,balsam and busy lizzy,composed from the members' common names (2 names)
+25,Impatiens,Impatiens balsamina; Impatiens walleriana,balsam and busy lizzy,composed from the members' common names (2 names)
+47,Garcinia,Garcinia pedunculata; Garcinia xanthochymus,bor thekera and false mangosteen,composed from the members' common names (2 names)
+97,Cyperus,Cyperus esculentus; Cyperus rotundus,tiger nut and coco-grass,composed from the members' common names (2 names)
+105,Carissa,Carissa macrocarpa; Carissa spinarum,natal plum and conkerberry,composed from the members' common names (2 names)
+110,Tasmannia,Tasmannia insipida; Tasmannia lanceolata,brush pepperbush and tasmanian pepperberry,composed from the members' common names (2 names)
+130,Sanguisorba,Sanguisorba minor; Sanguisorba officinalis,burnet,shared last word of the common names (100% of named species)
+138,Rubus,Rubus crataegifolius; Rubus palmatus; Rubus takesimensis,korean raspberry,only one species has a common name
+146,Coffea liberica,Coffea liberica; Coffea liberica var. dewevrei,liberian coffee,only one species has a common name
+152,Fabaceae,Inocarpus fagifer; Pterocarpus indicus,amboyna wood and tahitian chestnut,composed from the members' common names (2 names)
+159,Campanulaceae,Codonopsis javanica; Platycodon grandiflorus,dangshen and balloon flower root,composed from the members' common names (2 names)
+161,Campanulaceae,Codonopsis lanceolata; Platycodon grandiflorus; Platycodon grandiflorus f. albiflorus,deodeok and balloon flower root,composed from the members' common names (2 names)
+174,Chrysopogon,Chrysopogon nigritanus; Chrysopogon zizanioides,vetiver and black vetivergrass,composed from the members' common names (2 names)
+203,Baccaurea,Baccaurea edulis; Baccaurea macrocarpa; Baccaurea motleyana,tampoi and rambai,composed from the members' common names (2 names)
+230,Corchorus,Corchorus capsularis; Corchorus trilocularis,bush okra and white jute,composed from the members' common names (2 names)
+232,Pachira,Pachira aquatica; Pachira insignis,chestnut,shared last word of the common names (100% of named species)
+256,Malvaceae,Hibiscus taiwanensis; Talipariti tiliaceum,sea hibiscus and taiwan cotton rose,composed from the members' common names (2 names)
+281,Banksia,Banksia attenuata; Banksia grandis,banksia,shared last word of the common names (100% of named species)
+301,Canavalia,Canavalia cathartica; Canavalia ensiformis; Canavalia gladiata,"maunaloa, jack bean, and sword bean",composed from the members' common names (3 names)
+310,Flacourtia,Flacourtia indica; Flacourtia inermis; Flacourtia jangomas; Flacourtia rukam,"rukam, lovi-lovi, ramontchi, and indian coffee plum",composed from the members' common names (4 names)
+319,Apiaceae,Anthriscus cerefolium; Myrrhis odorata,chervil and sweet cicely,composed from the members' common names (2 names)
+326,Oxalis,Oxalis pes-caprae; Oxalis tetraphylla; Oxalis tuberosa,"oca, iron cross plant, and african wood-sorrel",composed from the members' common names (3 names)
+329,Ardisia crenata,Ardisia crenata; Ardisia crenata var. bicolor,coral ardisia,only one species has a common name
+358,Veronica,Veronica anagallis; Veronica anagallis-aquatica,blue water speedwell,only one species has a common name
+375,Annonaceae,Annona senegalensis; Uvaria chamae,finger root and african custard-apple,composed from the members' common names (2 names)
+382,Nymphaea nouchali,Nymphaea nouchali; Nymphaea nouchali var. caerulea,blue lotus,only one species has a common name
+406,Spondias,Spondias dulcis; Spondias purpurea,hog plum and ambarella,composed from the members' common names (2 names)
+409,Vasconcellea,Vasconcellea cundinamarcensis; Vasconcellea x heilbornii,babaco and mountain papaya,composed from the members' common names (2 names)
+411,Burseraceae,Canarium album; Canarium decumanum; Canarium indicum; Canarium odontophyllum; Canarium vulgare; Commiphora africana; Dacryodes rostrata; Pachylobus edulis,"dabai, safou, kembayau, nam liap, galip nut, pig canary, and other Burseraceae",composed from the members' common names (6 of 8 names)
+415,Acer,Acer caudatum; Acer caudatum subsp. multiserratum; Acer circinatum,maple,shared last word of the common names (100% of named species)
+443,Solanum,Solanum mammosum; Solanum quitoense,naranjilla and nipplefruit,composed from the members' common names (2 names)
+445,Eschscholzia californica,Eschscholzia californica; Eschscholzia californica subsp. californica; Eschscholzia californica subsp. mexicana,california poppy,only one species has a common name
+454,Dillenia,Dillenia indica; Dillenia philippinensis,katmon and elephant apple,composed from the members' common names (2 names)
+458,Senegalia senegal,Senegalia senegal; Senegalia senegal var. leiorachis; Senegalia senegal var. rostrata,gum acacia,only one species has a common name
+506,Fabaceae,Bauhinia purpurea; Bauhinia variegata; Tylosema esculentum,"marama bean, orchid tree, and hawaiian orchid tree",composed from the members' common names (3 names)
+507,Fabaceae,Castanospermum australe; Styphnolobium japonicum; Styphnolobium japonicum f. pendulum; Styphnolobium japonicum var. japonicum,japanese pagoda tree and moreton bay chestnut,composed from the members' common names (2 names)
+524,Fabaceae,Acacia murrayana; Inga edulis; Inga laurina; Inga vera,"guama, churimo, ice-cream bean, and sandplain wattle",composed from the members' common names (4 names)
+526,Fabaceae,Acacia murrayana; Inga laurina; Inga vera,"guama, churimo, and sandplain wattle",composed from the members' common names (3 names)
+532,Acacia longifolia,Acacia longifolia; Acacia longifolia subsp. longifolia,golden wattle,only one species has a common name
+534,Acacia,Acacia aneura var. aneura; Acacia kempeana,wanderrie wattle,only one species has a common name
+537,Calophyllaceae,Calophyllum inophyllum; Mesua ferrea,tamanu and ceylon ironwood,composed from the members' common names (2 names)
+539,Ixora,Ixora chinensis; Ixora coccinea; Ixora javanica,"chinese ixora, javanese ixora, and jungle geranium",composed from the members' common names (3 names)
+569,Lavandula stoechas,Lavandula stoechas; Lavandula stoechas subsp. luisieri,spanish lavender,only one species has a common name
+603,Morinda citrifolia,Morinda citrifolia; Morinda citrifolia var. citrifolia; Morinda citrifolia var. potteri,great morinda,only one species has a common name
+605,Morinda citrifolia,Morinda citrifolia; Morinda citrifolia var. bracteata,great morinda,only one species has a common name
+608,Lycium,Lycium barbarum; Lycium chinense,goji berry,all named species share one common name
+619,Plumeria,Plumeria obtusa; Plumeria rubra,frangipani and singapore graveyard flower,composed from the members' common names (2 names)
+622,Passiflora,Passiflora antioquiensis; Passiflora caerulea; Passiflora foetida; Passiflora pinnatistipula; Passiflora tripartita var. mollissima,"poro poro, blue passionflower, red banana passionfruit, and stinking passion flower",composed from the members' common names (4 names)
+625,Pachylecythis,Pachylecythis pisonis; Pachylecythis zabucajo,nut,shared last word of the common names (100% of named species)
+626,Barringtonia,Barringtonia asiatica; Barringtonia edulis; Barringtonia racemosa,"cutnut, fish poison tree, and powder-puff tree",composed from the members' common names (3 names)
+628,Lecythidaceae,Lecythis ollaria; Pachylecythis pisonis,nut,shared last word of the common names (100% of named species)
+640,Garcinia,Garcinia intermedia; Garcinia madruno; Garcinia mangostana,"charichuela, purple mangosteen, and lemon drop mangosteen",composed from the members' common names (3 names)
+641,Garcinia,Garcinia cowa; Garcinia humilis; Garcinia multiflora,"doc, achacha, and cowa fruit",composed from the members' common names (3 names)
+666,Curcuma,Curcuma aeruginosa; Curcuma angustifolia; Curcuma xanthorrhiza; Curcuma zedoaria,"zedoary, javanese turmeric, pink and blue ginger, and east indian arrowroot",composed from the members' common names (4 names)
+667,Curcuma,Curcuma angustifolia; Curcuma zedoaria,zedoary and east indian arrowroot,composed from the members' common names (2 names)
+668,Zingiberaceae,Curcuma zedoaria; Lanxangia tsao-ko,zedoary and tsaoko amomum,composed from the members' common names (2 names)
+670,Zingiberaceae,Aframomum melegueta; Alpinia zerumbet; Elettaria cardamomum; Wurfbainia longiligularis; Zingiber zerumbet,"shell ginger, bitter ginger, hainan amomum, green cardamom, and grains of paradise",composed from the members' common names (5 names)
+691,Costaceae,Costus barbatus; Hellenia speciosa,ginger,shared last word of the common names (100% of named species)
+707,Melilotus,Melilotus albus; Melilotus officinalis subsp. suaveolens,White sweetclover,only one species has a common name
+708,Melilotus,Melilotus albus; Melilotus officinalis; Melilotus officinalis subsp. suaveolens,White sweetclover and Sweet yellow clover,composed from the members' common names (2 names)
+756,Cucurbitaceae,Coccinia grandis; Cucumis metuliferus; Hodgsonia macrocarpa,"ivy gourd, lard seed, and african horned cucumber",composed from the members' common names (3 names)
+781,Parmentiera,Parmentiera aculeata; Parmentiera cereifera,candle tree and tree cucumber,composed from the members' common names (2 names)
+805,Asteraceae,Argyranthemum frutescens; Glebionis coronaria,daisy,shared last word of the common names (100% of named species)
+817,Asparagus,Asparagus cochinchinensis; Asparagus racemosus,shatavari and chinese asparagus,composed from the members' common names (2 names)
+820,Asparagus,Asparagus africanus; Asparagus racemosus,shatavari and african asparagus,composed from the members' common names (2 names)
+825,Dioscorea esculenta,Dioscorea esculenta; Dioscorea esculenta var. spinosa,lesser yam,only one species has a common name
+845,Dioscorea,Dioscorea hispida; Dioscorea pentaphylla,yam,shared last word of the common names (100% of named species)
+852,Lilium,Lilium auratum; Lilium lancifolium; Lilium lancifolium var. flaviflorum; Lilium leichtlinii; Lilium leichtlinii f. pseudotigrinum,lily,shared last word of the common names (100% of named species)
+853,Iridaceae,Crocus sativus; Gladiolus dalenii,saffron and dragon's head lily,composed from the members' common names (2 names)
+860,Arecaceae,Cocos nucifera; Phoenix dactylifera,date and coconut,composed from the members' common names (2 names)
+874,Yucca,Yucca filamentosa; Yucca gigantea,spanish bayonet and adam's needle and thread,composed from the members' common names (2 names)
+895,Hemerocallis,Hemerocallis fulva; Hemerocallis fulva var. angustifolia; Hemerocallis fulva var. littorea; Hemerocallis lilioasphodelus,lemon daylily and orange day-lily,composed from the members' common names (2 names)
+903,Hemerocallis,Hemerocallis fulva; Hemerocallis fulva var. angustifolia; Hemerocallis fulva var. littorea; Hemerocallis lilioasphodelus var. thunbergii,orange day-lily,only one species has a common name
+907,Vanilla,Vanilla planifolia; Vanilla pompona,vanilla,all named species share one common name
+943,Opuntia,Opuntia cochenillifera; Opuntia dejecta,spiny nopal and cochineal cactus,composed from the members' common names (2 names)
+961,Salicornia europaea,Salicornia europaea; Salicornia europaea subsp. brachystachya; Salicornia europaea subsp. disarticulata,glasswort/samphire,only one species has a common name
+964,Bougainvillea,Bougainvillea glabra; Bougainvillea spectabilis,bougainvillea,shared last word of the common names (100% of named species)
+968,Stenocereus,Stenocereus griseus; Stenocereus pruinosus,pipe,shared last word of the common names (100% of named species)
+1024,Lamium album,Lamium album; Lamium album subsp. album; Lamium album subsp. crinitum,white nettle,only one species has a common name
+1037,Valerianella locusta,Valerianella locusta; Valerianella locusta subsp. lusitanica,corn salad,only one species has a common name
+1045,Artocarpus,Artocarpus anisophyllus subsp. anisophyllus; Artocarpus elasticus,terap nasi,only one species has a common name
+1047,Artocarpus,Artocarpus altilis; Artocarpus camansi,breadnut and breadfruit,composed from the members' common names (2 names)
+1050,Sterculia,Sterculia monosperma; Sterculia parviflora,chinese chestnut and common sterculia,composed from the members' common names (2 names)
+1059,Citrus,Citrus reticulata; Citrus trifoliata,orange,shared last word of the common names (100% of named species)
+1079,Dianthus,Dianthus barbatus; Dianthus caryophyllus; Dianthus chinensis,"carnation, rainbow pink, and sweet william",composed from the members' common names (3 names)
+1084,Amaranthus,Amaranthus caudatus; Amaranthus hypochondriacus,amaranth and princes feather,composed from the members' common names (2 names)
+1090,Agave,Agave americana; Agave amica; Agave sisalana,"sisal, tuberose, and century plant",composed from the members' common names (3 names)

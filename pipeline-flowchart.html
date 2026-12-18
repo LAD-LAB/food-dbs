@@ -66,7 +66,7 @@
 <body>
 
 <h1>FoodSeq Reference Database Pipeline</h1>
-<p class="subtitle">trnL (plant) and 12SV5 (vertebrate) reference databases for dietary metabarcoding · one pipeline, run once per marker · Updated October 2026 (release 2026.10)</p>
+<p class="subtitle">trnL (plant) and 12SV5 (vertebrate) reference databases for dietary metabarcoding · one pipeline, run once per marker · Updated December 2026 (release 2026.12)</p>
 
 <div class="params">
   <div class="params-title">Steps ①–⑩ below are one pipeline, run once for trnL and once for 12SV5. Only these differ:</div>
@@ -111,9 +111,9 @@ flowchart TD
     CLEAN -->|⑧ QC · ⑨ orientation · ⑩ dedup · add controls| OUT["⑩ reference database"]
     CLEAN -.->|trnL only| CUR["⑦b manual curation<br/>omissions from Manual renaming.csv<br/>and omit-accessions.csv<br/>+ hard-coded variety renamings"]
     CUR -.->|⑧ QC · ⑨ orientation · ⑩ dedup · add controls| OUT
-    CTL -.->|add controls| OUT
+    CTL -.->|add controls, oriented like the reference| OUT
 
-    QC{"qc_reference_build.R<br/>controls · rank completeness · clade consistency<br/>accession integrity · orientation · count tolerance<br/>cross-family identity · coverage ratchet vs the 2025 reference<br/>(known-absent-species.csv · build_name)"}
+    QC{"qc_reference_build.R<br/>controls · rank completeness · clade consistency<br/>accession integrity · orientation (primers, and strand by sequence content)<br/>count tolerance<br/>cross-family identity · coverage ratchet vs the 2025 reference<br/>(known-absent-species.csv · build_name)"}
     OUT --> QC
     QC -->|pass| SHIP["release<br/>files named _vYYYY.MM · previous release moved to archive/"]
     QC -->|fail, exit 1| BLOCK["do not ship"]

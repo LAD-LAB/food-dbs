@@ -13,18 +13,18 @@
 "Batocera roylei","animal","beetle","Arthropoda","Invertebrate; outside the 12SV5 (Chordata) target","Batocera roylii","Batocera roylei","no"
 "Cancer anthonyi","animal","yellow rock crab","Arthropoda","Invertebrate; outside the 12SV5 (Chordata) target","Metacarcinus anthonyi","Cancer anthonyi","no"
 "Carcinus aestuari","animal","mediterranean green crab","Arthropoda","Spelling corrected in human-foods.csv","Carcinus aestuarii","Carcinus aestuarii","no"
-"Cerax quadricarinatus","animal","red claw crayfish",,"Not resolved","Animalia","Cerax quadricarinatus","no"
+Cerax quadricarinatus,animal,red claw crayfish,,"Checked 2026-12-14: Misspelled duplicate of Cherax quadricarinatus, already on the list",Cherax quadricarinatus,Cerax quadricarinatus,no
 "Chaceon afiinis","animal","deep sea crab","Arthropoda","Spelling corrected in human-foods.csv","Chaceon affinis","Chaceon affinis","no"
 "Chaceon fenneri","animal","golden crab","Arthropoda","Invertebrate; outside the 12SV5 (Chordata) target",,"Chaceon fenneri","no"
 "Chaoborus edulis","animal","glass worm","Arthropoda","Invertebrate; outside the 12SV5 (Chordata) target",,"Chaoborus edulis","no"
 "Chascanopsetta crumenalis","animal","flounder","Chordata","Valid name; NCBI Taxonomy has no entry (no sequence deposited)",,"Chascanopsetta crumenalis","no"
-"Cheilopogon heterurus hubbsi","animal","flyingfish","Chordata","Synonymy uncertain; not applied","Cheilopogon hubbsi","Cheilopogon heterurus hubbsi","no"
+Cheilopogon heterurus hubbsi,animal,flyingfish,Chordata,Checked 2026-12-14: Accepted name Cheilopogon hubbsi (WoRMS); no 12S record at NCBI,Cheilopogon hubbsi,Cheilopogon heterurus hubbsi,no
 "Chione californiensis","animal","venus clam","Mollusca","Invertebrate; outside the 12SV5 (Chordata) target",,"Chione californiensis","no"
 "Chlamys circularis aequisculata","animal","scallop","Mollusca","Invertebrate; outside the 12SV5 (Chordata) target",,"Chlamys circularis aequisculata","no"
 "Chlamys opercularis","animal","scallop","Mollusca","Invertebrate; outside the 12SV5 (Chordata) target","Aequipecten opercularis","Chlamys opercularis","no"
 "Chlamys patagonica","animal","scallop","Mollusca","Invertebrate; outside the 12SV5 (Chordata) target","Zygochlamys patagonica","Chlamys patagonica","no"
 "Chlamys purpurata","animal","scallop",,"Not resolved","Animalia","Chlamys purpurata","no"
-"Conger cinereus marginatus","animal","conger eel","Chordata","Synonymy uncertain; not applied","Conger marginatus","Conger cinereus marginatus","no"
+Conger cinereus marginatus,animal,conger eel,Chordata,Checked 2026-12-14: Accepted name Conger marginatus (WoRMS); no 12S record at NCBI,Conger marginatus,Conger cinereus marginatus,no
 "Coregonus alpenae","animal","cisco","Chordata","Valid name; NCBI Taxonomy has no entry (no sequence deposited)",,"Coregonus alpenae","no"
 "Corvula batabana","animal","croaker","Chordata","Valid name; NCBI Taxonomy has no entry (no sequence deposited)",,"Corvula batabana","no"
 "Crassostrea gigas kumamoto","animal","oyster","Mollusca","Invertebrate; outside the 12SV5 (Chordata) target",,"Crassostrea gigas kumamoto","no"
@@ -68,7 +68,7 @@
 "Meuschenia galii","animal","leatherjacket","Chordata","Valid name; NCBI Taxonomy has no entry (no sequence deposited)",,"Meuschenia galii","no"
 "Monochamus versteegi","animal","beetle","Arthropoda","Invertebrate; outside the 12SV5 (Chordata) target","Pseudonemophas versteegii","Monochamus versteegi","no"
 "Mugil gaimardianus","animal","mullet","Chordata","Valid name; NCBI Taxonomy has no entry (no sequence deposited)",,"Mugil gaimardianus","no"
-"Mugiloides fasciatus","animal","sandperch","Chordata","Not resolved","Mugiloides","Mugiloides fasciatus","no"
+Mugiloides fasciatus,animal,sandperch,Chordata,"Checked 2026-12-14: Not resolved: not in WoRMS, and GBIF knows only the genus",Mugiloides,Mugiloides fasciatus,no
 "Mytilus galloprovincalis","animal","mediterranean mussel","Mollusca","Name identified, but the corrected name has no usable sequence","Mytilus galloprovincialis","Mytilus galloprovincalis","no"
 "Navodon australis","animal","triggerfish","Chordata","Name identified, but the corrected name has no usable sequence","Meuschenia australis","Navodon australis","no"
 "Nemadactylus carponotatus","animal","morwong","Chordata","Valid name; NCBI Taxonomy has no entry (no sequence deposited)",,"Nemadactylus carponotatus","no"
@@ -81,7 +81,7 @@
 "Parupenaeus cilatus","animal","goatfish","Chordata","Duplicate of an existing row; mapped to it through build_name","Parupeneus ciliatus","Parupenaeus cilatus","yes"
 "Pecten meridionalis","animal","scallop","Mollusca","Invertebrate; outside the 12SV5 (Chordata) target","Pecten fumatus","Pecten meridionalis","no"
 "Plicofollis crossocheilos","animal","roughback whiskered fish","Chordata","Name identified, but the corrected name has no usable sequence","Plicofollis tonggol","Plicofollis crossocheilos","no"
-"Polyprion yanezi","animal","sea bass","Chordata","Synonymy uncertain; not applied","Polyprion oxygeneios","Polyprion yanezi","no"
+Polyprion yanezi,animal,sea bass,Chordata,"Mapped through build_name, 2026-12-14 (WoRMS)",Polyprion oxygeneios,Polyprion yanezi,no
 "Pontinus khulii","animal","rockfish","Chordata","Spelling corrected in human-foods.csv","Pontinus kuhlii","Pontinus kuhlii","no"
 "Portunus puber","animal","swimming crab","Arthropoda","Invertebrate; outside the 12SV5 (Chordata) target","Necora puber","Portunus puber","no"
 "Probarbus jullien","animal","barb","Chordata","Spelling corrected in human-foods.csv","Probarbus jullieni","Probarbus jullieni","yes"
@@ -101,7 +101,7 @@
 "Ucides cordates","animal","fiddler crab","Arthropoda","Spelling corrected in human-foods.csv","Ucides cordatus","Ucides cordatus","no"
 "Zidona dufresnei","animal","snail","Mollusca","Spelling corrected in human-foods.csv","Zidona dufresnii","Zidona dufresnii","no"
 "Acacia pennata","plant","cha-om",,"Mapped to the name the reference uses (build_name)","Senegalia pennata","Acacia pennata","yes"
-"Aframomum laurentii","plant","bongongoo",,"Synonymy uncertain; not applied","Aframomum giganteum","Aframomum laurentii","no"
+Aframomum laurentii,plant,bongongoo,,"Checked 2026-12-14: Accepted name Aframomum giganteum (World Flora Online, Catalogue of Life); no trnL record at NCBI",Aframomum giganteum,Aframomum laurentii,no
 "Aloe cooperi","plant","cooper's aloe",,"Valid name; NCBI Taxonomy has no entry (no sequence deposited)",,"Aloe cooperi","no"
 "Alpinia globosa","plant","round chinese cardamom",,"Valid name; NCBI Taxonomy has no entry (no sequence deposited)",,"Alpinia globosa","no"
 "Apium carvi","plant","caraway",,"Mapped to the name the reference uses (build_name)","Carum carvi","Apium carvi","yes"
@@ -119,8 +119,8 @@
 "Carum roxburghianum","plant","radhuni",,"Name identified, but the corrected name has no usable sequence","Trachyspermum roxburghianum","Carum roxburghianum","no"
 "Cinamommum burmannii","plant","indonesian cinnamon",,"Spelling corrected in human-foods.csv","Cinnamomum burmannii","Cinnamomum burmannii","yes"
 "Cinamommum citriodorum","plant","malabar cinnamon",,"Spelling corrected in human-foods.csv","Cinnamomum citriodorum","Cinnamomum citriodorum","no"
-"Cinamommum loureiroi","plant","saigon cinnamon",,"Name identified, but the corrected name has no usable sequence","Cinnamomum loureiroi","Cinamommum loureiroi","no"
-"Citrus limettioides","plant","Palestinian sweet lime",,"Synonymy uncertain; not applied","Citrus limon","Citrus limettioides","no"
+Cinamommum loureiroi,plant,saigon cinnamon,,"Checked 2026-12-14: Misspelled duplicate of Cinnamomum loureiroi, already on the list",Cinnamomum loureiroi,Cinamommum loureiroi,no
+Citrus limettioides,plant,Palestinian sweet lime,,"Mapped through build_name, 2026-12-14 (World Flora Online and Catalogue of Life)",Citrus x limon,Citrus limettioides,no
 "Citrus mitis","plant","calamansi",,"Mapped to the name the reference uses (build_name)","Citrus x microcarpa","Citrus mitis","yes"
 "Cucurbita pepo var. turbinata","plant","acorn squash",,"Mapped to the name the reference uses (build_name)","Cucurbita pepo","Cucurbita pepo var. turbinata","yes"
 "Durio testudinarum","plant","durian kura-kura",,"Spelling corrected in human-foods.csv","Durio testudinarius","Durio testudinarius","yes"
@@ -128,23 +128,24 @@
 "Ipomoea mammosa","plant","ipomoea genus",,"Name identified, but the corrected name has no usable sequence","Decalobanthus mammosus","Ipomoea mammosa","no"
 "Juglans honorei","plant","colombian walnut",,"Mapped to the name the reference uses (build_name)","Juglans neotropica","Juglans honorei","yes"
 "Lippia adoensis","plant","koseret",,"Valid name; NCBI Taxonomy has no entry (no sequence deposited)",,"Lippia adoensis","no"
-"Melilotus macrorhizus","plant","tall melilot",,"Synonymy uncertain; not applied","Melilotus officinalis","Melilotus macrorhizus","no"
-"Mucuna pachylobia","plant","fleshy pod bean",,"Synonymy uncertain; not applied","Mucuna pruriens utilis","Mucuna pachylobia","no"
+Melilotus macrorhizus,plant,tall melilot,,"Mapped through build_name, 2026-12-14 (World Flora Online and Catalogue of Life)",Melilotus officinalis,Melilotus macrorhizus,no
+Mucuna pachylobia,plant,fleshy pod bean,,"Mapped through build_name, 2026-12-14 (World Flora Online and Catalogue of Life)",Mucuna pruriens,Mucuna pachylobia,no
 "Nymphaea x rubra","plant","red water lily",,"Mapped to the name the reference uses (build_name)","Nymphaea rubra","Nymphaea x rubra","yes"
-"Omphalea megacarpa","plant","hunter nut",,"Synonymy uncertain; not applied","Omphalea diandra","Omphalea megacarpa","no"
+Omphalea megacarpa,plant,hunter nut,,"Checked 2026-12-14: Accepted name Omphalea diandra (World Flora Online, Catalogue of Life); NCBI trnL record AY794672.1 not yet in the reference",Omphalea diandra,Omphalea megacarpa,no
 "Oxalis deppei","plant","iron cross plant",,"Mapped to the name the reference uses (build_name)","Oxalis tetraphylla","Oxalis deppei","yes"
 "Pithecellobium jiringa","plant","jenkol",,"Name identified, but the corrected name has no usable sequence","Archidendron jiringa","Pithecellobium jiringa","no"
 "Polygala butyracea","plant","black beniseed",,"Valid name; NCBI Taxonomy has no entry (no sequence deposited)",,"Polygala butyracea","no"
-"Polygonum maximowiczii","plant","water pepper",,"Synonymy uncertain; not applied","Persicaria hydropiper","Polygonum maximowiczii","no"
+Polygonum maximowiczii,plant,water pepper,,"Mapped through build_name, 2026-12-14 (Catalogue of Life; World Flora Online leaves it unplaced)",Persicaria hydropiper,Polygonum maximowiczii,no
 "Ribes x nidigrolaria","plant","jostaberry",,"Valid name; NCBI Taxonomy has no entry (no sequence deposited)",,"Ribes x nidigrolaria","no"
 "Rollinia dolabripetala","plant","lancewood",,"Name identified, but the corrected name has no usable sequence","Annona dolabripetala","Rollinia dolabripetala","no"
-"Rolliniopsis discreta","plant","monkey fruit",,"Synonymy uncertain; not applied","Annona leptopetala","Rolliniopsis discreta","no"
+Rolliniopsis discreta,plant,monkey fruit,,"Checked 2026-12-14: Accepted name Annona leptopetala (World Flora Online, Catalogue of Life); NCBI has only matK and rbcL for it",Annona leptopetala,Rolliniopsis discreta,no
 "Rubus brasiliensis","plant","amorinha verde",,"Valid name; NCBI Taxonomy has no entry (no sequence deposited)",,"Rubus brasiliensis","no"
-"Rubus ursinus x idaeus","plant","boysenberry",,"Not resolved","Plantae","Rubus ursinus x idaeus","no"
+Rubus ursinus x idaeus,plant,boysenberry,,Checked 2026-12-14: Hybrid between species; left unmapped (hybrids are not assigned to one parent),Plantae,Rubus ursinus x idaeus,no
 "Solanum betaceam","plant","tamarillo",,"Duplicate of an existing row; mapped to it through build_name","Solanum betaceum","Solanum betaceam","yes"
-"Solanum duplosinuatum","plant","bussu",,"Not resolved","Solanum","Solanum duplosinuatum","no"
+Solanum duplosinuatum,plant,bussu,,"Mapped through build_name, 2026-12-14 (Catalogue of Life; World Flora Online places it under its wild ancestor S. dasyphyllum)",Solanum macrocarpon,Solanum duplosinuatum,no
 "Solanum viride","plant","cannibals tomato",,"Valid name; NCBI Taxonomy has no entry (no sequence deposited)",,"Solanum viride","no"
 "Syzygium formosum","plant","phul jamb",,"Valid name; NCBI Taxonomy has no entry (no sequence deposited)",,"Syzygium formosum","no"
 "Talisia olivaeformis","plant","honeyberry",,"Name identified, but the corrected name has no usable sequence","Melicoccus oliviformis","Talisia olivaeformis","no"
 "Triticum vavilovii","plant","spelt",,"Mapped to the name the reference uses (build_name)","Triticum aestivum","Triticum vavilovii","yes"
 "Tulip gesneriana","plant","garden tulip",,"Spelling corrected in human-foods.csv","Tulipa gesneriana","Tulipa gesneriana","yes"
+Brassica oleracea var. botrytis x italica,plant,broccoflower,,"Mapped through build_name, 2026-12-14 (a cross between two varieties of one species)",Brassica oleracea,Brassica oleracea var. botrytis x italica,no
