@@ -430,10 +430,10 @@ Coverage is not the same as resolution. In v2026.12, 71% of the trnL g/h species
 
 ## Citation
 
-Cite the latest deposited version, 2026.11:
+Cite the latest deposited version, 2026.12:
 
-> Brown, S., Petrone, B., Subramanian, A., Aqeel, A., Jiang, S., Superdock, D., & David, L. (2026). FoodSeq Reference Database (Version 2026.11) [Dataset]. Zenodo. <https://doi.org/10.5281/zenodo.24144519>
+> Brown, S., Petrone, B., Subramanian, A., Aqeel, A., Jiang, S., Superdock, D., & David, L. (2026). FoodSeq Reference Database (Version 2026.12) [Dataset]. Zenodo. <https://doi.org/10.5281/zenodo.25399866>
 
 To cite the database without a version, use the concept DOI <https://doi.org/10.5281/zenodo.22756736>, which always resolves to the latest deposit.
 
-The files in this repository are release 2026.12, which is not yet deposited. Earlier releases, [2026.10](https://doi.org/10.5281/zenodo.23772049) and [2026.08](https://doi.org/10.5281/zenodo.22756737), contain mislabelled records that were corrected later, so please use 2026.11 or newer. See [CHANGELOG.md](CHANGELOG.md).
+The files in this repository are release 2026.12, deposited on 18 December 2026. Earlier releases, [2026.11](https://doi.org/10.5281/zenodo.24144519), [2026.10](https://doi.org/10.5281/zenodo.23772049) and [2026.08](https://doi.org/10.5281/zenodo.22756737), remain available; 2026.10 and 2026.08 contain mislabelled records that were corrected later, so please use 2026.11 or newer. See [CHANGELOG.md](CHANGELOG.md).

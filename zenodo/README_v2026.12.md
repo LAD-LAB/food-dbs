@@ -10,10 +10,10 @@ for DADA2 and QIIME 2.
     "Corrections to 2026.11" and "Corrections to 2026.10 and 2026.08"
     below before reusing results from those versions)
 -   **Pipeline source:** <https://github.com/LAD-LAB/food-dbs>, commit
-    `[commit hash — fill in after the release-2026.12 branch is merged]`
+    `ff0ae90`
 -   **Contact:** Sarah Brown, Sarah.A.Brown\@duke.edu
 -   **License:** CC BY 4.0
--   **Cite as:** `[DOI of this version — assigned by Zenodo on deposit]`.
+-   **Cite as:** 10.5281/zenodo.25399866.
     Previous versions: 2026.11 is 10.5281/zenodo.24144519, 2026.10 is
     10.5281/zenodo.23772049 and 2026.08 is 10.5281/zenodo.22756737.
 
@@ -753,7 +753,7 @@ inside a complete chloroplast genome.
     cluster build; the September and October 2026 additions were made
     with `code/Extend reference.Rmd` and `code/functions/query_ncbi_plastome.R`.
     These files correspond to commit
-    `[commit hash — fill in after the release-2026.12 branch is merged]`.
+    `ff0ae90`.
 -   NCBI data accessed: RefSeq plastid and mitochondrial releases and
     GenBank nucleotide, August 2026 (cluster build); GenBank queried
     again in September and in 22–28 October 2026 for the additions, and in
@@ -773,6 +773,6 @@ alignment-based extraction method.]
 
 ## Citation
 
-`[DOI of this version — assigned by Zenodo on deposit]`; previous
+10.5281/zenodo.25399866; previous
 versions 10.5281/zenodo.24144519 (2026.11), 10.5281/zenodo.23772049
 (2026.10) and 10.5281/zenodo.22756737 (2026.08).
