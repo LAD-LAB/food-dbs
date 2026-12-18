@@ -2,7 +2,7 @@
 
 What changed in each release of the FoodSeq reference databases, newest first. Coverage tables are in the [README](README.md#coverage-over-time).
 
-## v2026.12 (12 November 2026)
+## v2026.12 (18 December 2026)
 
 Files are now named `_v2026.12`; the Zenodo v2026.11 release is kept in each `archive/nov2026/` folder. This release omits two records from trnL g/h and nine from 12SV5 (and adds the mouse and one re-added species to 12SV5); trnL c/d is unchanged apart from the file names.
 
@@ -26,7 +26,7 @@ Files are now named `_v2026.12`; the Zenodo v2026.11 release is kept in each `ar
 
 **Food-list names (December 2026).** The names left unconfirmed in October were checked against WoRMS, World Flora Online and Catalogue of Life. Seven were mapped to a name already in the reference through `build_name` (no reference record changed), which raises coverage including synonyms from 1,301 to 1,307 food plants and from 1,306 to 1,307 food animals. The outcome for each is in `data/outputs/coverage-recheck/NAMES_resolution_Oct2026.csv`.
 
-Not yet deposited on Zenodo. The latest deposited version is 2026.11.
+Deposited on Zenodo on 18 December 2026: <https://doi.org/10.5281/zenodo.25399866>.
 
 ## v2026.11 (4 November 2026)
 
