@@ -349,6 +349,45 @@ check_marker <- function(marker, tax_fasta, seq_fasta, prev_fasta,
     }
   }
 
+  # 9b. strand, judged by sequence content rather than primers
+  # Check 9 only sees records that START with a primer. A primer-trimmed record
+  # has neither, so a reversed one passes it: 88 human host-taxon controls from
+  # data/inputs/controls.csv were stored reverse-complemented through v2026.11
+  # without any check noticing. Here the records that start with the forward
+  # primer define the forward strand, and a primer-less record whose 12-mers match
+  # the reverse complement of that set better than the set itself is flagged.
+  if (!is.null(primers) && file.exists(seq_fasta)) {
+    sq <- Biostrings::readDNAStringSet(seq_fasta)
+    s  <- toupper(as.character(sq))
+    m_f <- Biostrings::vmatchPattern(Biostrings::DNAString(primers$fwd), sq,
+                                     max.mismatch = floor(0.2 * nchar(primers$fwd)), fixed = TRUE)
+    fwd_first <- vapply(Biostrings::startIndex(m_f), function(x) length(x) > 0 && min(x) <= 1, logical(1))
+    k <- 12L
+    kmers <- function(x) {
+      n <- nchar(x) - k + 1L
+      if (n < 1L) character() else substring(x, seq_len(n), seq_len(n) + k - 1L)
+    }
+    f_set <- unique(unlist(lapply(s[fwd_first], kmers)))
+    r_set <- as.character(Biostrings::reverseComplement(Biostrings::DNAStringSet(f_set)))
+    cand  <- which(!fwd_first)
+    if (length(cand) == 0L || length(f_set) == 0L) {
+      say("WARN", "strand check skipped: no forward-primer-first records to use as the forward reference")
+    } else {
+      ks   <- lapply(s[cand], kmers)
+      id   <- rep(seq_along(cand), lengths(ks))
+      kk   <- unlist(ks)
+      n_f  <- tabulate(id[kk %in% f_set], length(cand))
+      n_r  <- tabulate(id[kk %in% r_set], length(cand))
+      rev_strand <- n_r > n_f & n_r >= 5L
+      if (!any(rev_strand)) {
+        say("PASS", sprintf("strand: %d primer-trimmed record(s) checked by 12-mer content, none match the reverse strand better", length(cand)))
+      } else {
+        say("FAIL", sprintf("%d primer-trimmed record(s) look reverse-complemented (12-mers match the reverse strand better): %s",
+                            sum(rev_strand), paste(head(sub("[[:space:]].*$", "", names(sq)[cand[rev_strand]]), 6), collapse = ", ")))
+      }
+    }
+  }
+
   # 10. line endings
   # Reference FASTAs are LF. Windows R's writeXStringSet() writes CRLF, which the
   # laptop Extend workflow did for the 12SV5 and trnL g/h files released as 2026.08;
@@ -564,7 +603,7 @@ if ("12S" %in% markers) check_marker(
   # had a record in any reference version. WARN-only until the lab removes it
   # from control.12S in Pipeline-to-Phyloseq.Rmd (or starts using it).
   warn_controls = c("Dromaius novaehollandiae", "Correlophus ciliatus"),
-  staples       = STAPLES$`12S`, n_fields = 10L,
+  staples       = STAPLES$`12S`, n_fields = 8L,
   primers       = list(fwd = "TAGAACAGGCTCCTCTAG", rev = "TTAGATACCCCACTATGC"),
   cn_file       = file.path(repo_dir, "data", "outputs", "common-names", "12S common names.csv"),
   groups_file   = file.path(repo_dir, "data", "outputs", "indistinguishable-groups", paste0("species_groups", cur_sfx, ".csv")), groups_marker = "12SV5",

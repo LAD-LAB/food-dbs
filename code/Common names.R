@@ -38,6 +38,8 @@
 ##   3. every species has a single-species previous row and they
 ##      agree on one common_name                                 -> that name
 ##   otherwise common_name is left empty and the row is listed for review.
+##   An empty row is then given its scientific name in both name columns, name_source "scientific name placeholder" (it stays on the
+##   review list, and is re-derived on every run, so a real name replaces it as soon as one is curated).
 ## assign_common_names() reads common_name (and genus_common_name), so an empty one means "no name". NOTE: the
 ## copies of assign_common_names() released before the 2026-12 rename read `conventional_name`; they need the
 ## updated function to read these files.
@@ -70,7 +72,7 @@ fl <- bind_rows(transmute(foods, label = scientific_name, cn = common_name),
   filter(!is.na(label), !is.na(cn)) |> distinct(label, .keep_all = TRUE)
 food_cn <- setNames(fl$cn, fl$label)
 
-lca_name <- function(lin) {                      # lin: list of 10-field character vectors
+lca_name <- function(lin) {                      # lin: list of rank vectors (trnL 10 fields, 12S 8)
   n <- length(lin[[1]]); keep <- character(0); last <- NA_character_
   for (j in seq_len(n)) {
     v <- vapply(lin, `[`, "", j)
@@ -94,8 +96,10 @@ read_old <- function(path) {
     hit <- names(x) %in% names(ren); names(x)[hit] <- unname(ren[names(x)[hit]])
   }
   if (!("name_source" %in% names(x))) x$name_source <- ifelse(x$common_name != "", "curated", "")
-  x$common_name[x$name_source == "generated from members"] <- ""   # re-derived below, never carried
-  x$common_name_broad[x$name_source == "generated from members"] <- ""
+  # re-derived below, never carried: group names, and the scientific-name placeholders given to unnamed rows
+  rederive <- x$name_source %in% c("generated from members", "scientific name placeholder")
+  x$common_name[rederive] <- ""
+  x$common_name_broad[rederive] <- ""
   x
 }
 
@@ -269,6 +273,14 @@ for (m in names(cfg)) {
               old_rows = nrow(old), old_rows_without_name = sum(old_unn), old_rows_retired_with_a_name = nrow(retired),
               retired_and_species_no_longer_named = sum(!retired$species_named_now), retired_and_species_gone_from_reference = sum(!retired$species_in_reference))
   summary_rows[[m]] <- s; print(as.data.frame(t(s)), right = FALSE)
+
+  ## Rows still without a name after everything above get their scientific name as a placeholder, so that a
+  ## filter on common_name (e.g. !is.na) keeps them in plots. Marked in name_source, and listed in the review
+  ## lists above (which were built before this step), so a real name replaces it in a later release. Hand-added
+  ## rows (no taxon) are left as they were.
+  ph <- which(res$common_name == "" & seq_len(nrow(res)) <= nrow(rows))
+  if (length(ph)) { res$common_name[ph] <- res$name[ph]; res$common_name_broad[ph] <- res$name[ph]; res$name_source[ph] <- "scientific name placeholder"
+    cat(sprintf("%s: %d unnamed rows given their scientific name as a placeholder\n", m, length(ph))) }
 
   if (!DRY) {
     dir.create(REV, showWarnings = FALSE, recursive = TRUE)

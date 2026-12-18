@@ -75,7 +75,8 @@ cfg <- list(
     fwd     = DNAString("GGGCAATCCTGAGCCAA"),
     rev     = DNAString("CCATTGAGTCTCTGCACCTATC"),
     query   = "trnL",
-    phyla   = c("Streptophyta", "Cyanobacteriota")
+    phyla   = c("Streptophyta", "Cyanobacteriota"),
+    n_ranks = 10L
   ),
   `12SV5` = list(
     dir     = here('data', 'outputs', 'dada2-compatible', '12Sv5'),
@@ -84,7 +85,8 @@ cfg <- list(
     fwd     = DNAString("TAGAACAGGCTCCTCTAG"),
     rev     = DNAString("TTAGATACCCCACTATGC"),
     query   = "12S",
-    phyla   = c("Chordata")
+    phyla   = c("Chordata"),
+    n_ranks = 8L   # stops at subspecies; foodseq.tools::assignment_12S() expects 8
   )
 )[[MARKER]]
 
@@ -279,6 +281,10 @@ merged <- bind_rows(
     seq)
 ) |>
   arrange(taxon, accession)
+
+# keep each marker's number of ranks (12SV5 has no variety or forma fields)
+merged$lineage <- vapply(strsplit(merged$lineage, ";", fixed = TRUE),
+                         function(f) paste(f[seq_len(cfg$n_ranks)], collapse = ";"), "")
 
 cat(nrow(current), "+", nrow(new), "=", nrow(merged), "records\n")
 

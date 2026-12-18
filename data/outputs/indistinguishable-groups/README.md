@@ -41,9 +41,17 @@ Release v2026.12:
 ```r
 source("code/functions/collapse_to_group_rank.R")
 map  <- read.csv("data/outputs/indistinguishable-groups/12SV5_rank_collapse_map_v2026.12.csv")
+# glom_to_group_rank() merges on a `lowest_level` column (the most specific rank of
+# each ASV), which the taxonomy assignment does not make. Without it the call stops.
+tt <- as.data.frame(as(phyloseq::tax_table(ps12), "matrix"))
+tt$lowest_level <- dplyr::coalesce(tt$species, tt$genus, tt$family, tt$order, tt$class, tt$phylum, tt$kingdom)
+phyloseq::tax_table(ps12) <- phyloseq::tax_table(as.matrix(tt))
 ps12 <- glom_to_group_rank(ps12, map)                      # identical / substring groups
-ps12 <- glom_to_group_rank(ps12, map, scheme = "one_edit") # cautious: also 1-edit neighbours
+# Or, instead of the line above (not after it), the cautious grouping that also merges 1-edit neighbours:
+# ps12 <- glom_to_group_rank(ps12, map, scheme = "one_edit")
 ```
+
+The column names are those of `foodseq.tools::assignment_12S()`; `species` holds the full binomial. Build the column from the ranks, not from the `taxa` column of `assign_common_names()`, which is empty for ASVs that match no name row (`tax_glom()` would merge all of those into one).
 
 `collapse_to_group_rank()` only adds the column; `glom_to_group_rank()` also runs `tax_glom()` and keeps `lowest_level` in step. The new column is placed first because `tax_glom()` merges only ASVs that match in every column up to the one chosen. Read counts are summed, and the columns for ranks below the collapse rank describe the most abundant member, so don't read them for merged groups. ASVs assigned above species, or to a name not in the map, are left as they are.
 

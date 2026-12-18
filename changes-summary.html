@@ -345,7 +345,7 @@
       </div>
       <div class="tree-row">
         <span class="connector">    ├── </span>
-        <span class="filename modified">{dada2,qiime2}-compatible/12Sv5/ (_v2026.12, 6 records fewer)</span>
+        <span class="filename modified">{dada2,qiime2}-compatible/12Sv5/ (_v2026.12, 12 records more; taxonomy now 8 ranks)</span>
         <span class="badge badge-modified">MODIFIED</span>
       </div>
       <div class="tree-row">
@@ -355,8 +355,18 @@
       </div>
       <div class="tree-row">
         <span class="connector">    ├── </span>
-        <span class="filename modified">animals_missing_12SV5.csv (814 → 815)</span>
+        <span class="filename modified">animals_missing_12SV5.csv (814, one name swapped)</span>
         <span class="badge badge-modified">MODIFIED</span>
+      </div>
+      <div class="tree-row">
+        <span class="connector">    ├── </span>
+        <span class="filename modified">plants_missing_trnL.csv (272 → 266), inputs/human-foods.csv (food-list names mapped)</span>
+        <span class="badge badge-modified">MODIFIED</span>
+      </div>
+      <div class="tree-row">
+        <span class="connector">    ├── </span>
+        <span class="filename modified">CHANGELOG.md (release notes moved out of README.md)</span>
+        <span class="badge badge-new">NEW</span>
       </div>
       <div class="tree-row">
         <span class="connector">    └── </span>
@@ -415,10 +425,10 @@
               <table style="border-collapse:collapse; font-size:0.8rem; width:100%;"><thead><tr style="background:#f0f2f5;"><th style="text-align:left; padding:6px 10px; border:1px solid #e5e7eb;">Database</th><th style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">2026.11</th><th style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">2026.12</th></tr></thead><tbody>
 <tr><td style="padding:6px 10px; border:1px solid #e5e7eb;">trnL g/h sequences</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">2,109</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">2,107</td></tr>
 <tr style="background:#fafafa;"><td style="padding:6px 10px; border:1px solid #e5e7eb;">trnL g/h taxa</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">1,271</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">1,271</td></tr>
-<tr><td style="padding:6px 10px; border:1px solid #e5e7eb;">trnL food plants covered — exact name / incl. synonyms</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">1,136 / 1,301</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">1,136 / 1,301</td></tr>
+<tr><td style="padding:6px 10px; border:1px solid #e5e7eb;">trnL food plants covered — exact name / incl. synonyms</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">1,136 / 1,301</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">1,136 / 1,307</td></tr>
 <tr style="background:#fafafa;"><td style="padding:6px 10px; border:1px solid #e5e7eb;">trnL c/d sequences / taxa</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">4,515 / 1,172</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">4,515 / 1,172</td></tr>
 <tr><td style="padding:6px 10px; border:1px solid #e5e7eb;">12SV5 sequences / taxa</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">2,684 / 1,984</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">2,696 / 1,984</td></tr>
-<tr style="background:#fafafa;"><td style="padding:6px 10px; border:1px solid #e5e7eb;">12SV5 food animals covered — exact name / incl. synonyms</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">1,238 / 1,307</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">1,237 / 1,306</td></tr>
+<tr style="background:#fafafa;"><td style="padding:6px 10px; border:1px solid #e5e7eb;">12SV5 food animals covered — exact name / incl. synonyms</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">1,238 / 1,307</td><td style="text-align:center; padding:6px 10px; border:1px solid #e5e7eb;">1,237 / 1,307</td></tr>
 </tbody></table>
             </div>
           </li>
@@ -576,6 +586,50 @@
     </div>
 
     <div class="card">
+      <div class="card-header">
+        <span class="badge badge-modified">MODIFIED</span>
+        <span class="card-filename">12SV5 taxonomy — 10 ranks to 8</span>
+        <span class="card-subtitle">format change</span>
+      </div>
+      <div class="card-body">
+        <ul class="changes">
+          <li>
+            <div>
+              <strong>What:</strong> the variety and forma fields are removed from the 12SV5 DADA2 and QIIME 2 taxonomy files. They were <span class="tag">NA</span> in all 2,696 records. The trnL files keep 10 ranks.
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Why:</strong> <em>foodseq.tools</em> <em>assignment_12S()</em> names 8 ranks and stopped with an error on the 10-field file. <span class="reason">Code that passes 10 <em>taxLevels</em> to <em>dada2::assignTaxonomy()</em> for 12S should pass the first 8.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="badge badge-modified">MODIFIED</span>
+        <span class="card-filename">12SV5 human records — strand</span>
+        <span class="card-subtitle">88 records reversed</span>
+      </div>
+      <div class="card-body">
+        <ul class="changes">
+          <li>
+            <div>
+              <strong>What:</strong> 88 of the 89 <em>Homo sapiens</em> records (added from <span class="tag">data/inputs/controls.csv</span>) were stored reverse-complemented in every earlier version; every other 12SV5 record is forward-primer-first. They are now reverse-complemented to match. Only the direction of those 88 sequences changes.
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Why:</strong> <em>dada2::assignTaxonomy()</em> with its default <em>tryRC = FALSE</em> matches the forward strand only, so human reads could match just one human record. <em>foodseq.tools::assignment_12S()</em> searches both strands, so its results do not change. <span class="reason">The old QC check only looked at records that start with a primer; these were primer-trimmed. A new check (9b) compares 12-mer content instead.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
       <div class="card-header modified">
         <span class="badge badge-modified">MODIFIED</span>
         <span class="card-filename">code/Extend reference.Rmd</span>
@@ -631,7 +685,7 @@
           </li>
           <li>
             <div>
-              <strong>Compatibility:</strong> versions of <em>assign_common_names()</em> written before this change read <span class="tag">conventional_name</span> and cannot use these files. <span class="reason">An updated version has to accept the new columns before these files can be used with it.</span>
+              <strong>Compatibility:</strong> versions of <em>assign_common_names()</em> written before this change read <span class="tag">conventional_name</span> and cannot use these files. <span class="reason">Use an updated <em>foodseq.tools</em> (December 2026), which reads both the old and new columns, adds <em>common_name_broad</em> to the tax table, and gives NA where a row has no name.</span>
             </div>
           </li>
         </ul>
@@ -648,17 +702,22 @@
         <ul class="changes">
           <li>
             <div>
-              <strong>Rows</strong> (one per distinct amplicon): trnL 1,101 (was 1,037), 12S 2,421 (was 2,169, with 23 hand-added rows kept).
+              <strong>Rows</strong> (one per distinct amplicon): trnL 1,101 (was 1,037), 12S 2,406 (was 2,169, with 8 hand-added rows kept).
             </div>
           </li>
           <li>
             <div>
-              <strong>Named rows:</strong> trnL 668 (was 565), 12S 2,051 (was 1,701). Every named row has both a fine and a broad name; they differ on 1,306 12S rows and are the same throughout trnL. Still without a name: 433 trnL and 370 12S rows, each a single species (two rows list varieties of one daylily).
+              <strong>Named rows:</strong> trnL 1,072 (was 565), 12S 2,238 (was 1,701). Every named row has both a fine and a broad name; they differ on 1,332 12S rows and are the same throughout trnL. Still without a real name, and left for a later release: 29 trnL and 183 12S rows (they hold their scientific name as a marked placeholder), each a single species apart from two trnL rows that list varieties of one daylily.
             </div>
           </li>
           <li>
             <div>
-              <strong>Species-level 12S names:</strong> many species that shared a broad name ("wrasse", "grouper") now have their own English name, with the broad name kept in <em>common_name_broad</em>. 1,265 12S rows and 2 trnL rows carry a name sourced from GBIF. <span class="reason">Most of these have not been reviewed one by one, and a few GBIF names are unusual.</span>
+              <strong>Blank names filled:</strong> 591 rows that had no name were given one (404 trnL, 187 12S): 554 take the single name the food list offered and 37 were named by hand. <span class="reason">They are marked <em>curated</em>; they were spot-checked, not reviewed one by one. The 212 rows still without a real name hold their scientific name, marked <em>scientific name placeholder</em>, so that they stay in plots.</span>
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Species-level 12S names:</strong> many species that shared a broad name ("wrasse", "grouper") now have their own English name, with the broad name kept in <em>common_name_broad</em>. 1,264 12S rows and 2 trnL rows carry a name sourced from GBIF. <span class="reason">Most of these have not been reviewed one by one, and a few GBIF names are unusual.</span>
             </div>
           </li>
           <li>
@@ -694,7 +753,7 @@
           </li>
           <li>
             <div>
-              <strong>Review lists</strong> in <span class="tag">data/outputs/common-names/review/</span>: rows needing a name (433 trnL and 370 12S, with a draft for 404 and 182), generated names, carried names whose species list has changed, retired rows, and names that may claim too much given which species the amplicon can separate.
+              <strong>Review lists</strong> in <span class="tag">data/outputs/common-names/review/</span>: rows needing a name (29 trnL and 183 12S, none with a single food-list name to draft from), generated names, carried names whose species list has changed, retired rows, and names that may claim too much given which species the amplicon can separate.
             </div>
           </li>
         </ul>

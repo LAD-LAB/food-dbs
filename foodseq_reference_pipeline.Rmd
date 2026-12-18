@@ -1554,7 +1554,32 @@ controls.12S <-
              show_col_types = FALSE) |>
     filter(marker == "12SV5")
 
+# B8 has already run, so controls skip it, and they are often primer-trimmed, which
+# is the one case B8 cannot detect. Orient each control by k-mer content instead:
+# flip it when its reverse complement shares more 12-mers with the (already
+# forward-primer-first) reference than it does itself, by at least 5 k-mers.
+# Sequences with too little in common with the reference (synthetic spike-ins,
+# distant species) are left alone.
+orient_like_reference <- function(seqs, ref, k = 12L) {
+    kmers <- function(x) {
+        n <- nchar(x) - k + 1L
+        if (n < 1L) character() else substring(x, seq_len(n), seq_len(n) + k - 1L)
+    }
+    ref_k <- unique(unlist(lapply(toupper(ref), kmers)))
+    vapply(seqs, function(s) {
+        s  <- toupper(s)
+        rc <- as.character(reverseComplement(DNAString(s)))
+        n_rc <- sum(kmers(rc) %in% ref_k)
+        # at least 5 shared 12-mers, so chance matches never flip a control
+        if (n_rc >= 5L && n_rc > sum(kmers(s) %in% ref_k)) rc else s
+    }, character(1), USE.NAMES = FALSE)
+}
+
 if (nrow(controls.12S) > 0) {
+    oriented <- orient_like_reference(controls.12S$sequence, s12v5.df$seq)
+    cat(sum(toupper(controls.12S$sequence) != oriented),
+        "control sequence(s) were reverse-complemented to match the reference strand\n")
+    controls.12S$sequence <- oriented
     control_rows <-
         controls.12S |>
         # Two kinds of control: synthetic constructs (empty lineage) get the
@@ -1595,7 +1620,9 @@ writeXStringSet(s12v5_out, file.path(S12V5_DADA2, "12Sv5.fasta"))
 cat("Saved 12Sv5.fasta\n")
 
 # DADA2: taxonomy file
-s12v5.df_tax     <- s12v5.df |> unite(col = "lineage", superkingdom:forma, sep = ";")
+# 8 ranks, stopping at subspecies: foodseq.tools::assignment_12S() expects 8, and no 12SV5 record has a variety or forma.
+stopifnot(all(is.na(s12v5.df$varietas) | s12v5.df$varietas == "NA"), all(is.na(s12v5.df$forma) | s12v5.df$forma == "NA"))
+s12v5.df_tax     <- s12v5.df |> unite(col = "lineage", superkingdom:subspecies, sep = ";")
 names(s12v5_out) <- s12v5.df_tax$lineage
 writeXStringSet(s12v5_out, file.path(S12V5_DADA2, "12Sv5_taxonomy.fasta"))
 cat("Saved 12Sv5_taxonomy.fasta\n")

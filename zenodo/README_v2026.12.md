@@ -244,7 +244,8 @@ and unique-taxa counts are identical between the DADA2 and QIIME 2
 versions of each database — the files contain the same records in two
 formats. Compared with 2026.11, trnL g/h differs by two omitted records,
 trnL c/d is unchanged, and 12SV5 by nine omitted and 21 added records
-(all described under "Corrections to 2026.11").
+(all described under "Corrections to 2026.11"). The 12SV5 taxonomy now
+has 8 ranks instead of 10 (see "File formats").
 
 ### Sequence conventions
 
@@ -266,17 +267,21 @@ trnL c/d is unchanged, and 12SV5 by nine omitted and 21 added records
 
 Two FASTA files per marker with identical sequences in identical order:
 
--   `*_taxonomy_*.fasta` — headers are a semicolon-delimited lineage
-    with **10 ranks**, for use with `dada2::assignTaxonomy()`:
+-   `*_taxonomy_*.fasta` — headers are a semicolon-delimited lineage,
+    for use with `dada2::assignTaxonomy()`, with **10 ranks** for trnL
+    and **8 ranks** for 12SV5:
 
     ```
     >Eukaryota;Chordata;Actinopteri;Cypriniformes;Leuciscidae;Abramis;Abramis brama;Abramis brama orientalis;NA;NA
     ```
 
     Rank order: superkingdom; phylum; class; order; family; genus;
-    species; subspecies; variety; forma. Ranks with no value are written
-    as the literal string `NA`. Every record has the first seven ranks
-    filled.
+    species; subspecies; variety; forma. 12SV5 stops at subspecies (no
+    record has a variety or forma), which is what
+    `foodseq.tools::assignment_12S()` expects; through 2026.11 the 12SV5
+    files also had those two fields, always `NA`. Ranks with no value are
+    written as the literal string `NA`. Every record has the first seven
+    ranks filled.
 
 -   `*_v2026.12.fasta` (no `_taxonomy`) — headers are the NCBI accession
     followed by the species name, for traceability and exact-match
@@ -293,7 +298,7 @@ Sequences are wrapped at 80 characters, and all files use LF line endings.
 -   `*-sequences_*.fasta` — bare accession headers (`>NC_079822.1`), one
     record per sequence. Import as `FeatureData[Sequence]`.
 -   `*-taxonomy_*.tsv` — tab-separated, header row
-    `Feature ID<TAB>Taxon`, one row per sequence, with the same 10-rank
+    `Feature ID<TAB>Taxon`, one row per sequence, with the same
     semicolon lineage as the DADA2 taxonomy headers. Import as
     `FeatureData[Taxonomy]` (`HeaderlessTSVTaxonomyFormat` is *not*
     needed — the file has a header).
@@ -330,10 +335,12 @@ hand-curated `common_name`, the fine-grained name an analysis displays
 share one, such as "catfish"), with `family`, `Notes` and genus-level
 columns (`genus_common_name` in the trnL file). A row of several species
 with no curated name gets one built from the members' common names,
-marked `generated from members` in `name_source`. An empty `common_name`
-means no name; 2.6% of the trnL (29 of 1,101) and 7.6% of the 12S
-(183 of 2,421) reference amplicons are in that state, nearly all of them
-single-species rows. The folder's README describes the columns and how the files are
+marked `generated from members` in `name_source`. A reference amplicon with
+no name yet (2.6% of the trnL, 29 of 1,101, and 7.6% of the 12S, 183 of
+2,406, nearly all of them single-species rows) holds its scientific name in
+both name columns, marked `scientific name placeholder` in `name_source`,
+so that it still shows in plots; a real name will replace it in a later
+release. The folder's README describes the columns and how the files are
 rebuilt from a release, carrying the curated names forward.
 
 ### Species that share an amplicon (`indistinguishable-groups/`)
@@ -369,8 +376,8 @@ Coverage of the species-level targets by this release:
 
 | Marker   | Exact name on the list     | Including `build_name` synonyms |
 |----------|----------------------------|---------------------------------|
-| trnL g/h | 1,136 / 1,573 plants (72%) | 1,301 / 1,573 (83%)             |
-| 12SV5    | 1,237 / 2,121 animals (58%) | 1,306 / 2,121 (62%)            |
+| trnL g/h | 1,136 / 1,573 plants (72%) | 1,307 / 1,573 (83%)             |
+| 12SV5    | 1,237 / 2,121 animals (58%) | 1,307 / 2,121 (62%)            |
 
 "Exact name" counts a food species only when the reference holds a
 species of that name. The synonym column also counts species the
@@ -396,9 +403,9 @@ carrying off-target (bacterial/viral) labels.
 
 Most remaining gaps are species with no public sequence spanning the
 primer sites. The biggest single source of missing animals is the FDA
-Seafood List (656 of the 815 uncovered animals); 42 of the uncovered
+Seafood List (655 of the 814 uncovered animals); 42 of the uncovered
 animals are edible insects, which the 12SV5 vertebrate marker does not
-target. For plants, 272 species remain uncovered; 178 of them have
+target. For plants, 266 species remain uncovered; 177 of them have
 neither a marker record nor a complete chloroplast genome at NCBI. See
 "Known limitations" for the gaps that *are* pipeline-attributable.
 
@@ -506,11 +513,15 @@ Relative to 2026.11:
     *Oryza* records are omitted from trnL g/h and nine mislabelled
     records from 12SV5.
 -   **Coverage**: trnL g/h 2,109 → 2,107 sequences (1,271 taxa and
-    1,136 of 1,573 plants unchanged). 12SV5 2,684 → 2,696 sequences
+    1,136 of 1,573 plants by exact name unchanged). 12SV5 2,684 → 2,696 sequences
     (nine omitted, 21 added) and 1,984 taxa unchanged (*Chitala chitala*
     lost, *Mus musculus* gained); food animals 1,238 → 1,237 of 2,121 by
-    exact name (1,307 → 1,306 with synonyms). trnL c/d is unchanged
+    exact name (1,307 with synonyms, unchanged). trnL c/d is unchanged
     (4,515 sequences, 1,172 taxa).
+-   **Food-list names**: seven names that NCBI did not recognise are now
+    mapped through `build_name` to species already in the reference, so
+    plant coverage with synonyms rises from 1,301 to 1,307. No reference
+    record changed for this.
 -   **New in the archive**: `common-names/` and
     `indistinguishable-groups/` (described under "File formats").
 -   **QC gate**: check 11 now finds one cross-family 12SV5 group (the
@@ -635,8 +646,9 @@ Relative to the 2025 databases (as described for 2026.08):
     may remain wherever they do not share an amplicon with a record from
     another family.
 -   **Common names are incomplete.** 2.6% of the trnL (29 rows) and 7.6% of the 12S
-    (183 rows) reference amplicons have no `common_name` in `common-names/`,
-    nearly all of them single-species rows; some carried names may no
+    (183 rows) reference amplicons have only their scientific name as a
+    placeholder `common_name` in `common-names/` (`name_source` is
+    `scientific name placeholder`), nearly all of them single-species rows; some carried names may no
     longer cover every species that now shares the amplicon, and generated
     names (`name_source`) list only the members that have a common name.
 -   **12SV5 assignment is stochastic.** `dada2::assignTaxonomy()` uses
@@ -665,13 +677,13 @@ tax_12S  <- assignTaxonomy(seqtab_12S,
                            "dada2-compatible/12Sv5/12Sv5_taxonomy_v2026.12.fasta",
                            taxLevels = c("superkingdom","phylum","class","order",
                                          "family","genus","species",
-                                         "subspecies","variety","forma"),
+                                         "subspecies"),
                            multithread = TRUE)
 ```
 
 `assignTaxonomy()` expects every header to have the same number of
-ranks; all headers here have exactly 10, so `taxLevels` must also have
-length 10. For exact matching of trnL ASVs against reference sequences,
+ranks; trnL headers have exactly 10 and 12SV5 headers exactly 8, so
+`taxLevels` must have the same length. For exact matching of trnL ASVs against reference sequences,
 use the accession FASTA (`trnLGH_v2026.12.fasta`) or
 `dada2::assignSpecies()`.
 
@@ -709,6 +721,14 @@ ps <- assign_common_names(ps, "common-names/12S common names.csv")
 
 # Agglomerate 12SV5 results to the rank the amplicon can resolve
 map <- read.csv("indistinguishable-groups/12SV5_rank_collapse_map_v2026.12.csv")
+# glom_to_group_rank() merges on a `lowest_level` column (the most specific rank of
+# each ASV), which the taxonomy assignment does not make. Without it the call stops.
+# Column names are those of foodseq.tools::assignment_12S().
+tt <- as.data.frame(as(phyloseq::tax_table(ps), "matrix"))
+tt$lowest_level <- dplyr::coalesce(tt$species, tt$genus, tt$family, tt$order, tt$class, tt$phylum, tt$kingdom)
+phyloseq::tax_table(ps) <- phyloseq::tax_table(as.matrix(tt))
+source("code/functions/collapse_to_group_rank.R")   # from the GitHub repository
+ps <- glom_to_group_rank(ps, map)
 ```
 
 `assign_common_names()` and the agglomeration helper
